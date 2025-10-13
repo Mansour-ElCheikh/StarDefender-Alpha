@@ -1,0 +1,59 @@
+
+[
+  {
+    "level": 1,
+    "type": "swarm",
+    "pattern": "standardGrid"
+  },
+  {
+    "level": 2,
+    "type": "swarm",
+    "pattern": "vShape"
+  },
+  {
+    "level": 3,
+    "type": "swarm",
+    "pattern": "checkerboard"
+  },
+  {
+    "level": 4,
+    "type": "swarm",
+    "pattern": "swooperFront"
+  },
+  {
+    "level": 5,
+    "type": "challenge",
+    "pattern": "alternatingRows"
+  },
+  {
+    "level": 6,
+    "type": "swarm",
+    "pattern": "standardGrid",
+    "overrides": {
+      "alienFireRate": 650
+    }
+  },
+  {
+    "level": 7,
+    "type": "swarm",
+    "pattern": "vShape",
+    "overrides": {
+      "alienFormationSpeed": 2.8
+    }
+  },
+  {
+    "level": 8,
+    "type": "swarm",
+    "pattern": "checkerboard"
+  },
+  {
+    "level": 9,
+    "type": "swarm",
+    "pattern": "swooperFront"
+  },
+  {
+    "level": 10,
+    "type": "boss",
+    "pattern": "boss_1"
+  }
+]

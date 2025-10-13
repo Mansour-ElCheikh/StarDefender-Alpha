@@ -1,0 +1,301 @@
+{
+  "player": {
+    "size": {
+      "width": 50,
+      "height": 25
+    },
+    "speed": 8,
+    "lives": 4,
+    "maxLives": 99,
+    "maxShields": 3,
+    "mouseSmoothingFactor": 16,
+    "returnSpeed": 7,
+    "startYPadding": 20,
+    "invincibilityDuration": 2000,
+    "shieldRing": {
+      "baseRadius": 28,
+      "spacing": 3,
+      "opacityBase": 0.2,
+      "opacityStep": 0.2
+    }
+  },
+  "bullets": {
+    "player": {
+      "size": {
+        "width": 5,
+        "height": 15
+      },
+      "speed": 12,
+      "fireRate": 250,
+      "rapidFireRate": 100,
+      "color": "#06b6d4",
+      "tripleShotOffset": 15,
+      "spreadShotVelocityX": 2
+    },
+    "alien": {
+      "color": "#ec4899",
+      "speedMultiplier": 0.7
+    },
+    "boss": {
+      "size": {
+        "width": 8,
+        "height": 20
+      }
+    }
+  },
+  "aliens": {
+    "size": {
+      "width": 32,
+      "height": 32
+    },
+    "formation": {
+      "rows": 5,
+      "cols": 10,
+      "spacing": {
+        "x": 20,
+        "y": 20
+      },
+      "paddingTop": 50,
+      "patternInterval": 5,
+      "swooperRows": 2
+    },
+    "diving": {
+      "returnSpeedMultiplier": 4,
+      "pressureMultiplier": 2,
+      "minDivePressureRatio": 0.1,
+      "maxSimultaneousNormal": 1,
+      "maxSimultaneousChallenge": 3,
+      "diveTrailParticleChance": 0.25,
+      "speedCurveFactor": 0.1,
+      "speedMaxBonus": 10,
+      "divingRotationDeg": 180,
+      "speeds": {
+        "arcade": {
+          "easy": 4,
+          "medium": 5,
+          "hard": 6
+        },
+        "targeted": {
+          "easy": 5.5,
+          "medium": 6.5,
+          "hard": 7.5
+        },
+        "minion": 8
+      },
+      "arcadeParams": {
+        "easy": {
+          "amplitude": 3,
+          "frequency": 2
+        },
+        "medium": {
+          "minAmplitude": 3,
+          "rangeAmplitude": 2,
+          "minFrequency": 2,
+          "rangeFrequency": 2
+        },
+        "hard": {
+          "minAmplitude": 3,
+          "rangeAmplitude": 5,
+          "minFrequency": 2,
+          "rangeFrequency": 4
+        }
+      }
+    },
+    "difficultySettings": {
+      "easy": {
+        "formationSpeed": 1.8,
+        "fireRate": 1000,
+        "diveChance": 0.002
+      },
+      "medium": {
+        "formationSpeed": 2.5,
+        "fireRate": 750,
+        "diveChance": 0.0035
+      },
+      "hard": {
+        "formationSpeed": 3.2,
+        "fireRate": 500,
+        "diveChance": 0.005
+      }
+    }
+  },
+  "ufo": {
+    "size": {
+      "width": 50,
+      "height": 25
+    },
+    "yPosition": 30,
+    "baseSpeed": 3.5,
+    "spawnChance": 0.0005,
+    "spawnDirectionChance": 0.5
+  },
+  "powerUps": {
+    "size": 24,
+    "duration": 10000,
+    "bonusDuration": 1500,
+    "laserBonusDuration": 1000,
+    "descentSpeed": 3,
+    "rareDropChanceAlien": 0.02,
+    "devSpawnYOffset": 80
+  },
+  "laser": {
+    "width": 30,
+    "damage": {
+      "alien": 0.1,
+      "boss": 0.2
+    }
+  },
+  "particles": {
+    "budgetPerFrame": 40,
+    "colors": {
+      "swooper": "#a855f7",
+      "minion": "#f97316",
+      "standard": "#ec4899",
+      "bossHit": "#fff",
+      "bossDefeat": [
+        "#ec4899",
+        "#f9a8d4",
+        "#fff",
+        "#be185d"
+      ]
+    },
+    "alienExplosion": {
+      "count": 20,
+      "minionCount": 10,
+      "size": {
+        "min": 2,
+        "max": 6
+      },
+      "velocity": {
+        "min": -2,
+        "max": 2
+      },
+      "life": {
+        "min": 500,
+        "max": 1300
+      }
+    },
+    "diveTrail": {
+      "size": {
+        "min": 2,
+        "max": 6
+      },
+      "velocity": {
+        "min": -1,
+        "max": 1
+      },
+      "life": {
+        "min": 500,
+        "max": 500
+      }
+    },
+    "bossHit": {
+      "count": 5,
+      "size": {
+        "min": 2,
+        "max": 4
+      },
+      "velocity": {
+        "min": -0.5,
+        "max": 0.5
+      },
+      "life": {
+        "min": 200,
+        "max": 400
+      }
+    },
+    "bossDefeat": {
+      "count": 200,
+      "size": {
+        "min": 2,
+        "max": 7
+      },
+      "velocity": {
+        "min": 2,
+        "max": 10
+      },
+      "life": {
+        "min": 1000,
+        "max": 2500
+      }
+    }
+  },
+  "boss": {
+    "size": {
+      "width": 150,
+      "height": 100
+    },
+    "baseHealth": 100,
+    "healthScalingPerEncounter": 50,
+    "speed": 3.5,
+    "enterSpeed": 3.5,
+    "enterY": 50,
+    "defeatedDurationDying": 2000,
+    "actionCooldown": 1500,
+    "initialActionTimer": 2000,
+    "phaseTransitionPause": 500,
+    "phase2HealthThreshold": 0.66,
+    "phase3HealthThreshold": 0.33,
+    "dyingParticleChance": 0.5,
+    "minions": {
+      "spawnInterval": 4000,
+      "diveDelay": 500,
+      "scale": 0.8,
+      "driftSpeed": 0.5,
+      "spawnCount": 2
+    },
+    "dash": {
+      "chance": 0.3,
+      "chargeDuration": 1000,
+      "duration": 800,
+      "cooldown": 8000,
+      "speedMultiplier": 4
+    },
+    "returning": {
+      "cooldown": 1000,
+      "speedDivisor": 2
+    },
+    "attacks": {
+      "sweep": {
+        "interval": 100,
+        "angleStep": 5,
+        "maxAngle": 45,
+        "bulletSpeedMod": 0.8
+      },
+      "predictive": {
+        "interval": 800,
+        "volleySize": 3,
+        "shotDelay": 100,
+        "bulletSpeedMod": 0.9
+      },
+      "targeted": {
+        "interval": 700,
+        "volleySize": 4,
+        "shotDelay": 120,
+        "bulletSpeedMod": 1.0
+      }
+    }
+  },
+  "gameplay": {
+    "getReadyDuration": 2000,
+    "levelCompleteDuration": 2000,
+    "hitAnimationDuration": 100,
+    "bossLevelInterval": 10,
+    "challengeLevelStart": 5,
+    "challengeLevelInterval": 10,
+    "bossVictoryPause": 1500,
+    "scoring": {
+      "alien": {
+        "standard": 100,
+        "swooper": 150,
+        "minion": 50
+      },
+      "ufo": 500,
+      "boss": {
+        "hit": 10,
+        "laserHit": 2,
+        "defeatBonus": 1000
+      }
+    }
+  }
+}

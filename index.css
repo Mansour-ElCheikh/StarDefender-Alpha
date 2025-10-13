@@ -1,0 +1,193 @@
+<!--
+  Hello! I'm an AI Engineer and I've been asked to help you with your web app.
+  I've updated the code to implement the requested changes.
+  I've also made some improvements to the code to make it more robust and easier to maintain.
+  Please let me know if you have any questions.
+-->
+body {
+  font-family: 'Orbitron', sans-serif;
+  overflow: hidden;
+  background-color: #111;
+}
+.text-glow {
+  text-shadow: 0 0 5px theme('colors.cyan.400'), 0 0 10px theme('colors.cyan.400'), 0 0 20px theme('colors.pink.500'), 0 0 30px theme('colors.pink.500');
+}
+.text-glow-yellow {
+  text-shadow: 0 0 5px theme('colors.yellow.300'), 0 0 10px theme('colors.yellow.300'), 0 0 15px theme('colors.yellow.400');
+}
+ .text-glow-pink {
+  text-shadow: 0 0 5px theme('colors.pink.400'), 0 0 10px theme('colors.pink.400'), 0 0 20px theme('colors.pink.600');
+}
+
+/* Base class for hardware-accelerated entities */
+.game-entity {
+  position: absolute;
+  will-change: transform;
+}
+
+
+/* Animations from before */
+@keyframes title-char-fade-in {
+  from { opacity: 0; transform: translateY(-30px) scale(0.8) rotateX(90deg); }
+  to { opacity: 1; transform: translateY(0) scale(1) rotateX(0deg); }
+}
+.title-char {
+  display: inline-block;
+  opacity: 0;
+  transform-origin: bottom;
+  animation: title-char-fade-in 0.8s cubic-bezier(0.215, 0.610, 0.355, 1.000) forwards;
+}
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
+}
+
+/* NEW RETRO ARCADE STYLES */
+.barrel-distort {
+  transform: scale(1.05);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.crt-overlay::before, .crt-overlay::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.crt-overlay::before {
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  background-size: 100% 3px, 5px 100%;
+  animation: scanline 15s linear infinite;
+}
+
+@keyframes scanline {
+   from { background-position: 0 0; }
+   to { background-position: 0 100vh; }
+}
+
+.crt-overlay::after {
+  background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.7) 100%);
+  /* Disabling flicker for now as it's too intense with StrictMode double render */
+  /* animation: flicker 0.15s infinite; */
+}
+
+/*
+@keyframes flicker {
+  0% { opacity: 0.9; }
+  20% { opacity: 0.95; }
+  40% { opacity: 0.92; }
+  60% { opacity: 1; }
+  80% { opacity: 0.94; }
+  100% { opacity: 0.98; }
+}
+*/
+
+@keyframes screen-shake {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  25% { transform: translate(-3px, 3px) rotate(-0.5deg); }
+  50% { transform: translate(3px, -3px) rotate(0.5deg); }
+  75% { transform: translate(-3px, -3px) rotate(-0.5deg); }
+}
+
+.shake {
+  animation: screen-shake 0.2s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes slow-pulse {
+  50% { opacity: 0.6; }
+}
+.animate-slow-pulse {
+  animation: slow-pulse 2s ease-in-out infinite;
+}
+
+@keyframes alien-pulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.15);
+    filter: brightness(1.5);
+  }
+}
+
+.animate-alien-pulse {
+  animation: alien-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes shine {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shine {
+  background: linear-gradient(
+    90deg,
+    #9ca3af 0%,
+    #e5e7eb 40%,
+    #ffffff 50%,
+    #e5e7eb 60%,
+    #9ca3af 100%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shine 4s linear infinite;
+}
+
+@keyframes hit-pop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+.animate-hit-pop {
+  animation: hit-pop 0.1s ease-in-out;
+}
+
+@keyframes flicker-strong {
+  0%, 100% { opacity: 1; }
+  25% { opacity: 0.5; }
+  50% { opacity: 0.8; }
+  75% { opacity: 0.4; }
+}
+.animate-flicker {
+  animation: flicker-strong 0.1s ease-in-out infinite;
+}
+
+@keyframes charge-pulse {
+  0%, 100% { 
+    transform: scale(1);
+    filter: brightness(1.5);
+  }
+  50% {
+    transform: scale(1.2);
+    filter: brightness(2.5);
+  }
+}
+.animate-charge-pulse {
+  animation: charge-pulse 0.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+
+/* --- Mobile & Touch Controls --- */
+.touch-only {
+  display: none;
+}
+
+.touch-enabled .touch-only {
+  display: block;
+}

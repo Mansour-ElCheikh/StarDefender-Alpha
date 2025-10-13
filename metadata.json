@@ -1,0 +1,5 @@
+{
+  "name": "Star Defender",
+  "description": "A modern, web-based fixed-shooter game that pays homage to classic arcade titles. Built with React and TypeScript, it delivers a fast-paced, challenging experience wrapped in a stunning retro-futuristic, cyberpunk neon aesthetic.",
+  "requestFramePermissions": []
+}

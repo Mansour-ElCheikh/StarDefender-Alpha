@@ -1,8 +1,48 @@
-import type { GameEngineState, Difficulty, DevSettings, LevelDesign } from '../types';
-import { GAME_WIDTH, GAME_HEIGHT } from '../constants';
-import { setupLevelSystem } from './alienSystem';
+import type { GameEngineState, Difficulty, DevSettings, LevelDesign, Alien, Bullet, Particle, PowerUp, Ufo, AlienManifestItem, QuadtreeData, EnemyBeam, DisruptorOrb } from '../types';
+import { getLevelDesign } from '../config';
 import { setupBossSystem } from './bossSystem';
-import { gameConfig, getLevelDesign } from '../src/config';
+import { gameConfig } from '../config';
+import { ObjectPool } from './objectPool';
+import { Quadtree, Rectangle } from './Quadtree';
+
+// --- Object Factories for Pooling ---
+const createAlien = (): Alien => ({
+    id: `alien_${Math.random()}`, isActive: false, position: { x: 0, y: 0 }, size: { ...gameConfig.aliens!.size },
+    velocity: { x: 0, y: 0 }, type: 'standard', health: 1, status: 'alive',
+    initialFormationPosition: { x: 0, y: 0 }, isReturning: false,
+});
+const createPlayerBullet = (): Bullet => ({
+    id: `p_bullet_${Math.random()}`, isActive: false, owner: 'player', position: { x: -100, y: -100 },
+    size: { ...gameConfig.bullets!.player.size }, velocity: { x: 0, y: 0 },
+});
+const createAlienBullet = (): Bullet => ({
+    id: `a_bullet_${Math.random()}`, isActive: false, owner: 'alien', position: { x: -100, y: -100 },
+    size: { ...gameConfig.bullets!.player.size }, velocity: { x: 0, y: 0 },
+});
+const createParticle = (): Particle => ({
+    id: `particle_${Math.random()}`, isActive: false, position: { x: 0, y: 0 }, size: { width: 0, height: 0 },
+    velocity: { x: 0, y: 0 }, life: 0, maxLife: 0, color: '#fff',
+});
+const createPowerUp = (): PowerUp => ({
+    id: `powerup_${Math.random()}`, isActive: false, type: 'shield', position: { x: 0, y: 0 },
+    size: { width: gameConfig.powerUps!.size, height: gameConfig.powerUps!.size },
+});
+const createUfo = (): Ufo => ({
+    id: 'ufo', isActive: false, position: { x: 0, y: 0 }, size: { ...gameConfig.ufo!.size }, velocity: { x: 0, y: 0 }, isExploding: false, initialY: 0, oscillationAngle: 0
+});
+const createAlienManifestItem = (): AlienManifestItem => ({
+    isActive: false, type: 'standard', initialFormationPosition: { x: 0, y: 0 },
+});
+const createEnemyBeam = (): EnemyBeam => ({
+    id: `e_beam_${Math.random()}`, isActive: false, position: { x: -100, y: -100 },
+    size: { width: 0, height: 0 }, life: 0, maxLife: 0,
+});
+const createDisruptorOrb = (): DisruptorOrb => ({
+    id: `d_orb_${Math.random()}`, isActive: false, position: { x: -100, y: -100 },
+    size: { width: gameConfig.aliens!.disruptor.orbSize, height: gameConfig.aliens!.disruptor.orbSize }, 
+    velocity: { x: 0, y: 0 },
+});
+
 
 export function initializeGameState(difficulty: Difficulty, startLevel: number): GameEngineState {
     const level = startLevel;
@@ -14,16 +54,31 @@ export function initializeGameState(difficulty: Difficulty, startLevel: number):
     const boss = isBoss ? setupBossSystem(level) : null;
     const playerConfig = gameConfig.player!;
     const gameplayConfig = gameConfig.gameplay!;
+    const engineConfig = gameConfig.engine!;
+    const poolSizes = gameConfig.objectPooling!.initialSizes;
+    
+    const initialManifestGenerator = isBoss ? {
+        pattern: levelDesign.pattern,
+        difficulty: difficulty,
+        currentRow: 0,
+        isComplete: true,
+    } : {
+        pattern: levelDesign.pattern,
+        difficulty: difficulty,
+        currentRow: 0,
+        isComplete: false,
+    };
     
     return {
         player: {
             id: 'player1',
-            position: { x: GAME_WIDTH / 2 - playerConfig.size.width / 2, y: GAME_HEIGHT - playerConfig.size.height - playerConfig.startYPadding },
+            position: { x: engineConfig.gameWidth / 2 - playerConfig.size.width / 2, y: engineConfig.gameHeight },
             size: { ...playerConfig.size },
             velocity: { x: 0, y: 0 },
             lives: playerConfig.lives,
             isInvincible: false,
             invincibilityTimer: 0,
+            hitFlashTimer: 0,
             powerUps: {
                 shield: 0,
                 rapidFireTimer: 0,
@@ -35,14 +90,30 @@ export function initializeGameState(difficulty: Difficulty, startLevel: number):
                 tripleShotMax: 0,
                 laserMax: 0,
             },
-            isReturningToStart: false,
+            isEntering: true,
+            isExiting: false,
+            isDodging: false,
+            isControlsReversed: false,
+            controlsReversedTimer: 0,
         },
-        aliens: isBoss ? [] : setupLevelSystem(levelDesign.pattern, difficulty),
-        bullets: [],
-        alienBullets: [],
-        ufo: null,
-        powerUps: [],
-        particles: [],
+        pools: {
+            aliens: new ObjectPool(createAlien, poolSizes.aliens, 'aliens'),
+            bullets: new ObjectPool(createPlayerBullet, poolSizes.playerBullets, 'playerBullets'),
+            alienBullets: new ObjectPool(createAlienBullet, poolSizes.alienBullets, 'alienBullets'),
+            particles: new ObjectPool(createParticle, poolSizes.particles, 'particles'),
+            powerUps: new ObjectPool(createPowerUp, poolSizes.powerUps, 'powerUps'),
+            ufo: new ObjectPool(createUfo, poolSizes.ufo, 'ufo'),
+            alienManifestItems: new ObjectPool(createAlienManifestItem, poolSizes.alienManifestItems, 'alienManifestItems'),
+            enemyBeams: new ObjectPool(createEnemyBeam, poolSizes.enemyBeams, 'enemyBeams'),
+            disruptorOrbs: new ObjectPool(createDisruptorOrb, poolSizes.disruptorOrbs, 'disruptorOrbs'),
+        },
+        quadtree: new Quadtree<QuadtreeData>(
+            new Rectangle(0, 0, engineConfig.gameWidth, engineConfig.gameHeight),
+            gameConfig.objectPooling!.quadtree.maxObjects,
+            gameConfig.objectPooling!.quadtree.maxLevels,
+        ),
+        alienManifest: [],
+        manifestGenerator: initialManifestGenerator,
         boss,
         laserBeam: null,
         score: 0,
@@ -59,9 +130,8 @@ export function initializeGameState(difficulty: Difficulty, startLevel: number):
         },
         getReadyTimer: gameplayConfig.getReadyDuration,
         levelCompleteTimer: 0,
-        keyboardInputDetected: false,
+        transitionStep: 0,
         rareDropOccurredInLevel: false,
-        // FIX: Initialize the 'finalRushTriggeredInLevel' property as required by the GameEngineState type.
         finalRushTriggeredInLevel: false,
         sessionStats: {
             survivalTime: 0,
@@ -72,6 +142,9 @@ export function initializeGameState(difficulty: Difficulty, startLevel: number):
                 standard: 0,
                 swooper: 0,
                 minion: 0,
+                beamer: 0,
+                tank: 0,
+                disruptor: 0,
             },
             ufosKilled: 0,
             powerupsCollected: {
@@ -87,79 +160,4 @@ export function initializeGameState(difficulty: Difficulty, startLevel: number):
             finalScore: 0,
         },
     };
-}
-
-// Moved from useGameStateManager.ts
-export function resetLevel(state: GameEngineState, devSettings: DevSettings): void {
-    const gameplayConfig = gameConfig.gameplay!;
-    const powerUpConfig = gameConfig.powerUps!;
-    
-    state.level++;
-    state.status = 'getReady';
-    state.getReadyTimer = gameplayConfig.getReadyDuration;
-    state.rareDropOccurredInLevel = false;
-    // FIX: Reset finalRushTriggeredInLevel at the start of each level.
-    state.finalRushTriggeredInLevel = false;
-    
-    state.bullets = [];
-    state.alienBullets = [];
-    state.powerUps = [];
-    state.particles = [];
-    state.ufo = null;
-    state.laserBeam = null;
-    
-    state.player.isReturningToStart = true;
-    
-    const powerUps = state.player.powerUps;
-    const standardBonus = powerUpConfig.bonusDuration;
-    const laserBonus = powerUpConfig.laserBonusDuration;
-
-    // --- Power-up Carry-over Logic ---
-    // If a power-up is active, its new timer is capped at the bonus duration.
-    // The 'max' value is also reset to this new time, so the HUD bar is always full for the carried-over amount.
-    if (powerUps.rapidFireTimer > 0) {
-        const newTime = Math.min(powerUps.rapidFireTimer, standardBonus);
-        powerUps.rapidFireTimer = newTime;
-        powerUps.rapidFireMax = newTime;
-    }
-    if (powerUps.spreadShotTimer > 0) {
-        const newTime = Math.min(powerUps.spreadShotTimer, standardBonus);
-        powerUps.spreadShotTimer = newTime;
-        powerUps.spreadShotMax = newTime;
-    }
-    if (powerUps.tripleShotTimer > 0) {
-        const newTime = Math.min(powerUps.tripleShotTimer, standardBonus);
-        powerUps.tripleShotTimer = newTime;
-        powerUps.tripleShotMax = newTime;
-    }
-    if (powerUps.laserTimer > 0) {
-        const newTime = Math.min(powerUps.laserTimer, laserBonus);
-        powerUps.laserTimer = newTime;
-        powerUps.laserMax = newTime;
-    }
-    
-    const levelDesign = getLevelDesign(state.level);
-    
-    // Determine level type, allowing dev settings to override
-    let levelType: LevelDesign['type'] = levelDesign.type;
-    if (devSettings.forceNextLevel !== 'none') {
-        levelType = devSettings.forceNextLevel;
-    }
-
-    const isBoss = levelType === 'boss';
-    const isChallenge = levelType === 'challenge';
-    
-    state.isChallengeLevel = isChallenge;
-
-    if (isBoss) {
-        state.boss = setupBossSystem(state.level);
-        state.aliens = [];
-    } else {
-        state.boss = null;
-        state.aliens = setupLevelSystem(levelDesign.pattern, state.difficulty);
-    }
-    
-    state.formation.x = 0;
-    state.formation.y = 0;
-    state.formation.dx = gameConfig.aliens!.difficultySettings[state.difficulty].formationSpeed;
 }

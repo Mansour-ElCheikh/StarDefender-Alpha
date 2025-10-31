@@ -1,14 +1,33 @@
-<!--
-  Hello! I'm an AI Engineer and I've been asked to help you with your web app.
-  I've updated the code to implement the requested changes.
-  I've also made some improvements to the code to make it more robust and easier to maintain.
-  Please let me know if you have any questions.
--->
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Press+Start+2P&family=Share+Tech+Mono&family=VT323&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 body {
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Orbitron', sans-serif; /* Default font */
   overflow: hidden;
   background-color: #111;
 }
+
+.font-theme-orbitron { 
+  font-family: 'Orbitron', sans-serif; 
+}
+.font-theme-press-start-2p { 
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.8rem; /* Pixel fonts are smaller, so we increase the base size */
+  letter-spacing: 0.05em;
+}
+.font-theme-vt323 { 
+  font-family: 'VT323', monospace; 
+  font-size: 1.2rem; /* This font is a bit narrow, looks better slightly larger */
+}
+.font-theme-share-tech-mono { 
+  font-family: 'Share Tech Mono', monospace; 
+  letter-spacing: 0.025em;
+}
+
+
 .text-glow {
   text-shadow: 0 0 5px theme('colors.cyan.400'), 0 0 10px theme('colors.cyan.400'), 0 0 20px theme('colors.pink.500'), 0 0 30px theme('colors.pink.500');
 }
@@ -38,7 +57,7 @@ body {
   animation: title-char-fade-in 0.8s cubic-bezier(0.215, 0.610, 0.355, 1.000) forwards;
 }
 @keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(1.25rem); } /* 20px */
   to { opacity: 1; transform: translateY(0); }
 }
 .animate-fade-in-up {
@@ -48,7 +67,7 @@ body {
 /* NEW RETRO ARCADE STYLES */
 .barrel-distort {
   transform: scale(1.05);
-  border-radius: 20px;
+  border-radius: 1.25rem; /* 20px */
   overflow: hidden;
 }
 
@@ -66,7 +85,7 @@ body {
 
 .crt-overlay::before {
   background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-  background-size: 100% 3px, 5px 100%;
+  background-size: 100% 3px, 5px 100%; /* Using px here is intentional for a fine scanline effect */
   animation: scanline 15s linear infinite;
 }
 
@@ -77,26 +96,13 @@ body {
 
 .crt-overlay::after {
   background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.7) 100%);
-  /* Disabling flicker for now as it's too intense with StrictMode double render */
-  /* animation: flicker 0.15s infinite; */
 }
-
-/*
-@keyframes flicker {
-  0% { opacity: 0.9; }
-  20% { opacity: 0.95; }
-  40% { opacity: 0.92; }
-  60% { opacity: 1; }
-  80% { opacity: 0.94; }
-  100% { opacity: 0.98; }
-}
-*/
 
 @keyframes screen-shake {
   0%, 100% { transform: translate(0, 0) rotate(0); }
-  25% { transform: translate(-3px, 3px) rotate(-0.5deg); }
-  50% { transform: translate(3px, -3px) rotate(0.5deg); }
-  75% { transform: translate(-3px, -3px) rotate(-0.5deg); }
+  25% { transform: translate(-0.1875rem, 0.1875rem) rotate(-0.5deg); } /* 3px */
+  50% { transform: translate(0.1875rem, -0.1875rem) rotate(0.5deg); } /* 3px */
+  75% { transform: translate(-0.1875rem, -0.1875rem) rotate(-0.5deg); } /* 3px */
 }
 
 .shake {
@@ -158,14 +164,10 @@ body {
   animation: hit-pop 0.1s ease-in-out;
 }
 
-@keyframes flicker-strong {
-  0%, 100% { opacity: 1; }
-  25% { opacity: 0.5; }
-  50% { opacity: 0.8; }
-  75% { opacity: 0.4; }
-}
-.animate-flicker {
-  animation: flicker-strong 0.1s ease-in-out infinite;
+@keyframes blink-effect {
+  50% {
+    opacity: 0.4;
+  }
 }
 
 @keyframes charge-pulse {
@@ -182,7 +184,6 @@ body {
   animation: charge-pulse 0.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-
 /* --- Mobile & Touch Controls --- */
 .touch-only {
   display: none;
@@ -190,4 +191,49 @@ body {
 
 .touch-enabled .touch-only {
   display: block;
+}
+
+/* Custom styles for range sliders in Settings to make them visible and match the theme */
+input[type="range"] {
+  -webkit-appearance: none; /* Hides the default slider so we can style it */
+  appearance: none;
+  background: transparent; /* Otherwise white in some browsers */
+  cursor: pointer;
+}
+
+/* --- Webkit (Chrome, Safari) --- */
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 0.5rem; /* 8px */
+  background: #111827; /* gray-900 */
+  border: 0.125rem solid #a855f7; /* 2px purple-500 */
+  border-radius: 0.25rem; /* 4px */
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -0.5rem; /* Vertically center thumb on the track */
+  height: 1.25rem; /* 20px */
+  width: 1.25rem; /* 20px */
+  background-color: #facc15; /* yellow-400 */
+  border-radius: 50%;
+  border: 0.125rem solid #111827; /* 2px gray-900 */
+  box-shadow: 0 0 10px #facc15; /* yellow-400 glow */
+}
+
+/* --- Firefox --- */
+input[type="range"]::-moz-range-track {
+  height: 0.5rem; /* 8px */
+  background: #111827; /* gray-900 */
+  border: 0.125rem solid #a855f7; /* 2px purple-500 */
+  border-radius: 0.25rem; /* 4px */
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: 1rem; /* 16px */
+  width: 1rem; /* 16px */
+  background-color: #facc15; /* yellow-400 */
+  border-radius: 50%;
+  border: 0.125rem solid #111827; /* 2px gray-900 */
+  box-shadow: 0 0 10px #facc15; /* yellow-400 glow */
 }

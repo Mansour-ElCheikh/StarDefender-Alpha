@@ -1,40 +1,51 @@
 // FIX: Add React import for React.RefObject type.
 import React, { useEffect, useRef } from 'react';
 import type { InputState } from '../types';
-// FIX: Import GAME_HEIGHT to resolve reference error.
-import { GAME_WIDTH, GAME_HEIGHT, KEY_BINDINGS } from '../constants';
-import { gameConfig } from '../src/config';
+import { gameConfig } from '../config';
 import { useGameStore } from '../contexts/GameContext';
 
 export const useInputHandler = (gameAreaRef: React.RefObject<HTMLDivElement>) => {
     const inputStateRef = useRef<InputState>({
         keysPressed: {},
-        mousePosition: { x: GAME_WIDTH / 2, y: GAME_HEIGHT - gameConfig.player!.size.height - gameConfig.player!.startYPadding },
+        mousePosition: { x: gameConfig.engine!.gameWidth / 2, y: gameConfig.engine!.gameHeight - gameConfig.player!.size.height - gameConfig.player!.startYPadding },
         isFiring: false,
         isTouchActive: false,
+        activeInputMethod: 'mouse', // Default to mouse until a key is pressed
     });
     
-    const { setIsFiring } = useGameStore.getState();
-
     useEffect(() => {
+        const keyBindings = gameConfig.controls!.keyBindings;
+
         const handleKeyDown = (e: KeyboardEvent) => {
             inputStateRef.current.keysPressed[e.key] = true;
-            if (e.key === KEY_BINDINGS.FIRE) {
+            if (e.key === keyBindings.fire) {
                 e.preventDefault();
-                setIsFiring(true);
+                inputStateRef.current.isFiring = true;
+            }
+            
+            // If any key related to game control is pressed, assume keyboard is the active method.
+            const controlKeys = [
+                keyBindings.moveLeftPrimary, keyBindings.moveLeftSecondary, keyBindings.moveLeftSecondaryUpper,
+                keyBindings.moveRightPrimary, keyBindings.moveRightSecondary, keyBindings.moveRightSecondaryUpper,
+                keyBindings.fire
+            ];
+            if (controlKeys.includes(e.key)) {
+                inputStateRef.current.activeInputMethod = 'keyboard';
             }
         };
 
         const handleKeyUp = (e: KeyboardEvent) => {
             delete inputStateRef.current.keysPressed[e.key];
-            if (e.key === KEY_BINDINGS.FIRE) {
+            if (e.key === keyBindings.fire) {
                 e.preventDefault();
-                setIsFiring(false);
+                inputStateRef.current.isFiring = false;
             }
         };
         
         const handleMouseMove = (e: MouseEvent) => {
             if (!gameAreaRef.current || inputStateRef.current.isTouchActive) return;
+            // Set input method to mouse on move
+            inputStateRef.current.activeInputMethod = 'mouse';
             const scale = useGameStore.getState().uiScale;
             const rect = gameAreaRef.current.getBoundingClientRect();
             inputStateRef.current.mousePosition = { 
@@ -45,12 +56,12 @@ export const useInputHandler = (gameAreaRef: React.RefObject<HTMLDivElement>) =>
         
         const handleMouseDown = (e: MouseEvent) => {
             if (inputStateRef.current.isTouchActive) return;
-            setIsFiring(true);
+            inputStateRef.current.isFiring = true;
         };
 
         const handleMouseUp = (e: MouseEvent) => {
             if (inputStateRef.current.isTouchActive) return;
-            setIsFiring(false);
+            inputStateRef.current.isFiring = false;
         };
 
         const handleTouchStart = (e: TouchEvent) => {
@@ -110,7 +121,7 @@ export const useInputHandler = (gameAreaRef: React.RefObject<HTMLDivElement>) =>
             gameAreaEl?.removeEventListener('touchend', handleTouchEnd);
             gameAreaEl?.removeEventListener('touchcancel', handleTouchEnd);
         };
-    }, [gameAreaRef, setIsFiring]);
+    }, [gameAreaRef]);
     
     return inputStateRef;
 };

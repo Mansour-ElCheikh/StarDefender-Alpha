@@ -1,7 +1,7 @@
 import React from 'react';
 import type { DevSettings } from '../../types';
 import { useGameStore } from '../../contexts/GameContext';
-import { gameConfig } from '../../src/config';
+import { gameConfig } from '../../config';
 
 const DEV_SLIDER_CONFIGS = {
     alienFormationSpeed: { min: 0.5, max: 10, step: 0.1 },
@@ -142,7 +142,7 @@ export const CalibrationTab: React.FC<CalibrationTabProps> = ({ isGameRunning })
             <CalibrationSlider label="Arcade Dive Frequency" settingKey="arcadeDiveFrequency" value={devSettings.arcadeDiveFrequency} onValueChange={setDevSetting} disabled={!isGameRunning} {...DEV_SLIDER_CONFIGS.arcadeDiveFrequency} />
             
             <div className="flex items-center space-x-2 pt-2">
-                <button onClick={resetDevSettings} disabled={!isGameRunning} className="bg-red-500/80 hover:bg-red-600 font-bold py-1 px-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed w-full">
+                <button onClick={() => resetDevSettings(difficulty)} disabled={!isGameRunning} className="bg-red-500/80 hover:bg-red-600 font-bold py-1 px-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed w-full">
                     Reset Calibrations
                 </button>
                 <button onClick={handleConstantsExport} disabled={!isGameRunning} className="bg-yellow-500/80 hover:bg-yellow-600 font-bold py-1 px-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed w-full">

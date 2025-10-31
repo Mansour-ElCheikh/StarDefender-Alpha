@@ -1,10 +1,54 @@
 // src/config.ts
-import type { LevelDesign, GameConfig, DevSettings, Difficulty } from '../types';
+import type { LevelDesign, GameConfig, DevSettings, Difficulty } from './types';
+
+// Custom error for configuration issues.
+export class ConfigValidationError extends Error {
+    constructor(message: string) {
+        super(message);
+        this.name = 'ConfigValidationError';
+    }
+}
+
 
 // This variable will hold the loaded configuration.
 // It's exported so other modules can access the config data.
 export let gameConfig: GameConfig = {};
 export let levelDesigns: LevelDesign[] = [];
+
+/**
+ * Performs a series of critical checks on the loaded game config object
+ * to ensure essential properties exist and have the correct type.
+ * @param config The loaded config object.
+ * @throws {ConfigValidationError} if a validation check fails.
+ */
+function validateGameConfig(config: GameConfig): void {
+    const checks: { path: string[], type: string }[] = [
+        { path: ['player', 'speed'], type: 'number' },
+        { path: ['bullets', 'player', 'fireRate'], type: 'number' },
+        { path: ['aliens', 'formation', 'rows'], type: 'number' },
+        { path: ['aliens', 'difficultySettings', 'easy', 'formationSpeed'], type: 'number' },
+        { path: ['boss', 'attacks', 'sweep', 'interval'], type: 'number' },
+        { path: ['gameplay', 'scoring', 'ufo'], type: 'number' },
+        { path: ['objectPooling', 'initialSizes', 'particles'], type: 'number' },
+    ];
+
+    for (const check of checks) {
+        let current: any = config;
+        const pathString = check.path.join('.');
+        
+        for (const key of check.path) {
+            if (typeof current !== 'object' || current === null || !current.hasOwnProperty(key)) {
+                throw new ConfigValidationError(`Missing property: '${pathString}'`);
+            }
+            current = current[key];
+        }
+
+        if (typeof current !== check.type) {
+            throw new ConfigValidationError(`Invalid type for '${pathString}'. Expected ${check.type}, got ${typeof current}.`);
+        }
+    }
+}
+
 
 /**
  * Fetches and loads the game configuration from the JSON file.
@@ -17,6 +61,10 @@ export async function loadGameConfig(): Promise<GameConfig> {
       throw new Error(`Failed to fetch gameConfig.json: ${response.statusText}`);
     }
     const configData = await response.json();
+    
+    // Validate the structure of the loaded config.
+    validateGameConfig(configData);
+    
     gameConfig = configData;
     console.log('Game configuration loaded successfully.');
     return configData;
@@ -86,7 +134,8 @@ export const getInitialDevSettings = (config: GameConfig, difficulty: Difficulty
 export function getLevelDesign(level: number): LevelDesign {
     if (levelDesigns.length === 0) {
         // Fallback to a default design if levels.json fails to load
-        return { level, type: 'swarm', pattern: 'standardGrid' };
+        // FIX: Add missing 'hasSpecialCrate' property to satisfy the LevelDesign type.
+        return { level, type: 'swarm', pattern: 'standardGrid', hasSpecialCrate: false };
     }
     // Using (level - 1) for 0-based array index, and +1 to get the original level number for the object
     const design = levelDesigns[(level - 1) % levelDesigns.length];

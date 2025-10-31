@@ -43,8 +43,8 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({ isGameRunning }) => {
                     </label>
                     <div className="flex items-center space-x-2">
                         <span className="text-base">Lives:</span>
-                        <button onClick={() => addDevCommand({type: 'removeLife'})} disabled={!isGameRunning} className="bg-red-500 w-7 h-7 font-black text-xl disabled:opacity-50 disabled:cursor-not-allowed">-</button>
-                        <button onClick={() => addDevCommand({type: 'addLife'})} disabled={!isGameRunning} className="bg-green-500 w-7 h-7 font-black text-xl disabled:opacity-50 disabled:cursor-not-allowed">+</button>
+                        <button onClick={() => addDevCommand({type: 'removeLife'})} disabled={!isGameRunning} className="bg-red-500 w-7 h-7 font-black text-xl disabled:opacity-50 disabled:cursor-not-allowed" aria-label="Decrease player lives">-</button>
+                        <button onClick={() => addDevCommand({type: 'addLife'})} disabled={!isGameRunning} className="bg-green-500 w-7 h-7 font-black text-xl disabled:opacity-50 disabled:cursor-not-allowed" aria-label="Increase player lives">+</button>
                     </div>
                  </div>
              </div>

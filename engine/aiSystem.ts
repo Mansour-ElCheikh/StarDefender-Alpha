@@ -1,47 +1,46 @@
 import type { GameEngineState, Alien, InputState } from '../types';
-import { GAME_HEIGHT, GAME_WIDTH } from '../constants';
-import { gameConfig } from '../src/config';
+import { gameConfig } from '../config';
 
-export const AI_CONFIG = {
-    BULLET_DETECTION_Y_FACTOR: 1/3,
-    BULLET_DETECTION_Y_OFFSET: 20,
-    EVASION_SENSITIVITY: 0.8,
-    TARGETING_TOLERANCE: 5,
-    CENTERING_TOLERANCE: 10,
-};
-
-export function runDemoAISystem(state: Pick<GameEngineState, 'player' | 'aliens' | 'alienBullets'>): InputState {
-    const { player, aliens, alienBullets } = state;
+// FIX: Update function signature to use pools and get active objects for aliens and bullets.
+export function runDemoAISystem(state: Pick<GameEngineState, 'player' | 'pools'>): InputState {
+    const { player, pools } = state;
+    const { gameWidth, gameHeight } = gameConfig.engine!;
+    const aliens = pools.aliens.getActiveObjects();
+    const alienBullets = pools.alienBullets.getActiveObjects();
     const playerConfig = gameConfig.player!;
     const alienConfig = gameConfig.aliens!;
+    const aiConfig = gameConfig.ai!;
     
     const keysPressed: Record<string, boolean> = { 'ArrowLeft': false, 'ArrowRight': false };
     let isFiring = false;
 
     // --- Evasion Logic ---
     const threateningBullet = alienBullets
-        .filter(b => b.position.y > GAME_HEIGHT * AI_CONFIG.BULLET_DETECTION_Y_FACTOR && b.position.y < player.position.y + AI_CONFIG.BULLET_DETECTION_Y_OFFSET)
+        .filter(b => b.position.y > gameHeight * aiConfig.bulletDetectionYFactor && b.position.y < player.position.y + aiConfig.bulletDetectionYOffset)
         .sort((a, b) => (player.position.y - a.position.y) - (player.position.y - b.position.y))
         [0];
 
-    if (threateningBullet && Math.abs(threateningBullet.position.x - (player.position.x + player.size.width / 2)) < player.size.width * AI_CONFIG.EVASION_SENSITIVITY) {
+    if (threateningBullet && Math.abs(threateningBullet.position.x - (player.position.x + player.size.width / 2)) < player.size.width * aiConfig.evasionSensitivity) {
         if (threateningBullet.position.x < player.position.x + player.size.width / 2) {
             keysPressed['ArrowRight'] = true;
         } else {
             keysPressed['ArrowLeft'] = true;
         }
-        return { keysPressed, isFiring: false, mousePosition: { x: 0, y: 0 } };
+        // FIX: Add missing 'activeInputMethod' property to satisfy the InputState type.
+        return { keysPressed, isFiring: false, mousePosition: { x: 0, y: 0 }, activeInputMethod: 'keyboard' };
     }
 
     // --- Targeting and Firing Logic ---
     if (aliens.length > 0) {
-        const bottomAliens = aliens.reduce<Record<number, Alien>>((acc, alien) => {
+        // FIX: The initial value for reduce must be typed for TypeScript to correctly infer
+        // the type of the accumulator and the final result. Without this, `target` would be `unknown`.
+        const bottomAliens = aliens.reduce((acc, alien) => {
             const col = Math.round(alien.initialFormationPosition.x / (alienConfig.size.width + alienConfig.formation.spacing.x));
             if (!acc[col] || acc[col].position.y < alien.position.y) {
                 acc[col] = alien;
             }
             return acc;
-        }, {});
+        }, {} as Record<number, Alien>);
 
         const targetableAliens = Object.values(bottomAliens);
         const target = targetableAliens[Math.floor(Math.random() * targetableAliens.length)];
@@ -50,22 +49,23 @@ export function runDemoAISystem(state: Pick<GameEngineState, 'player' | 'aliens'
             const playerCenterX = player.position.x + playerConfig.size.width / 2;
             const targetCenterX = target.position.x + target.size.width / 2;
             
-            if (playerCenterX < targetCenterX - AI_CONFIG.TARGETING_TOLERANCE) {
+            if (playerCenterX < targetCenterX - aiConfig.targetingTolerance) {
                 keysPressed['ArrowRight'] = true;
-            } else if (playerCenterX > targetCenterX + AI_CONFIG.TARGETING_TOLERANCE) {
+            } else if (playerCenterX > targetCenterX + aiConfig.targetingTolerance) {
                 keysPressed['ArrowLeft'] = true;
             }
         }
     } else {
         const playerCenterX = player.position.x + playerConfig.size.width / 2;
-        if (playerCenterX < GAME_WIDTH / 2 - AI_CONFIG.CENTERING_TOLERANCE) {
+        if (playerCenterX < gameWidth / 2 - aiConfig.centeringTolerance) {
             keysPressed['ArrowRight'] = true;
-        } else if (playerCenterX > GAME_WIDTH / 2 + AI_CONFIG.CENTERING_TOLERANCE) {
+        } else if (playerCenterX > gameWidth / 2 + aiConfig.centeringTolerance) {
             keysPressed['ArrowLeft'] = true;
         }
     }
 
     isFiring = aliens.length > 0;
 
-    return { keysPressed, isFiring, mousePosition: { x: 0, y: 0 } };
+    // FIX: Add missing 'activeInputMethod' property to satisfy the InputState type.
+    return { keysPressed, isFiring, mousePosition: { x: 0, y: 0 }, activeInputMethod: 'keyboard' };
 }

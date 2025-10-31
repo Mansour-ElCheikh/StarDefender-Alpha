@@ -1,16 +1,16 @@
 import type { PowerUp, Player, GameEngineState } from '../types';
-import { GAME_HEIGHT } from '../constants';
-import { gameConfig } from '../src/config';
+import { gameConfig } from '../config';
 
 export function updatePowerUpsSystem(state: GameEngineState, delta: number, deltaMultiplier: number): void {
-    const { powerUps, player, status } = state;
+    const { pools, player, status } = state;
+    const powerUpPool = pools.powerUps;
     const powerUpConfig = gameConfig.powerUps!;
+    const gameHeight = gameConfig.engine!.gameHeight;
 
-    for (let i = powerUps.length - 1; i >= 0; i--) {
-        const p = powerUps[i];
+    for (const p of powerUpPool.getActiveObjects()) {
         p.position.y += powerUpConfig.descentSpeed * deltaMultiplier;
-        if (p.position.y > GAME_HEIGHT) {
-            powerUps.splice(i, 1);
+        if (p.position.y > gameHeight) {
+            powerUpPool.release(p);
         }
     }
 

@@ -3,57 +3,91 @@
   {
     "level": 1,
     "type": "swarm",
-    "pattern": "standardGrid"
+    "pattern": "standardGrid",
+    "hasSpecialCrate": false
   },
   {
     "level": 2,
     "type": "swarm",
-    "pattern": "vShape"
+    "pattern": "swooperFront",
+    "hasSpecialCrate": false
   },
   {
     "level": 3,
     "type": "swarm",
-    "pattern": "checkerboard"
+    "pattern": "vShape",
+    "hasSpecialCrate": false
   },
   {
     "level": 4,
     "type": "swarm",
-    "pattern": "swooperFront"
+    "pattern": "beamerIntro",
+    "hasSpecialCrate": false
   },
   {
     "level": 5,
-    "type": "challenge",
-    "pattern": "alternatingRows"
+    "type": "swarm",
+    "pattern": "tankIntro",
+    "hasSpecialCrate": false
   },
   {
     "level": 6,
     "type": "swarm",
-    "pattern": "standardGrid",
-    "overrides": {
-      "alienFireRate": 650
-    }
+    "pattern": "disruptorIntro",
+    "hasSpecialCrate": false
   },
   {
     "level": 7,
     "type": "swarm",
-    "pattern": "vShape",
-    "overrides": {
-      "alienFormationSpeed": 2.8
-    }
+    "pattern": "tanksAndSwoopers",
+    "hasSpecialCrate": false
   },
   {
     "level": 8,
     "type": "swarm",
-    "pattern": "checkerboard"
+    "pattern": "disruptorsAndStandards",
+    "hasSpecialCrate": false
   },
   {
     "level": 9,
-    "type": "swarm",
-    "pattern": "swooperFront"
+    "type": "challenge",
+    "pattern": "challengeMix",
+    "hasSpecialCrate": true
   },
   {
     "level": 10,
+    "type": "swarm",
+    "pattern": "beamerWall",
+    "hasSpecialCrate": true
+  },
+  {
+    "level": 11,
+    "type": "swarm",
+    "pattern": "tankWall",
+    "hasSpecialCrate": true
+  },
+  {
+    "level": 12,
+    "type": "swarm",
+    "pattern": "allStars",
+    "hasSpecialCrate": true
+  },
+  {
+    "level": 13,
+    "type": "swarm",
+    "pattern": "checkerboard",
+    "hasSpecialCrate": true
+  },
+  {
+    "level": 14,
+    "type": "challenge",
+    "pattern": "challengeWithBeamers",
+    "hasSpecialCrate": true
+  },
+  {
+    "level": 15,
     "type": "boss",
-    "pattern": "boss_1"
+    "pattern": "boss_1",
+    "hasSpecialCrate": false
   }
 ]

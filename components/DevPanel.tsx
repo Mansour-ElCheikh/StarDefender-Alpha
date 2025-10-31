@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import { useGameStore } from '../contexts/GameContext';
-import { GAME_HEIGHT } from '../constants';
 import { GeneralTab } from './dev/GeneralTab';
 import { CalibrationTab } from './dev/CalibrationTab';
 import { PerformanceTab } from './dev/PerformanceTab';
 import { SessionTab } from './dev/SessionTab';
+import { gameConfig } from '../config';
 
-const DEV_PANEL_WIDTH = 450;
 type DevTab = 'general' | 'calibration' | 'performance' | 'session';
 
 const TabButton: React.FC<{
@@ -30,9 +29,7 @@ export const DevPanel: React.FC = () => {
     const [activeTab, setActiveTab] = useState<DevTab>('general');
     
     const { gameState } = useGameStore(state => ({ gameState: state.gameState }));
-    // FIX: The `gameState` from the store is 'playing' for both normal levels and boss battles.
-    // The type `GameState` does not include 'bossBattle', so the original comparison was invalid.
-    const isGameRunning = gameState === 'playing';
+    const isGameRunning = ['getReady', 'playing', 'bossBattle', 'levelComplete'].includes(gameState);
 
     const renderContent = () => {
         switch (activeTab) {
@@ -52,7 +49,10 @@ export const DevPanel: React.FC = () => {
     return (
         <div 
             className="relative p-4 border-4 border-yellow-400 bg-gray-900 flex flex-col items-center text-white"
-            style={{ width: `${DEV_PANEL_WIDTH}px`, height: `${GAME_HEIGHT}px`}}
+            style={{ 
+                width: `${gameConfig.ui!.devPanelWidthRem}rem`, 
+                height: `${gameConfig.engine!.gameHeight}px`
+            }}
         >
             <div className="w-full flex justify-between items-center mb-2">
                 <h2 className="text-3xl text-yellow-400 font-black">DEV MODE</h2>

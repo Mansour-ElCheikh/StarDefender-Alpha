@@ -1,13 +1,16 @@
 import type { GameEngineState } from '../types';
-import { gameConfig } from '../src/config';
+import { gameConfig } from '../config';
 
 export function updateLaserSystem(
     state: GameEngineState
 ): void {
-    const { player } = state;
+    const { player, status } = state;
     const laserConfig = gameConfig.laser!;
 
-    if (player.powerUps.laserTimer > 0) {
+    // Only activate the laser beam during active gameplay states.
+    const isGameActive = status === 'playing' || status === 'bossBattle';
+
+    if (player.powerUps.laserTimer > 0 && isGameActive) {
         state.laserBeam = {
             id: 'player_laser',
             position: { 

@@ -1,9 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArcadeButton } from './common/ArcadeButton';
 import { useGameStore } from '../contexts/GameContext';
-import { LEADERBOARD_SIZE, DEMO_GAME_OVER_DURATION } from '../constants';
-
-const MAX_PLAYER_NAME_LENGTH = 10;
+import { gameConfig } from '../config';
 
 interface GameOverScreenProps {
   isDemoMode?: boolean;
@@ -15,13 +13,17 @@ export const GameOverScreen: React.FC<GameOverScreenProps> = ({ isDemoMode = fal
     leaderboardState, 
     startGame, 
     backToIntro, 
-    addNewHighScore 
+    addNewHighScore,
+    play,
+    difficulty,
   } = useGameStore(state => ({
     lastScore: state.lastScore,
     leaderboardState: state.leaderboardState,
     startGame: state.startGame,
     backToIntro: state.backToIntro,
     addNewHighScore: state.addNewHighScore,
+    play: state.play,
+    difficulty: state.difficulty,
   }));
   
   const highScores = leaderboardState.scores;
@@ -29,17 +31,18 @@ export const GameOverScreen: React.FC<GameOverScreenProps> = ({ isDemoMode = fal
   const [name, setName] = useState('');
   const [isNewHighScore, setIsNewHighScore] = useState(false);
   const [scoreSubmitted, setScoreSubmitted] = useState(false);
+  const [warning, setWarning] = useState<string | null>(null);
   const demoTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (isDemoMode) {
       demoTimerRef.current = window.setTimeout(() => {
         backToIntro();
-      }, DEMO_GAME_OVER_DURATION);
+      }, gameConfig.gameplay!.demoGameOverDuration);
     } else {
       // Check against the fetched scores, but only if they are not loading and there's no error
       if (!leaderboardState.isLoading && !leaderboardState.error) {
-        if (highScores.length < LEADERBOARD_SIZE || score > (highScores[highScores.length - 1]?.score ?? 0)) {
+        if (highScores.length < gameConfig.gameplay!.leaderboardSize || score > (highScores[highScores.length - 1]?.score ?? 0)) {
           setIsNewHighScore(true);
         }
       }
@@ -51,15 +54,32 @@ export const GameOverScreen: React.FC<GameOverScreenProps> = ({ isDemoMode = fal
     };
   }, [isDemoMode, score, highScores, backToIntro, leaderboardState.isLoading, leaderboardState.error]);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  // FIX: Extracted logic to a separate function to match ArcadeButton's onClick signature.
+  const handleScoreSubmit = () => {
     if (name.trim()) {
       addNewHighScore(name.trim());
       setScoreSubmitted(true);
+      setWarning(null);
+    } else {
+      setWarning('Please enter a name!');
+      play('select');
+    }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    handleScoreSubmit();
+  };
+
+  const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setName(e.target.value);
+    if (warning) {
+      setWarning(null);
     }
   };
   
   const handleSkip = () => {
+    play('select');
     setIsNewHighScore(false);
     setScoreSubmitted(true);
   }
@@ -74,45 +94,42 @@ export const GameOverScreen: React.FC<GameOverScreenProps> = ({ isDemoMode = fal
       )}
 
       {!isDemoMode && isNewHighScore && !scoreSubmitted && (
-        <div className="flex flex-col items-center mb-8 animate-fade-in-up">
-          <form onSubmit={handleSubmit} className="flex flex-col items-center">
+        <div className="w-full max-w-sm flex flex-col items-center mb-8 animate-fade-in-up">
+          <form onSubmit={handleSubmit} className="w-full flex flex-col items-center">
             <label htmlFor="playerNameInput" className="text-3xl text-glow-yellow text-yellow-300 mb-4 animate-blink">NEW HIGH SCORE!</label>
             <input
               id="playerNameInput"
               type="text"
               value={name}
-              onChange={(e) => setName(e.target.value)}
-              maxLength={MAX_PLAYER_NAME_LENGTH}
-              className="w-80 bg-transparent border-4 border-purple-500 text-center text-3xl p-2 text-white focus:outline-none focus:border-pink-500 font-mono tracking-widest"
+              onChange={handleNameChange}
+              maxLength={gameConfig.gameplay!.maxPlayerNameLength}
+              className="w-full bg-transparent border-4 border-purple-500 text-center text-3xl p-2 text-white focus:outline-none focus:border-pink-500 font-mono tracking-widest"
               placeholder="_ _ _"
               autoFocus
             />
-            <button type="submit" className="mt-4 px-8 py-2 bg-pink-500 text-black font-bold text-xl hover:bg-pink-600 transition-colors border-2 border-black">
-              SUBMIT
-            </button>
+            {warning && <p className="text-red-500 mt-2 text-lg">{warning}</p>}
+            <div className="w-full mt-4 flex space-x-4">
+               <ArcadeButton onClick={handleSkip} className="text-lg py-2">
+                    SKIP
+               </ArcadeButton>
+               <ArcadeButton onClick={handleScoreSubmit} primary className="text-lg py-2">
+                    SUBMIT
+               </ArcadeButton>
+            </div>
           </form>
-          <button
-            type="button"
-            onClick={handleSkip}
-            className="mt-4 text-purple-300 hover:text-white transition-colors"
-          >
-            Skip
-          </button>
         </div>
       )}
-
-      {!isDemoMode && (scoreSubmitted || !isNewHighScore) && (
-         <div className="grid grid-cols-2 gap-6 animate-fade-in-up w-full max-w-md">
-            <ArcadeButton onClick={() => startGame({ difficulty: 'medium' })} primary className="text-xl px-6 py-3">
-                PLAY AGAIN
+      
+      {!isDemoMode && (!isNewHighScore || scoreSubmitted) && (
+        <div className="w-full max-w-sm flex flex-col items-center space-y-4 animate-fade-in-up">
+            {leaderboardState.isLoading && <p className="text-yellow-300 animate-pulse">UPDATING LEADERBOARD...</p>}
+            <ArcadeButton onClick={() => startGame({ difficulty })} primary disabled={leaderboardState.isLoading}>
+                Restart
             </ArcadeButton>
-             <ArcadeButton 
-                onClick={backToIntro} 
-                className="text-xl px-6 py-3 border-purple-400 text-purple-400 hover:bg-purple-400"
-              >
-                MAIN MENU
+            <ArcadeButton onClick={backToIntro} disabled={leaderboardState.isLoading}>
+                Main Menu
             </ArcadeButton>
-         </div>
+        </div>
       )}
     </div>
   );

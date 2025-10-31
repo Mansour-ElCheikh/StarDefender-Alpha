@@ -1,15 +1,16 @@
 import type { GameEngineState } from '../types';
 
 export function updateParticlesSystem(state: GameEngineState, delta: number, deltaMultiplier: number): void {
-    const { particles } = state;
-    for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
+    const { pools } = state;
+    const particlePool = pools.particles;
+    
+    for (const p of particlePool.getActiveObjects()) {
         p.life -= delta;
         p.position.x += p.velocity.x * deltaMultiplier;
         p.position.y += p.velocity.y * deltaMultiplier;
 
         if (p.life <= 0) {
-            particles.splice(i, 1);
+            particlePool.release(p);
         }
     }
 }

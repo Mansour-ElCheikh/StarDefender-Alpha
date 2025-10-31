@@ -1,17 +1,24 @@
 import React from 'react';
-import { useGameStore } from '../../contexts/GameContext';
+import type { InputState } from '../../types';
 
-export const TouchFireButton: React.FC = () => {
-  const setIsFiring = useGameStore(state => state.setIsFiring);
+interface TouchFireButtonProps {
+    inputStateRef: React.RefObject<InputState>;
+}
+
+export const TouchFireButton: React.FC<TouchFireButtonProps> = ({ inputStateRef }) => {
 
   const handlePress = (e: React.TouchEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    setIsFiring(true);
+    if (inputStateRef.current) {
+        inputStateRef.current.isFiring = true;
+    }
   };
 
   const handleRelease = (e: React.TouchEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    setIsFiring(false);
+    if (inputStateRef.current) {
+        inputStateRef.current.isFiring = false;
+    }
   };
 
   return (
@@ -20,6 +27,7 @@ export const TouchFireButton: React.FC = () => {
       onTouchStart={handlePress}
       onTouchEnd={handleRelease}
       onTouchCancel={handleRelease}
+      aria-label="Fire weapon"
     >
       <div className="w-16 h-16 bg-pink-500/50 rounded-full" />
     </button>

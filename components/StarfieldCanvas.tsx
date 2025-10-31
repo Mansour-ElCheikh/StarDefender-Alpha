@@ -1,14 +1,6 @@
 import React, { useRef, useEffect } from 'react';
+import { gameConfig } from '../config';
 
-const BACKGROUND_STAR_COUNT = 500;
-const BACKGROUND_FADE_OPACITY = 0.25;
-const STAR_RADIUS_MIN = 0.8;
-const STAR_RADIUS_MAX = 2.6;
-const STAR_ALPHA_MIN = 0.3;
-const STAR_ALPHA_MAX = 1.0;
-const STAR_SPEED_MIN = 0.5;
-const STAR_SPEED_MAX = 2.0;
-const BACKGROUND_CANVAS_OPACITY = 'opacity-40';
 
 export const StarfieldCanvas: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -18,36 +10,45 @@ export const StarfieldCanvas: React.FC = () => {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+    
+    const { fadeOpacity, layers: starLayers } = gameConfig.ui!.starfield;
 
     let animationFrameId: number;
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
-    const stars = Array.from({ length: BACKGROUND_STAR_COUNT }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      radius: Math.random() * (STAR_RADIUS_MAX - STAR_RADIUS_MIN) + STAR_RADIUS_MIN,
-      alpha: Math.random() * (STAR_ALPHA_MAX - STAR_ALPHA_MIN) + STAR_ALPHA_MIN,
-      speed: Math.random() * (STAR_SPEED_MAX - STAR_SPEED_MIN) + STAR_SPEED_MIN,
-    }));
+    const layers = starLayers.map(layerConfig => 
+        Array.from({ length: layerConfig.count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * (layerConfig.radiusMax - layerConfig.radiusMin) + layerConfig.radiusMin,
+          alpha: Math.random() * (layerConfig.alphaMax - layerConfig.alphaMin) + layerConfig.alphaMin,
+          speed: Math.random() * (layerConfig.speedMax - layerConfig.speedMin) + layerConfig.speedMin,
+        }))
+    );
 
     const render = () => {
-      ctx.fillStyle = `rgba(0, 0, 0, ${BACKGROUND_FADE_OPACITY})`;
+      ctx.fillStyle = `rgba(0, 0, 0, ${fadeOpacity})`;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#FFF';
       
-      stars.forEach(star => {
-        star.y += star.speed;
-        if (star.y > canvas.height) {
-          star.y = 0;
-          star.x = Math.random() * canvas.width;
-        }
-        ctx.beginPath();
-        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-        ctx.globalAlpha = star.alpha;
-        ctx.fill();
+      layers.forEach((stars, layerIndex) => {
+          const layerConfig = starLayers[layerIndex];
+          ctx.fillStyle = layerConfig.color;
+
+          stars.forEach(star => {
+              star.y += star.speed;
+              if (star.y > canvas.height) {
+                  star.y = 0;
+                  star.x = Math.random() * canvas.width;
+              }
+              ctx.beginPath();
+              ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+              ctx.globalAlpha = star.alpha;
+              ctx.fill();
+          });
       });
       
+      ctx.globalAlpha = 1.0;
       animationFrameId = window.requestAnimationFrame(render);
     };
 
@@ -68,7 +69,8 @@ export const StarfieldCanvas: React.FC = () => {
   return (
     <canvas 
       ref={canvasRef} 
-      className={`absolute top-0 left-0 w-full h-full z-0 ${BACKGROUND_CANVAS_OPACITY}`} 
+      className="absolute top-0 left-0 w-full h-full z-0"
+      style={{ opacity: gameConfig.ui?.starfield?.canvasOpacity ?? 0.4 }}
     />
   );
 };

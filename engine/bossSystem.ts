@@ -1,17 +1,17 @@
 import type { GameEngineState, Boss, Alien, Particle, Bullet } from '../types';
 import type { ParticleSpawner } from './spawnerSystem';
-import { GAME_WIDTH, GAME_HEIGHT } from '../constants';
-import { gameConfig } from '../src/config';
+import { gameConfig } from '../config';
 
 export function setupBossSystem(level: number): Boss {
     const bossConfig = gameConfig.boss!;
     const gameplayConfig = gameConfig.gameplay!;
+    const engineConfig = gameConfig.engine!;
     const encounterCount = Math.floor(level / gameplayConfig.bossLevelInterval);
     const health = bossConfig.baseHealth + (encounterCount - 1) * bossConfig.healthScalingPerEncounter;
 
     return {
         id: `boss_${level}`,
-        position: { x: GAME_WIDTH / 2 - bossConfig.size.width / 2, y: -bossConfig.size.height },
+        position: { x: engineConfig.gameWidth / 2 - bossConfig.size.width / 2, y: -bossConfig.size.height },
         size: { ...bossConfig.size },
         velocity: { x: 0, y: bossConfig.enterSpeed },
         health: health,
@@ -51,7 +51,7 @@ function fireSweepingBarrage(state: GameEngineState, delta: number) {
         
         const angle = boss.sweepAngle * (Math.PI / 180);
         const speed = gameConfig.bullets!.player.speed * attackConfig.bulletSpeedMod;
-        state.alienBullets.push(createBossBullet(boss, { x: Math.sin(angle) * speed, y: Math.cos(angle) * speed }));
+        createBossBullet(state, { x: Math.sin(angle) * speed, y: Math.cos(angle) * speed });
         
         boss.sweepAngle += attackConfig.angleStep * boss.sweepDirection;
         if (boss.sweepAngle > attackConfig.maxAngle || boss.sweepAngle < -attackConfig.maxAngle) {
@@ -94,7 +94,7 @@ function firePredictiveVolley(state: GameEngineState, delta: number) {
             const speed = gameConfig.bullets!.player.speed * attackConfig.bulletSpeedMod;
             const velocity = dist > 0 ? { x: (dx / dist) * speed, y: (dy / dist) * speed } : { x: 0, y: speed };
             
-            state.alienBullets.push(createBossBullet(boss, velocity));
+            createBossBullet(state, velocity);
             
             boss.predictiveVolley.shotsFired++;
             boss.predictiveVolley.cooldown = attackConfig.shotDelay;
@@ -137,7 +137,7 @@ function fireTargetedVolley(state: GameEngineState, delta: number) {
             const speed = gameConfig.bullets!.player.speed * attackConfig.bulletSpeedMod;
             const velocity = dist > 0 ? { x: (dx / dist) * speed, y: (dy / dist) * speed } : { x: 0, y: speed };
             
-            state.alienBullets.push(createBossBullet(boss, velocity));
+            createBossBullet(state, velocity);
             
             boss.targetedVolley.shotsFired++;
             boss.targetedVolley.cooldown = attackConfig.shotDelay;
@@ -158,7 +158,7 @@ function spawnMinions(state: GameEngineState, delta: number) {
     boss.actionTimer -= delta;
     if (boss.actionTimer <= 0) {
         for (let i = 0; i < minionConfig.spawnCount; i++) {
-            state.aliens.push(createBossMinion(boss));
+            createBossMinion(state);
         }
         boss.actionTimer = minionConfig.spawnInterval;
     }
@@ -173,10 +173,16 @@ export function updateBossSystem(
     deltaMultiplier: number,
     particleSpawner: ParticleSpawner
 ): void {
-    const { boss, player } = state;
+    const { boss, player, status } = state;
     if (!boss) return;
+
+    // Pause all boss logic if the game is not in an active battle state (e.g., getReady)
+    if (status !== 'bossBattle') {
+        return;
+    }
     
     const bossConfig = gameConfig.boss!;
+    const engineConfig = gameConfig.engine!;
     const gameplayConfig = gameConfig.gameplay!;
 
     // Handle defeat sequence first
@@ -206,8 +212,14 @@ export function updateBossSystem(
     if (boss.health <= 0) {
         boss.defeatedPhase = 'dying';
         boss.defeatedTimer = bossConfig.defeatedDurationDying;
-        state.aliens = state.aliens.filter(a => a.type !== 'minion'); // Clear minions
-        state.alienBullets = state.alienBullets.filter(b => b.owner !== 'boss'); // Clear boss bullets
+        
+        // Clear minions and boss bullets
+        state.pools.aliens.getActiveObjects().forEach(a => {
+            if (a.type === 'minion') state.pools.aliens.release(a);
+        });
+        state.pools.alienBullets.getActiveObjects().forEach(b => {
+            if (b.owner === 'boss') state.pools.alienBullets.release(b);
+        });
         return;
     }
 
@@ -235,7 +247,7 @@ export function updateBossSystem(
         case 'phase3':
             // Standard patrol movement
             boss.position.x += boss.velocity.x * deltaMultiplier;
-            if (boss.position.x <= 0 || boss.position.x + boss.size.width >= GAME_WIDTH) {
+            if (boss.position.x <= 0 || boss.position.x + boss.size.width >= engineConfig.gameWidth) {
                 boss.velocity.x *= -1;
             }
 
@@ -269,7 +281,7 @@ export function updateBossSystem(
             if (boss.isChargingDash) {
                 // Continue horizontal movement while charging
                 boss.position.x += boss.velocity.x * deltaMultiplier;
-                if (boss.position.x <= 0 || boss.position.x + boss.size.width >= GAME_WIDTH) {
+                if (boss.position.x <= 0 || boss.position.x + boss.size.width >= engineConfig.gameWidth) {
                     boss.velocity.x *= -1;
                 }
 
@@ -279,7 +291,7 @@ export function updateBossSystem(
                     boss.isDashing = true;
                     
                     const targetX = player.position.x + player.size.width / 2;
-                    const targetY = GAME_HEIGHT;
+                    const targetY = engineConfig.gameHeight;
                     const dx = targetX - (boss.position.x + boss.size.width / 2);
                     const dy = targetY - (boss.position.y + boss.size.height / 2);
                     const dist = Math.sqrt(dx * dx + dy * dy);
@@ -295,15 +307,15 @@ export function updateBossSystem(
                 boss.position.y += boss.velocity.y * deltaMultiplier;
 
                 // Boundary checks during dash
-                if (boss.position.x < 0 || boss.position.x + boss.size.width > GAME_WIDTH || 
-                    boss.position.y < 0 || boss.position.y + boss.size.height > GAME_HEIGHT) {
+                if (boss.position.x < 0 || boss.position.x + boss.size.width > engineConfig.gameWidth || 
+                    boss.position.y < 0 || boss.position.y + boss.size.height > engineConfig.gameHeight) {
                     boss.dashDurationTimer = 0; // End dash if it hits a boundary
                 }
 
                 if (boss.dashDurationTimer <= 0) {
                     boss.isDashing = false;
                     boss.phase = 'returning';
-                    boss.velocity.x = bossConfig.speed * (boss.position.x < GAME_WIDTH / 2 ? 1 : -1);
+                    boss.velocity.x = bossConfig.speed * (boss.position.x < engineConfig.gameWidth / 2 ? 1 : -1);
                 }
             }
             break;
@@ -311,7 +323,7 @@ export function updateBossSystem(
         case 'returning':
             const targetY = bossConfig.enterY;
             boss.position.x += boss.velocity.x * deltaMultiplier;
-            if (boss.position.x <= 0 || boss.position.x + boss.size.width >= GAME_WIDTH) {
+            if (boss.position.x <= 0 || boss.position.x + boss.size.width >= engineConfig.gameWidth) {
                 boss.velocity.x *= -1;
             }
             
@@ -333,30 +345,37 @@ export function updateBossSystem(
 
 // --- UTILITY FUNCTIONS ---
 
-function createBossMinion(boss: Boss): Alien {
+function createBossMinion(state: GameEngineState): void {
+    const { boss, pools } = state;
+    if (!boss) return;
+
+    const alien = pools.aliens.get();
+    if (!alien) return;
+    
     const alienConfig = gameConfig.aliens!;
     const minionConfig = gameConfig.boss!.minions;
-    return {
-        id: `minion_${Date.now()}_${Math.random()}`,
-        position: { x: boss.position.x + Math.random() * boss.size.width, y: boss.position.y + boss.size.height },
-        size: { width: alienConfig.size.width * minionConfig.scale, height: alienConfig.size.height * minionConfig.scale },
-        velocity: { x: 0, y: minionConfig.driftSpeed },
-        type: 'minion',
-        health: 1,
-        status: 'alive',
-        initialFormationPosition: { x: 0, y: 0 },
-        isReturning: false,
-        diveParams: { type: 'targeted', delay: minionConfig.diveDelay }
-    };
+    
+    alien.position = { x: boss.position.x + Math.random() * boss.size.width, y: boss.position.y + boss.size.height };
+    alien.size = { width: alienConfig.size.width * minionConfig.scale, height: alienConfig.size.height * minionConfig.scale };
+    alien.velocity = { x: 0, y: minionConfig.driftSpeed };
+    alien.type = 'minion';
+    alien.health = 1;
+    alien.status = 'alive';
+    alien.initialFormationPosition = { x: 0, y: 0 };
+    alien.isReturning = false;
+    alien.diveParams = { type: 'targeted', delay: minionConfig.diveDelay };
 }
 
-function createBossBullet(boss: Boss, velocity: { x: number, y: number }): Bullet {
+function createBossBullet(state: GameEngineState, velocity: { x: number, y: number }): void {
+    const { boss, pools } = state;
+    if (!boss) return;
+
+    const bullet = pools.alienBullets.get();
+    if (!bullet) return;
+
     const bossBulletConfig = gameConfig.bullets!.boss;
-     return {
-        id: `bbullet_${Date.now()}_${Math.random()}`,
-        owner: 'boss',
-        position: { x: boss.position.x + boss.size.width / 2 - bossBulletConfig.size.width / 2, y: boss.position.y + boss.size.height },
-        size: { ...bossBulletConfig.size },
-        velocity: velocity,
-    };
+    bullet.owner = 'boss';
+    bullet.position = { x: boss.position.x + boss.size.width / 2 - bossBulletConfig.size.width / 2, y: boss.position.y + boss.size.height };
+    bullet.size = { ...bossBulletConfig.size };
+    bullet.velocity = velocity;
 }

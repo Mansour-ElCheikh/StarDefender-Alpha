@@ -1,16 +1,15 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { PlayerLifeIcon } from '../assets/PlayerLifeIcon';
-import type { PowerUpState, Boss, GameEngineState } from '../types';
+import type { PowerUpState, Boss, GameEngineState, Player } from '../types';
 import { SvgDefs } from '../assets/SVGIcons';
-
-const SCORE_PADDING_LENGTH = 7;
+import { gameConfig } from '../config';
 
 type TimedPowerUp = 'rapidFire' | 'spreadShot' | 'tripleShot' | 'laser';
 
 // --- Icon Components ---
 const ShieldIcon: React.FC = () => (
     <svg viewBox="0 0 24 24" className="w-full h-full">
-        <path d="M 2 8 L 12 2 L 22 8 V 18 C 22 22, 12 26, 12 26 C 12 26, 2 22, 2 18 Z" fill="none" stroke="#06b6d4" strokeWidth="2.5" />
+        <path d="M12 2.5 L3.5 8.5 V15.5 C3.5 19.64 7.21 21.5 12 21.5 C16.79 21.5 20.5 19.64 20.5 15.5 V8.5 L12 2.5 Z" fill="none" stroke="#06b6d4" strokeWidth="2" />
     </svg>
 );
 const RapidFireIcon: React.FC = () => (
@@ -80,11 +79,13 @@ interface HudProps {
   level: number;
   shieldCount: number;
   powerUps: PowerUpState;
+  isControlsReversed: boolean;
   boss: Boss | null;
   status: GameEngineState['status'];
 }
 
-export const Hud: React.FC<HudProps> = ({ score, lives, level, shieldCount, powerUps, boss }) => {
+export const Hud: React.FC<HudProps> = ({ score, lives, level, shieldCount, powerUps, isControlsReversed, boss, status }) => {
+
   const activeTimedPowerUps: PowerUpIndicatorProps[] = ([
     'rapidFire', 'spreadShot', 'tripleShot', 'laser'
   ] as const)
@@ -98,6 +99,7 @@ export const Hud: React.FC<HudProps> = ({ score, lives, level, shieldCount, powe
   const hasStatusIndicators = shieldCount > 0 || activeTimedPowerUps.length > 0;
   
   const bossHealthPercentage = boss ? Math.max(0, (boss.health / boss.maxHealth) * 100) : 0;
+  const scorePadding = gameConfig.ui!.scorePadding;
 
   return (
     <>
@@ -127,7 +129,7 @@ export const Hud: React.FC<HudProps> = ({ score, lives, level, shieldCount, powe
         </div>
         
         <div className="text-cyan-400 text-glow font-mono">
-          {score.toString().padStart(SCORE_PADDING_LENGTH, '0')}
+          {score.toString().padStart(scorePadding, '0')}
         </div>
         
         <div className="text-pink-400">
@@ -135,6 +137,12 @@ export const Hud: React.FC<HudProps> = ({ score, lives, level, shieldCount, powe
         </div>
       </header>
       
+      {isControlsReversed && (
+        <div className="absolute bottom-4 left-0 right-0 text-center text-4xl font-black text-red-500 animate-[blink-effect_0.8s_ease-in-out_infinite] z-20 pointer-events-none">
+          CONTROLS REVERSED
+        </div>
+      )}
+
       {boss && boss.phase !== 'entering' && (
         <div className="absolute top-16 left-1/2 -translate-x-1/2 w-1/2 p-1 border-2 border-pink-500 bg-black/50 z-20 pointer-events-none">
           <div 

@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { performanceDataRef } from '../../contexts/GameContext';
-import { TARGET_FRAME_TIME } from '../../constants';
+import { gameConfig } from '../../config';
 
 interface PerformanceTabProps {
     isGameRunning: boolean;
@@ -12,7 +12,6 @@ const MAX_FRAME_TIME = 50; // ms, for graph scaling (corresponds to 20 FPS)
 
 export const PerformanceTab: React.FC<PerformanceTabProps> = ({ isGameRunning }) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
-    // FIX: Initialize useRef with null and update type to handle null value, consistent with other parts of the app.
     const animationFrameId = useRef<number | null>(null);
     const latestFps = useRef<number>(0);
     const latestLogicTime = useRef<number>(0);
@@ -43,7 +42,7 @@ export const PerformanceTab: React.FC<PerformanceTabProps> = ({ isGameRunning })
             ctx.lineWidth = 0.5;
             ctx.beginPath();
             // 60 FPS line
-            const y60 = GRAPH_HEIGHT - (TARGET_FRAME_TIME / MAX_FRAME_TIME) * GRAPH_HEIGHT;
+            const y60 = GRAPH_HEIGHT - (gameConfig.engine!.targetFrameTime / MAX_FRAME_TIME) * GRAPH_HEIGHT;
             ctx.moveTo(0, y60);
             ctx.lineTo(GRAPH_WIDTH, y60);
              // 30 FPS line

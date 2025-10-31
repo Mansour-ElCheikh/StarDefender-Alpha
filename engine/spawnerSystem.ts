@@ -1,6 +1,6 @@
 import type { Particle, Alien, Boss, Vector, Size } from '../types';
-import { gameConfig } from '../config';
-import type { ObjectPool } from './objectPool';
+import { gameConfig } from '../src/config';
+import type { ObjectPool } from '../src/engine/objectPool';
 
 type ParticleRequest = 
     | { type: 'alien_explosion', entity: Alien }

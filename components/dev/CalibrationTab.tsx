@@ -1,7 +1,7 @@
 import React from 'react';
 import type { DevSettings } from '../../types';
 import { useGameStore } from '../../contexts/GameContext';
-import { gameConfig } from '../../config';
+import { gameConfig } from '../../src/config';
 
 const DEV_SLIDER_CONFIGS = {
     alienFormationSpeed: { min: 0.5, max: 10, step: 0.1 },

@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { performanceDataRef } from '../../contexts/GameContext';
-import { gameConfig } from '../../config';
+import { TARGET_FRAME_TIME } from '../../constants';
 
 interface PerformanceTabProps {
     isGameRunning: boolean;
@@ -42,7 +42,7 @@ export const PerformanceTab: React.FC<PerformanceTabProps> = ({ isGameRunning })
             ctx.lineWidth = 0.5;
             ctx.beginPath();
             // 60 FPS line
-            const y60 = GRAPH_HEIGHT - (gameConfig.engine!.targetFrameTime / MAX_FRAME_TIME) * GRAPH_HEIGHT;
+            const y60 = GRAPH_HEIGHT - (TARGET_FRAME_TIME / MAX_FRAME_TIME) * GRAPH_HEIGHT;
             ctx.moveTo(0, y60);
             ctx.lineTo(GRAPH_WIDTH, y60);
              // 30 FPS line

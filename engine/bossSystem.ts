@@ -1,6 +1,6 @@
 import type { GameEngineState, Boss, Alien, Particle, Bullet } from '../types';
 import type { ParticleSpawner } from './spawnerSystem';
-import { gameConfig } from '../config';
+import { gameConfig } from '../src/config';
 
 export function setupBossSystem(level: number): Boss {
     const bossConfig = gameConfig.boss!;

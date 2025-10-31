@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import type { Difficulty, HighScore } from '../types';
 import { ArcadeButton } from './common/ArcadeButton';
 import { useGameStore } from '../contexts/GameContext';
-import { gameConfig } from '../config';
+import { gameConfig } from '../src/config';
 
 const difficulties: Difficulty[] = ['easy', 'medium', 'hard'];
 

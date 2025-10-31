@@ -1,6 +1,13 @@
 import type { ReactNode } from "react";
-import type { ObjectPool } from "./engine/objectPool";
-import type { Quadtree } from "./engine/Quadtree";
+import type { ObjectPool } from "./src/engine/objectPool";
+import { GameSlice } from "./src/stores/gameSlice";
+import { UiSlice } from "./src/stores/uiSlice";
+import { AudioSlice } from "./src/stores/audioSlice";
+import { DevSlice } from "./src/stores/devSlice";
+import { LeaderboardSlice } from "./src/stores/leaderboardSlice";
+import { SessionSlice } from "./src/stores/sessionSlice";
+import { InputSlice } from "./src/stores/inputSlice";
+import type { Quadtree } from "./src/engine/Quadtree";
 
 export interface Vector {
     x: number;
@@ -357,83 +364,6 @@ export interface GameConfig {
 }
 
 export type SaveStatus = 'idle' | 'saving' | 'success' | 'error';
-
-// --- Zustand Store Slice Interfaces ---
-
-export interface GameSlice {
-    gameState: GameState;
-    difficulty: Difficulty;
-    lastScore: number | null;
-    isUserInteracted: boolean;
-    devStartLevel: number | null;
-    setGameState: (gameState: GameState) => void;
-    setDifficulty: (difficulty: Difficulty) => void;
-    startGame: (options: { difficulty: Difficulty; startLevel?: number; isDemo?: boolean }) => void;
-    handleGameOver: (score: number, stats: GameSessionStats) => void;
-    backToIntro: () => void;
-    initializeFromConfig: (config: GameConfig) => void;
-}
-
-export interface UiSlice {
-    uiScale: number;
-    isSettingsOpen: boolean;
-    isDevPanelOpen: boolean;
-    font: FontTheme;
-    isVibrationEnabled: boolean;
-    loadingError: { title: string; message: string; } | null;
-    setUiScale: (scale: number) => void;
-    toggleSettings: () => void;
-    toggleDevPanel: () => void;
-    setFont: (font: FontTheme) => void;
-    toggleVibration: () => void;
-    setLoadingError: (errorInfo: { title: string; message: string; }) => void;
-}
-
-export interface AudioSlice {
-    sfxVolume: number;
-    bgmVolume: number;
-    isMuted: boolean;
-    setSfxVolume: (volume: number) => void;
-    setBgmVolume: (volume: number) => void;
-    toggleMute: () => void;
-    play: (sound: SoundEffect) => void;
-    stop: (sound: SoundEffect) => void;
-    stopAllSounds: () => void;
-}
-
-export interface DevSlice {
-    devSettings: DevSettings;
-    setDevSetting: <K extends keyof DevSettings>(key: K, value: DevSettings[K]) => void;
-    setDevSettingsObject: (settings: DevSettings) => void;
-    resetDevSettings: (difficulty: Difficulty) => DevSettings;
-    addDevCommand: (command: DevCommand) => void;
-}
-
-export interface LeaderboardState {
-  scores: HighScore[];
-  isLoading: boolean;
-  error: string | null;
-}
-
-export interface LeaderboardSlice {
-    leaderboardState: LeaderboardState;
-    fetchHighScores: () => Promise<void>;
-    addNewHighScore: (name: string) => void;
-}
-
-export interface SessionSlice {
-    currentSessionStats: GameSessionStats | null;
-    lastSessionLog: SessionLog | null;
-    saveStatus: SaveStatus;
-    error: string | null;
-    setCurrentSessionStats: (stats: GameSessionStats) => void;
-    saveLastSessionLog: () => Promise<void>;
-}
-
-export interface InputSlice {
-    // This slice is now empty as the isFiring state has been moved to a ref
-    // within the game engine for better performance and decoupling.
-}
 
 
 // --- Main Zustand Store Type ---

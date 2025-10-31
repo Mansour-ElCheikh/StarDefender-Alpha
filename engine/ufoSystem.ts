@@ -5,7 +5,7 @@
   Please let me know if you have any questions.
 */
 import type { GameEngineState, SoundEffect } from '../types';
-import { gameConfig } from '../config';
+import { gameConfig } from '../src/config';
 
 export function updateUfoSystem(state: GameEngineState, deltaMultiplier: number, soundsToPlay: Set<SoundEffect>, soundsToStop: Set<SoundEffect>): void {
     const ufoConfig = gameConfig.ufo!;

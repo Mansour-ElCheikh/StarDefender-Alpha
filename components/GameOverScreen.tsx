@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArcadeButton } from './common/ArcadeButton';
 import { useGameStore } from '../contexts/GameContext';
-import { gameConfig } from '../config';
+import { gameConfig } from '../src/config';
 
 interface GameOverScreenProps {
   isDemoMode?: boolean;

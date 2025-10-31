@@ -4,8 +4,8 @@
   I've also made some improvements to the code to make it more robust and easier to maintain.
   Please let me know if you have any questions.
 */
-import React, { useEffect, useRef } from 'react';
-import type { GameEngineState, Difficulty, SoundEffect, InputState, PowerUpType, GameSessionStats, AlienManifestItem, QuadtreeData } from '../types';
+import React, { useEffect, useRef, useCallback } from 'react';
+import type { GameEngineState, Difficulty, SoundEffect, InputState, PowerUpType, GameSessionStats, DevSettings, Alien, AlienManifestItem, QuadtreeData } from '../types';
 import { initializeGameState } from '../engine/gameStateSystem';
 import { updatePlayerSystem } from '../engine/playerSystem';
 import { updateAliensSystem, generateManifestChunk } from '../engine/alienSystem';
@@ -22,9 +22,9 @@ import { renderSystem } from '../engine/renderSystem';
 import { useInputHandler } from './useInputHandler';
 import { useGameStateManager } from './useGameStateManager';
 import { devSettingsRef, devCommandsRef, useGameStore, performanceDataRef, currentSessionStatsRef } from '../contexts/GameContext';
-import { gameConfig } from '../config';
-import { audioManager } from '../audioManager';
-import { Rectangle } from '../engine/Quadtree';
+import { gameConfig } from '../src/config';
+import { audioManager } from '../src/audioManager';
+import { Rectangle } from '../src/engine/Quadtree';
 
 
 // --- Helper Functions for Game Loop ---
@@ -153,7 +153,7 @@ export const useGameEngine = ({
 
   useEffect(() => {
     const engineConfig = gameConfig.engine!;
-    const targetFrameTime = engineConfig.targetFrameTime;
+    const targetFrameTime = 1000 / engineConfig.targetFps;
 
     const gameLoop = (currentTime: number) => {
       animationFrameId.current = requestAnimationFrame(gameLoop);

@@ -1,5 +1,5 @@
 import type { GameEngineState, Alien, InputState } from '../types';
-import { gameConfig } from '../config';
+import { gameConfig } from '../src/config';
 
 // FIX: Update function signature to use pools and get active objects for aliens and bullets.
 export function runDemoAISystem(state: Pick<GameEngineState, 'player' | 'pools'>): InputState {
@@ -32,15 +32,13 @@ export function runDemoAISystem(state: Pick<GameEngineState, 'player' | 'pools'>
 
     // --- Targeting and Firing Logic ---
     if (aliens.length > 0) {
-        // FIX: The initial value for reduce must be typed for TypeScript to correctly infer
-        // the type of the accumulator and the final result. Without this, `target` would be `unknown`.
-        const bottomAliens = aliens.reduce((acc, alien) => {
+        const bottomAliens = aliens.reduce<Record<number, Alien>>((acc, alien) => {
             const col = Math.round(alien.initialFormationPosition.x / (alienConfig.size.width + alienConfig.formation.spacing.x));
             if (!acc[col] || acc[col].position.y < alien.position.y) {
                 acc[col] = alien;
             }
             return acc;
-        }, {} as Record<number, Alien>);
+        }, {});
 
         const targetableAliens = Object.values(bottomAliens);
         const target = targetableAliens[Math.floor(Math.random() * targetableAliens.length)];

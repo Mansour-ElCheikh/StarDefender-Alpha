@@ -1,8 +1,22 @@
 import { StateCreator } from 'zustand';
-import type { GameStore, GameSlice, GameState, Difficulty, GameSessionStats, GameConfig } from '../types';
+import type { GameStore, GameState, Difficulty, GameSessionStats, GameConfig } from '../../types';
 import { audioManager } from '../audioManager';
 import { getMergedLevelSettings } from '../config';
-import { devSettingsRef, devCommandsRef, sessionLogRef } from '../contexts/GameContext';
+import { devSettingsRef, devCommandsRef, sessionLogRef } from '../../contexts/GameContext';
+
+export interface GameSlice {
+    gameState: GameState;
+    difficulty: Difficulty;
+    lastScore: number | null;
+    isUserInteracted: boolean;
+    devStartLevel: number | null;
+    setGameState: (gameState: GameState) => void;
+    setDifficulty: (difficulty: Difficulty) => void;
+    startGame: (options: { difficulty: Difficulty; startLevel?: number; isDemo?: boolean }) => void;
+    handleGameOver: (score: number, stats: GameSessionStats) => void;
+    backToIntro: () => void;
+    initializeFromConfig: (config: GameConfig) => void;
+}
 
 function generateUUID(): string {
   // A simple RFC4122 version 4 compliant UUID generator

@@ -1,9 +1,9 @@
 import type { GameEngineState, Difficulty, DevSettings, LevelDesign, Alien, Bullet, Particle, PowerUp, Ufo, AlienManifestItem, QuadtreeData, EnemyBeam, DisruptorOrb } from '../types';
-import { getLevelDesign } from '../config';
+import { getLevelDesign } from '../src/config';
 import { setupBossSystem } from './bossSystem';
-import { gameConfig } from '../config';
-import { ObjectPool } from './objectPool';
-import { Quadtree, Rectangle } from './Quadtree';
+import { gameConfig } from '../src/config';
+import { ObjectPool } from '../src/engine/objectPool';
+import { Quadtree, Rectangle } from '../src/engine/Quadtree';
 
 // --- Object Factories for Pooling ---
 const createAlien = (): Alien => ({

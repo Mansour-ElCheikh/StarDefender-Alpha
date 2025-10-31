@@ -18,19 +18,14 @@ Star Defender is a modern, web-based fixed-shooter game that pays homage to clas
   - [Alien Types](#alien-types)
 - [Key Features](#key-features)
 - [Getting Started](#getting-started)
-- [Testing](#testing)
 - [Firebase Integration](#firebase-integration)
-  - [Setup Required](#setup-required)
-  - [Firestore Security Rules](#firestore-security-rules)
 
 ## Tech Stack
 
 - **Frontend:** React, TypeScript
-- **Build Tool:** Vite
 - **State Management:** Zustand
 - **Rendering:** HTML5 Canvas API
-- **Styling:** Tailwind CSS
-- **Testing:** Vitest, JSDOM
+- **Styling:** Tailwind CSS (via CDN)
 - **Backend:** Firebase (Firestore for leaderboards and session logging)
 
 ## Project Structure
@@ -43,8 +38,7 @@ The codebase is organized to separate concerns, making it modular and maintainab
 │   ├── gameConfig.json   # Core gameplay mechanics, stats, and balance values
 │   └── levels.json       # Defines the sequence and patterns for each level
 ├── src/
-│   ├── __tests__/        # Vitest test files
-│   ├── assets/           # SVG definitions and icons
+│   ├── assets/           # SVG definitions and obsolete React sprite components
 │   ├── components/       # React components for UI (HUD, menus, etc.)
 │   ├── contexts/         # Zustand store setup
 │   ├── engine/           # Core game logic, decoupled from React
@@ -52,8 +46,7 @@ The codebase is organized to separate concerns, making it modular and maintainab
 │   ├── stores/           # Zustand store slices for state management
 │   ├── App.tsx           # Main application component
 │   └── index.tsx         # Application entry point
-├── package.json          # Project dependencies and scripts
-└── vite.config.ts        # Vite and Vitest configuration
+└── README.md             # This file
 ```
 
 ## Core Architecture
@@ -138,37 +131,15 @@ The game features several alien types, each with unique behaviors configured in 
 
 ## Key Features
 
-- **Retro Aesthetics:** Achieved through CSS for a CRT scanline effect and barrel distortion, along with a neon-glow filter on all game assets.
+- **Retro Aesthetics:** Achieved through CSS shaders for a CRT scanline effect and barrel distortion, along with a neon-glow filter on all game assets.
 - **Dynamic Starfield:** A multi-layered, procedurally generated starfield background gives a sense of parallax and speed.
 - **Demo Mode:** If the player is idle on the intro screen, the game automatically starts a "demo mode" where an AI (`engine/aiSystem.ts`) takes control, mimicking classic arcade cabinet attract modes.
 - **Dev Panel:** Press `Ctrl+Alt+D` to open an in-game development panel. It allows for real-time tweaking of all gameplay variables defined in `gameConfig.json`, live performance monitoring, and spawning of entities for easy testing and balancing.
 
 ## Getting Started
 
-1.  **Install Dependencies:** You need Node.js and npm installed. Open a terminal in the project root and run:
-    ```bash
-    npm install
-    ```
-2.  **Start the Development Server:**
-    ```bash
-    npm run dev
-    ```
-3.  Open your browser and navigate to the local URL provided by Vite (usually `http://localhost:5173`).
-
-## Testing
-
-The project uses [Vitest](https://vitest.dev/) for unit and integration testing.
-
-- **Run all tests once:**
-  ```bash
-  npm test
-  ```
-- **Run tests in watch mode:**
-  ```bash
-  npm test -- --watch
-  ```
-
-Test files are located in the `src/__tests__` directory and follow the `*.test.ts` naming convention. The test environment is configured in `vite.config.ts`.
+1.  Open `index.html` in a web browser that supports modern JavaScript (ES modules).
+2.  All dependencies are loaded via CDN, so no `npm install` is required.
 
 ## Firebase Integration
 
@@ -177,62 +148,15 @@ The project uses Firebase Firestore for two key features:
 1.  **Leaderboard:** High scores are saved to and fetched from a `leaderboard` collection.
 2.  **Session Logging:** Anonymous gameplay data (stats, difficulty, calibration changes) is saved to a `sessions` collection on game over. This is invaluable for game balancing and analysis.
 
-### Setup Required
+**IMPORTANT: Setup Required**
 
-**IMPORTANT:** For the leaderboard and session logging to work, you must configure your own Firebase project.
+For the leaderboard and session logging to work, you must configure your own Firebase project.
 
 1.  **Create a Firebase Project:** Go to [firebase.google.com](https://firebase.google.com) and create a new project.
 2.  **Create a Web App:** In your project's settings, add a new Web App.
 3.  **Get Config:** Firebase will provide you with a `firebaseConfig` object. Copy this object.
 4.  **Update the Code:** Open the file `src/firebase.ts`. Paste your `firebaseConfig` object into this file, replacing the placeholder values.
 5.  **Enable Firestore:** In the Firebase console, go to the "Firestore Database" section and create a new database in production mode.
-6.  **Set up Security Rules:** The default security rules are too restrictive. You must update them to allow the game to function. See the section below for the recommended rules.
+6.  **Set up Security Rules:** The default security rules are very restrictive. You must configure rules in the Firebase console to allow reads and writes to your `leaderboard` and `sessions` collections. For development, you can start with rules that allow reads and writes, but be sure to secure these for a production application.
 
 If you do not complete this setup, the game will still be fully playable, but the leaderboard and session logging features will be disabled.
-
-### Firestore Security Rules
-
-To protect your database from abuse, you must apply security rules. In the Firebase console, go to `Firestore Database > Rules`, and replace the default rules with the following. These rules are designed to be secure while allowing the game's features to work.
-
-```javascript
-rules_version = '2';
-
-service cloud.firestore {
-  match /databases/{database}/documents {
-    
-    // Leaderboard Collection: Publicly readable, but writes are validated to prevent cheating.
-    match /leaderboard/{scoreId} {
-      // Allow anyone to read the list of high scores.
-      allow list, read: if true;
-      
-      // Allow anyone to create a new score, but only with valid data.
-      allow create: if request.resource.data.keys().hasAll(['name', 'score', 'difficulty', 'createdAt'])
-                      && request.resource.data.size() == 4
-                      && request.resource.data.name is string
-                      && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 10
-                      && request.resource.data.score is number
-                      && request.resource.data.score >= 0
-                      && request.resource.data.difficulty in ['easy', 'medium', 'hard']
-                      && request.resource.data.createdAt == request.time;
-                      
-      // Do not allow updates or deletes to prevent tampering with existing scores.
-      allow update, delete: if false;
-    }
-    
-    // Sessions Collection: Write-only for anonymous gameplay analytics.
-    match /sessions/{sessionId} {
-      // Nobody can read, list, update, or delete session data from the client.
-      // This data is for developer analysis only and should be accessed via the Firebase console or admin SDKs.
-      allow list, read, update, delete: if false;
-      
-      // Allow anyone to submit a new session log.
-      // Basic validation ensures the submitted data has the correct structure.
-      allow create: if request.resource.data.keys().hasAll(['playerId', 'startTime', 'difficulty', 'isDemo', 'initialSettings', 'calibrationChanges', 'finalStats'])
-                      && request.resource.data.playerId is string
-                      && request.resource.data.difficulty in ['easy', 'medium', 'hard']
-                      && request.resource.data.isDemo is bool
-                      && request.resource.data.finalStats.finalScore is number;
-    }
-  }
-}
-```

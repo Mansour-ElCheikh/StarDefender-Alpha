@@ -1,6 +1,6 @@
 import type { GameEngineState, InputState, Alien, Bullet, Player } from '../types';
-import { gameConfig } from '../config';
-import { Rectangle } from './Quadtree';
+import { gameConfig } from '../src/config';
+import { Rectangle } from '../src/engine/Quadtree';
 
 // Helper function to update all player timers, avoiding code duplication.
 function updateTimers(player: Player, delta: number): void {

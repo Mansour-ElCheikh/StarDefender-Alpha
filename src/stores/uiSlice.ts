@@ -1,5 +1,20 @@
 import { StateCreator } from 'zustand';
-import type { GameStore, FontTheme, UiSlice } from '../types';
+import type { GameStore, FontTheme } from '../../types';
+
+export interface UiSlice {
+    uiScale: number;
+    isSettingsOpen: boolean;
+    isDevPanelOpen: boolean;
+    font: FontTheme;
+    isVibrationEnabled: boolean;
+    loadingError: { title: string; message: string; } | null;
+    setUiScale: (scale: number) => void;
+    toggleSettings: () => void;
+    toggleDevPanel: () => void;
+    setFont: (font: FontTheme) => void;
+    toggleVibration: () => void;
+    setLoadingError: (errorInfo: { title: string; message: string; }) => void;
+}
 
 const safeGetLocalStorage = (key: string, defaultValue: any): any => {
     try {

@@ -4,7 +4,7 @@ import { GeneralTab } from './dev/GeneralTab';
 import { CalibrationTab } from './dev/CalibrationTab';
 import { PerformanceTab } from './dev/PerformanceTab';
 import { SessionTab } from './dev/SessionTab';
-import { gameConfig } from '../config';
+import { gameConfig } from '../src/config';
 
 type DevTab = 'general' | 'calibration' | 'performance' | 'session';
 

@@ -1,6 +1,18 @@
 import { StateCreator } from 'zustand';
-import type { GameStore, SoundEffect, AudioSlice } from '../types';
+import type { GameStore, SoundEffect } from '../../types';
 import { audioManager } from '../audioManager';
+
+export interface AudioSlice {
+    sfxVolume: number;
+    bgmVolume: number;
+    isMuted: boolean;
+    setSfxVolume: (volume: number) => void;
+    setBgmVolume: (volume: number) => void;
+    toggleMute: () => void;
+    play: (sound: SoundEffect) => void;
+    stop: (sound: SoundEffect) => void;
+    stopAllSounds: () => void;
+}
 
 const safeGetLocalStorage = (key: string, defaultValue: any): any => {
     try {

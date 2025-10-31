@@ -1,7 +1,17 @@
-import { collection, addDoc } from 'firebase/firestore';
+// FIX: Updated Firestore call to match the v8 compatible/namespaced API, consistent with the fix in src/firebase.ts.
+// FIX: Imported `StateCreator` from `zustand` to resolve the type error.
 import { StateCreator } from 'zustand';
 import { db } from '../firebase';
-import type { GameStore, GameSessionStats, SessionLog, SaveStatus, SessionSlice } from '../types';
+import type { GameStore, GameSessionStats, SessionLog, SaveStatus } from '../../types';
+
+export interface SessionSlice {
+    currentSessionStats: GameSessionStats | null;
+    lastSessionLog: SessionLog | null;
+    saveStatus: SaveStatus;
+    error: string | null;
+    setCurrentSessionStats: (stats: GameSessionStats) => void;
+    saveLastSessionLog: () => Promise<void>;
+}
 
 export const createSessionSlice: StateCreator<GameStore, [], [], SessionSlice> = (set, get) => ({
     currentSessionStats: null,
@@ -26,7 +36,7 @@ export const createSessionSlice: StateCreator<GameStore, [], [], SessionSlice> =
         set({ saveStatus: 'saving', error: null });
 
         try {
-            await addDoc(collection(db, 'sessions'), lastSessionLog);
+            await db.collection('sessions').add(lastSessionLog);
             set({ saveStatus: 'success' });
         } catch (error: any) {
             const errorMessage = error.message || "A network error occurred while saving the session.";

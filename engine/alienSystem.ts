@@ -1,6 +1,6 @@
 import type { Alien, GameEngineState, Particle, DevSettings, AlienManifestItem } from '../types';
 import type { ParticleSpawner } from './spawnerSystem';
-import { gameConfig, getLevelDesign } from '../config';
+import { gameConfig, getLevelDesign } from '../src/config';
 
 function getAlienTypeForPattern(pattern: string, row: number, col: number, aliensPerRow: number): Alien['type'] {
     switch(pattern) {

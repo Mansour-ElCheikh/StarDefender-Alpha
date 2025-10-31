@@ -2,7 +2,7 @@ import { checkCollision } from './collisionSystem';
 import { updatePlayerSystem } from './playerSystem';
 import type { GameEngineState, InputState, Player } from '../types';
 import { GAME_WIDTH, KEY_BINDINGS } from '../constants';
-import { gameConfig } from '../config';
+import { gameConfig } from '../src/config';
 import { updateBulletsSystem, handleShootingSystem } from './bulletSystem';
 import { initializeGameState } from './gameStateSystem';
 import { generateManifestChunk, updateAliensSystem } from './alienSystem';

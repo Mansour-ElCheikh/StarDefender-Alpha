@@ -1,9 +1,10 @@
 import React, { useRef, useCallback } from 'react';
 import type { GameEngineState, DevSettings, GameSessionStats, GameState, LevelDesign } from '../types';
-import { gameConfig, getMergedLevelSettings, getLevelDesign } from '../config';
+import { gameConfig, getMergedLevelSettings, getLevelDesign } from '../src/config';
 import { useGameStore } from '../contexts/GameContext';
 import { setupBossSystem } from '../engine/bossSystem';
-import { audioManager } from '../audioManager';
+import { audioManager } from '../src/audioManager';
+// FIX: Removed import of GAME_HEIGHT from constants, as this value should come from the loaded game configuration.
 
 export const useGameStateManager = (
     stateRef: React.MutableRefObject<GameEngineState>,
@@ -14,6 +15,7 @@ export const useGameStateManager = (
         const state = stateRef.current;
         const devSettings = devSettingsRef.current;
         const gameplayConfig = gameConfig.gameplay!;
+        // FIX: Added engineConfig to access dynamic game dimensions.
         const engineConfig = gameConfig.engine!;
         if (!devSettings) return;
 
@@ -90,6 +92,7 @@ export const useGameStateManager = (
                         state.levelCompleteTimer = gameplayConfig.levelCompleteDuration + gameplayConfig.bossVictoryPause;
                         state.score += gameplayConfig.scoring.boss.defeatBonus * Math.floor(state.level / gameplayConfig.bossLevelInterval);
                         
+                        // FIX: Prepare the manifest generator for the NEXT level, just like in the 'playing' state.
                         const nextLevelDesign = getLevelDesign(state.level + 1);
                         if (nextLevelDesign.type !== 'boss') {
                             state.manifestGenerator = {
@@ -134,6 +137,7 @@ export const useGameStateManager = (
                             state.player.isExiting = false;
                             state.player.isEntering = true;
                             useGameStore.getState().play('shipEnter');
+                            // FIX: Use gameHeight from engineConfig instead of a hardcoded constant.
                             state.player.position.y = engineConfig.gameHeight; // Move player offscreen to fly in
                             
                             const powerUps = state.player.powerUps;

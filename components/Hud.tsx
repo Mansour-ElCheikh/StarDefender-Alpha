@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { PlayerLifeIcon } from '../assets/PlayerLifeIcon';
 import type { PowerUpState, Boss, GameEngineState, Player } from '../types';
 import { SvgDefs } from '../assets/SVGIcons';
-import { gameConfig } from '../config';
+import { gameConfig } from '../src/config';
 
 type TimedPowerUp = 'rapidFire' | 'spreadShot' | 'tripleShot' | 'laser';
 

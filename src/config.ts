@@ -1,5 +1,5 @@
 // src/config.ts
-import type { LevelDesign, GameConfig, DevSettings, Difficulty } from './types';
+import type { LevelDesign, GameConfig, DevSettings, Difficulty } from '../types';
 
 // Custom error for configuration issues.
 export class ConfigValidationError extends Error {

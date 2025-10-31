@@ -1,5 +1,5 @@
 import React from 'react';
-import { gameConfig } from '../config';
+import { gameConfig } from '../src/config';
 
 
 export const SvgDefs: React.FC = () => {

@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { gameConfig } from '../config';
+import { gameConfig } from '../src/config';
 
 
 export const StarfieldCanvas: React.FC = () => {

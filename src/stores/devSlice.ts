@@ -1,7 +1,7 @@
 import { StateCreator } from 'zustand';
-import type { GameStore, DevSettings, DevCommand, Difficulty, DevSlice } from '../types';
+import type { GameStore, DevSettings, DevCommand, Difficulty } from '../../types';
 import { gameConfig, getInitialDevSettings } from '../config';
-import { devSettingsRef, devCommandsRef, sessionLogRef, currentSessionStatsRef } from '../contexts/GameContext';
+import { devSettingsRef, devCommandsRef, sessionLogRef, currentSessionStatsRef } from '../../contexts/GameContext';
 
 const dummyDevSettings: DevSettings = {
     isInvincible: false, forceNextLevel: 'none', isSwarmPaused: false, isAlienShootingPaused: false,
@@ -10,6 +10,14 @@ const dummyDevSettings: DevSettings = {
     diveSpeedArcadeEasy: 0, diveSpeedArcadeMedium: 0, diveSpeedArcadeHard: 0,
     diveSpeedMaxBonus: 0, arcadeDiveAmplitude: 0, arcadeDiveFrequency: 0,
 };
+
+export interface DevSlice {
+    devSettings: DevSettings;
+    setDevSetting: <K extends keyof DevSettings>(key: K, value: DevSettings[K]) => void;
+    setDevSettingsObject: (settings: DevSettings) => void;
+    resetDevSettings: (difficulty: Difficulty) => DevSettings;
+    addDevCommand: (command: DevCommand) => void;
+}
 
 export const createDevSlice: StateCreator<GameStore, [], [], DevSlice> = (set, get) => ({
     devSettings: dummyDevSettings,

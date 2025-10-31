@@ -2,13 +2,13 @@ import React from 'react';
 import { create, StateCreator } from 'zustand';
 import type { GameStore, DevSettings, DevCommand, PerfData, GameSessionStats, SessionLog, FontTheme } from '../types';
 
-import { createGameSlice } from '../stores/gameSlice';
-import { createUiSlice } from '../stores/uiSlice';
-import { createAudioSlice } from '../stores/audioSlice';
-import { createDevSlice } from '../stores/devSlice';
-import { createLeaderboardSlice } from '../stores/leaderboardSlice';
-import { createSessionSlice } from '../stores/sessionSlice';
-import { createInputSlice } from '../stores/inputSlice';
+import { createGameSlice } from '../src/stores/gameSlice';
+import { createUiSlice } from '../src/stores/uiSlice';
+import { createAudioSlice } from '../src/stores/audioSlice';
+import { createDevSlice } from '../src/stores/devSlice';
+import { createLeaderboardSlice } from '../src/stores/leaderboardSlice';
+import { createSessionSlice } from '../src/stores/sessionSlice';
+import { createInputSlice } from '../src/stores/inputSlice';
 
 const dummyDevSettings: DevSettings = {
     isInvincible: false, forceNextLevel: 'none', isSwarmPaused: false, isAlienShootingPaused: false,

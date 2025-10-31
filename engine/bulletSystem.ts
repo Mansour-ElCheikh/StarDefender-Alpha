@@ -1,5 +1,5 @@
 import type { GameEngineState, Bullet, SoundEffect, DevSettings } from '../types';
-import { gameConfig } from '../config';
+import { gameConfig } from '../src/config';
 
 export function updateBulletsSystem(state: GameEngineState, delta: number, deltaMultiplier: number): void {
     const { pools } = state;

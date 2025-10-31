@@ -1,5 +1,5 @@
 import type { GameEngineState } from '../types';
-import { gameConfig } from '../config';
+import { gameConfig } from '../src/config';
 
 export function updateLaserSystem(
     state: GameEngineState

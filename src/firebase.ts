@@ -1,6 +1,6 @@
 // src/firebase.ts
-import { initializeApp } from "firebase/app";
-import { getFirestore, Firestore } from "firebase/firestore";
+import firebase from 'firebase/compat/app';
+import 'firebase/compat/firestore';
 
 // --- Firebase Configuration ---
 // This configuration enables leaderboard and session logging features.
@@ -14,12 +14,16 @@ const firebaseConfig = {
   measurementId: "G-T70RK13E67"
 };
 
-let db: Firestore | null = null;
+let db: firebase.firestore.Firestore | null = null;
 
 try {
-    const app = initializeApp(firebaseConfig);
-    console.log("Firebase initialized successfully.");
-    db = getFirestore(app);
+    // Initialize Firebase only if it hasn't been initialized yet.
+    if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+        console.log("Firebase initialized successfully.");
+    }
+    // Get a Firestore instance
+    db = firebase.firestore();
 } catch (error) {
     console.error("Firebase initialization failed:", error);
     // db remains null, and dependent features will be gracefully disabled.

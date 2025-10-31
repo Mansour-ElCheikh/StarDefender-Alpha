@@ -6,9 +6,9 @@
 */
 import type { GameEngineState, SoundEffect, PowerUp, Vector, Size, Player, QuadtreeData, Alien, Bullet, Ufo, Boss, EnemyBeam, DisruptorOrb } from '../types';
 import { activatePowerUpSystem } from './powerUpSystem';
-import { gameConfig } from '../config';
+import { gameConfig } from '../src/config';
 import type { ParticleSpawner } from './spawnerSystem';
-import { Rectangle } from './Quadtree';
+import { Rectangle } from '../src/engine/Quadtree';
 
 // AABB collision detection function
 export function checkCollision(

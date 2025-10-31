@@ -1,5 +1,5 @@
 import type { PowerUp, Player, GameEngineState } from '../types';
-import { gameConfig } from '../config';
+import { gameConfig } from '../src/config';
 
 export function updatePowerUpsSystem(state: GameEngineState, delta: number, deltaMultiplier: number): void {
     const { pools, player, status } = state;

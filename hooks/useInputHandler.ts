@@ -1,7 +1,7 @@
 // FIX: Add React import for React.RefObject type.
 import React, { useEffect, useRef } from 'react';
 import type { InputState } from '../types';
-import { gameConfig } from '../config';
+import { gameConfig } from '../src/config';
 import { useGameStore } from '../contexts/GameContext';
 
 export const useInputHandler = (gameAreaRef: React.RefObject<HTMLDivElement>) => {

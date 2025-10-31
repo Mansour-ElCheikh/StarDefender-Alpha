@@ -1,9 +1,8 @@
 // This is a simple, self-contained test runner that executes in the browser.
 // It avoids the need for a full test framework like Jest for this project.
-import { useGameStore } from '../contexts/GameContext';
-// FIX: Import named exports from audioManager
+import { useGameStore } from '../../contexts/GameContext';
 import { audioManager, __setMockAudioManager } from '../audioManager';
-import { devSettingsRef, sessionLogRef, currentSessionStatsRef } from '../contexts/GameContext';
+import { devSettingsRef, sessionLogRef, currentSessionStatsRef } from '../../contexts/GameContext';
 import { testCollisionSystem, testPlayerSystem, testBulletSystem, testAlienSystem, testBossSystem } from '../engine/engine.test';
 
 // --- Simple Assertion Library ---
@@ -123,6 +122,22 @@ const testLeaderboardSlice: TestSuite = {
     name: "Leaderboard Slice",
     tests: [
         {
+            name: 'fetchHighScores should fetch and parse scores',
+            async fn() {
+                const mockCsv = `date,name,score,difficulty\n2024-01-01,"Player1",1000,medium\n2024-01-02,"Player2",2000,hard`;
+                __setMockFetcher(async () => new Response(mockCsv, { status: 200 }));
+                
+                await useGameStore.getState().fetchHighScores();
+                
+                const state = useGameStore.getState().leaderboardState;
+                assert(state.isLoading === false, 'isLoading should be false after fetch');
+                assert(state.error === null, `error should be null on success, but was: ${state.error}`);
+                assert(state.scores.length === 2, `Expected 2 scores, but got ${state.scores.length}`);
+                assert(state.scores[0].name === 'Player2', 'Scores should be sorted descending');
+                assert(state.scores[0].score === 2000, 'Score parsing failed');
+            }
+        },
+        {
             name: 'fetchHighScores should handle fetch errors',
             async fn() {
                 // Suppress console.error for this test, as we expect it to be called.
@@ -137,8 +152,7 @@ const testLeaderboardSlice: TestSuite = {
                     const state = useGameStore.getState().leaderboardState;
                     assert(state.isLoading === false, 'isLoading should be false after error');
                     assert(state.error !== null, 'error should be set on failure');
-                    // Note: This error message is different because we are not mocking firebase, just the fetch. The actual error comes from inside the fetchHighScores function.
-                    assert(state.error.includes('Failed to fetch'), `Expected error message not found, got: ${state.error}`);
+                    assert(state.error === 'Mock fetch error', `Expected error message not found, got: ${state.error}`);
                     assert(state.scores.length === 0, 'scores should be empty on error');
                 } finally {
                     // Restore console.error

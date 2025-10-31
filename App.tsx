@@ -13,10 +13,9 @@ import { DevPanel } from './components/DevPanel';
 import { PauseMenu } from './components/PauseMenu';
 import { useGameStore } from './contexts/GameContext';
 import { StarfieldCanvas } from './components/StarfieldCanvas';
-// FIX: audioManager is a named export from the module.
-import { audioManager } from './audioManager';
+import { audioManager } from './src/audioManager';
 import { SettingsButton } from './components/common/SettingsButton';
-import { loadGameConfig, loadLevels, ConfigValidationError, gameConfig } from './config';
+import { loadGameConfig, loadLevels, ConfigValidationError, gameConfig } from './src/config';
 import { renderSystem } from './engine/renderSystem';
 
 const ErrorDisplay: React.FC<{ title: string; message: string; }> = ({ title, message }) => (
@@ -333,7 +332,7 @@ const App: React.FC = () => {
   }
 
   // Prevent rendering the main app until the config is loaded
-  if (gameState === 'loading' || !gameConfig.engine) {
+  if (gameState === 'loading') {
       return (
           <div className="bg-black w-screen h-screen flex justify-center items-center">
               {/* This is a simplified loader; the main loader is inside GameContent */}
@@ -344,7 +343,7 @@ const App: React.FC = () => {
       );
   }
   
-  const { gameWidth, gameHeight } = gameConfig.engine;
+  const { gameWidth, gameHeight } = gameConfig.engine!;
 
   return (
     <div className={`bg-black w-screen h-screen flex justify-center items-center overflow-hidden ${fontClassName}`}>

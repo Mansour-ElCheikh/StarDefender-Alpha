@@ -1,13 +1,13 @@
-import { checkCollision } from './collisionSystem';
-import { updatePlayerSystem } from './playerSystem';
-import type { GameEngineState, InputState, Player } from '../types';
-import { GAME_WIDTH, KEY_BINDINGS } from '../constants';
-import { gameConfig } from '../src/config';
-import { updateBulletsSystem, handleShootingSystem } from './bulletSystem';
-import { initializeGameState } from './gameStateSystem';
-import { generateManifestChunk, updateAliensSystem } from './alienSystem';
-import { ParticleSpawner } from './spawnerSystem';
-import { setupBossSystem, updateBossSystem } from './bossSystem';
+import { checkCollision } from '../../engine/collisionSystem';
+import { updatePlayerSystem } from '../../engine/playerSystem';
+import type { GameEngineState, InputState, Player } from '../../types';
+import { GAME_WIDTH, KEY_BINDINGS } from '../../constants';
+import { gameConfig } from '../config';
+import { updateBulletsSystem, handleShootingSystem } from '../../engine/bulletSystem';
+import { initializeGameState } from '../../engine/gameStateSystem';
+import { generateManifestChunk, updateAliensSystem } from '../../engine/alienSystem';
+import { ParticleSpawner } from '../../engine/spawnerSystem';
+import { setupBossSystem, updateBossSystem } from '../../engine/bossSystem';
 
 // Duplicating test utilities from store.test.ts to establish a test for the engine.
 // This can be refactored into a shared utility file later.

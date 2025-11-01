@@ -52,7 +52,7 @@ const SessionStatsDisplay: React.FC<{ log: SessionLog | null, title: string, tit
                     {log.calibrationChanges.length > 0 ? (
                         log.calibrationChanges.map((change, index) => (
                             <div key={index} className="font-mono text-gray-400">
-                                @{(change.timestamp/1000).toFixed(1)}s: {change.settingKey} {change.oldValue} -> {change.newValue}
+                                @{(change.timestamp/1000).toFixed(1)}s: {change.settingKey} {change.oldValue} → {change.newValue}
                             </div>
                         ))
                     ) : <p className="text-gray-500">None</p>}

@@ -4,14 +4,15 @@ import 'firebase/compat/firestore';
 
 // --- Firebase Configuration ---
 // This configuration enables leaderboard and session logging features.
+// Configuration is now loaded from environment variables for better security.
 const firebaseConfig = {
-  apiKey: "AIzaSyDPDjxrE1_a-gB5yFBPwny51R9vHm6Vk-M",
-  authDomain: "star-defender-backstage.firebaseapp.com",
-  projectId: "star-defender-backstage",
-  storageBucket: "star-defender-backstage.appspot.com",
-  messagingSenderId: "159896868076",
-  appId: "1:159896868076:web:5411a68977c956cc3101c9",
-  measurementId: "G-T70RK13E67"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
 };
 
 let db: firebase.firestore.Firestore | null = null;

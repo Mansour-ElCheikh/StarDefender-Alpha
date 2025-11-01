@@ -1,0 +1,16 @@
+# Build outputs
+dist
+node_modules
+coverage
+
+# Generated files
+*.lock
+package-lock.json
+
+# Config files
+.env
+.env.*
+
+# IDE files
+.vscode
+.idea

@@ -3,12 +3,11 @@ import type { LevelDesign, GameConfig, DevSettings, Difficulty } from '../types'
 
 // Custom error for configuration issues.
 export class ConfigValidationError extends Error {
-    constructor(message: string) {
-        super(message);
-        this.name = 'ConfigValidationError';
-    }
+  constructor(message: string) {
+    super(message);
+    this.name = 'ConfigValidationError';
+  }
 }
-
 
 // This variable will hold the loaded configuration.
 // It's exported so other modules can access the config data.
@@ -22,33 +21,34 @@ export let levelDesigns: LevelDesign[] = [];
  * @throws {ConfigValidationError} if a validation check fails.
  */
 function validateGameConfig(config: GameConfig): void {
-    const checks: { path: string[], type: string }[] = [
-        { path: ['player', 'speed'], type: 'number' },
-        { path: ['bullets', 'player', 'fireRate'], type: 'number' },
-        { path: ['aliens', 'formation', 'rows'], type: 'number' },
-        { path: ['aliens', 'difficultySettings', 'easy', 'formationSpeed'], type: 'number' },
-        { path: ['boss', 'attacks', 'sweep', 'interval'], type: 'number' },
-        { path: ['gameplay', 'scoring', 'ufo'], type: 'number' },
-        { path: ['objectPooling', 'initialSizes', 'particles'], type: 'number' },
-    ];
+  const checks: { path: string[]; type: string }[] = [
+    { path: ['player', 'speed'], type: 'number' },
+    { path: ['bullets', 'player', 'fireRate'], type: 'number' },
+    { path: ['aliens', 'formation', 'rows'], type: 'number' },
+    { path: ['aliens', 'difficultySettings', 'easy', 'formationSpeed'], type: 'number' },
+    { path: ['boss', 'attacks', 'sweep', 'interval'], type: 'number' },
+    { path: ['gameplay', 'scoring', 'ufo'], type: 'number' },
+    { path: ['objectPooling', 'initialSizes', 'particles'], type: 'number' },
+  ];
 
-    for (const check of checks) {
-        let current: any = config;
-        const pathString = check.path.join('.');
-        
-        for (const key of check.path) {
-            if (typeof current !== 'object' || current === null || !current.hasOwnProperty(key)) {
-                throw new ConfigValidationError(`Missing property: '${pathString}'`);
-            }
-            current = current[key];
-        }
+  for (const check of checks) {
+    let current: any = config;
+    const pathString = check.path.join('.');
 
-        if (typeof current !== check.type) {
-            throw new ConfigValidationError(`Invalid type for '${pathString}'. Expected ${check.type}, got ${typeof current}.`);
-        }
+    for (const key of check.path) {
+      if (typeof current !== 'object' || current === null || !current.hasOwnProperty(key)) {
+        throw new ConfigValidationError(`Missing property: '${pathString}'`);
+      }
+      current = current[key];
     }
-}
 
+    if (typeof current !== check.type) {
+      throw new ConfigValidationError(
+        `Invalid type for '${pathString}'. Expected ${check.type}, got ${typeof current}.`
+      );
+    }
+  }
+}
 
 /**
  * Fetches and loads the game configuration from the JSON file.
@@ -61,10 +61,10 @@ export async function loadGameConfig(): Promise<GameConfig> {
       throw new Error(`Failed to fetch gameConfig.json: ${response.statusText}`);
     }
     const configData = await response.json();
-    
+
     // Validate the structure of the loaded config.
     validateGameConfig(configData);
-    
+
     gameConfig = configData;
     console.log('Game configuration loaded successfully.');
     return configData;
@@ -101,27 +101,27 @@ export async function loadLevels(): Promise<LevelDesign[]> {
  * @returns A DevSettings object with default values.
  */
 export const getInitialDevSettings = (config: GameConfig, difficulty: Difficulty): DevSettings => {
-    const alienConfig = config.aliens!;
-    return {
-        isInvincible: false,
-        forceNextLevel: 'none',
-        isSwarmPaused: false,
-        isAlienShootingPaused: false,
-        alienFormationSpeed: alienConfig.difficultySettings[difficulty].formationSpeed,
-        alienDiveChance: alienConfig.difficultySettings[difficulty].diveChance,
-        alienFireRate: alienConfig.difficultySettings[difficulty].fireRate,
-        maxSimultaneousDiversNormal: alienConfig.diving.maxSimultaneousNormal,
-        maxSimultaneousDiversChallenge: alienConfig.diving.maxSimultaneousChallenge,
-        diveSpeedTargetedEasy: alienConfig.diving.speeds.targeted.easy,
-        diveSpeedTargetedMedium: alienConfig.diving.speeds.targeted.medium,
-        diveSpeedTargetedHard: alienConfig.diving.speeds.targeted.hard,
-        diveSpeedArcadeEasy: alienConfig.diving.speeds.arcade.easy,
-        diveSpeedArcadeMedium: alienConfig.diving.speeds.arcade.medium,
-        diveSpeedArcadeHard: alienConfig.diving.speeds.arcade.hard,
-        diveSpeedMaxBonus: alienConfig.diving.speedMaxBonus,
-        arcadeDiveAmplitude: alienConfig.diving.arcadeParams.easy.amplitude,
-        arcadeDiveFrequency: alienConfig.diving.arcadeParams.easy.frequency,
-    };
+  const alienConfig = config.aliens!;
+  return {
+    isInvincible: false,
+    forceNextLevel: 'none',
+    isSwarmPaused: false,
+    isAlienShootingPaused: false,
+    alienFormationSpeed: alienConfig.difficultySettings[difficulty].formationSpeed,
+    alienDiveChance: alienConfig.difficultySettings[difficulty].diveChance,
+    alienFireRate: alienConfig.difficultySettings[difficulty].fireRate,
+    maxSimultaneousDiversNormal: alienConfig.diving.maxSimultaneousNormal,
+    maxSimultaneousDiversChallenge: alienConfig.diving.maxSimultaneousChallenge,
+    diveSpeedTargetedEasy: alienConfig.diving.speeds.targeted.easy,
+    diveSpeedTargetedMedium: alienConfig.diving.speeds.targeted.medium,
+    diveSpeedTargetedHard: alienConfig.diving.speeds.targeted.hard,
+    diveSpeedArcadeEasy: alienConfig.diving.speeds.arcade.easy,
+    diveSpeedArcadeMedium: alienConfig.diving.speeds.arcade.medium,
+    diveSpeedArcadeHard: alienConfig.diving.speeds.arcade.hard,
+    diveSpeedMaxBonus: alienConfig.diving.speedMaxBonus,
+    arcadeDiveAmplitude: alienConfig.diving.arcadeParams.easy.amplitude,
+    arcadeDiveFrequency: alienConfig.diving.arcadeParams.easy.frequency,
+  };
 };
 
 /**
@@ -132,15 +132,15 @@ export const getInitialDevSettings = (config: GameConfig, difficulty: Difficulty
  * @returns The LevelDesign object for that level.
  */
 export function getLevelDesign(level: number): LevelDesign {
-    if (levelDesigns.length === 0) {
-        // Fallback to a default design if levels.json fails to load
-        // FIX: Add missing 'hasSpecialCrate' property to satisfy the LevelDesign type.
-        return { level, type: 'swarm', pattern: 'standardGrid', hasSpecialCrate: false };
-    }
-    // Using (level - 1) for 0-based array index, and +1 to get the original level number for the object
-    const design = levelDesigns[(level - 1) % levelDesigns.length];
-    // Return a copy with the correct current level number
-    return { ...design, level };
+  if (levelDesigns.length === 0) {
+    // Fallback to a default design if levels.json fails to load
+    // FIX: Add missing 'hasSpecialCrate' property to satisfy the LevelDesign type.
+    return { level, type: 'swarm', pattern: 'standardGrid', hasSpecialCrate: false };
+  }
+  // Using (level - 1) for 0-based array index, and +1 to get the original level number for the object
+  const design = levelDesigns[(level - 1) % levelDesigns.length];
+  // Return a copy with the correct current level number
+  return { ...design, level };
 }
 
 /**
@@ -151,7 +151,7 @@ export function getLevelDesign(level: number): LevelDesign {
  * @returns The final DevSettings object to be used for the level.
  */
 export function getMergedLevelSettings(level: number, difficulty: Difficulty): DevSettings {
-    const defaultSettings = getInitialDevSettings(gameConfig, difficulty);
-    const design = getLevelDesign(level);
-    return { ...defaultSettings, ...(design.overrides || {}) };
+  const defaultSettings = getInitialDevSettings(gameConfig, difficulty);
+  const design = getLevelDesign(level);
+  return { ...defaultSettings, ...(design.overrides || {}) };
 }

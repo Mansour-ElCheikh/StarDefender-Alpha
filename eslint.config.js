@@ -80,10 +80,12 @@ export default [
       'react-hooks/set-state-in-effect': 'off', // Allow setState in effects when needed
       'react-hooks/refs': 'off', // Allow ref access during render (dev tools)
       'react-hooks/no-impure': 'off', // Allow impure functions like performance.now
+      'react-hooks/purity': 'off', // Allow impure functions in hooks initialization
       'react/display-name': 'off', // Allow anonymous components
       'no-case-declarations': 'off', // Allow declarations in case blocks
       'no-unexpected-multiline': 'off', // Allow multiline expressions
-      '@typescript-eslint/no-empty-interface': 'warn', // Warn but allow empty interfaces
+      '@typescript-eslint/no-empty-interface': 'off', // Allow empty interfaces
+      '@typescript-eslint/no-empty-object-type': 'off', // Allow empty object types
       'no-prototype-builtins': 'off', // Allow hasOwnProperty
     },
     settings: {

@@ -36,11 +36,13 @@ By participating in this project, you agree to maintain a respectful and inclusi
 1. **Install Node.js 18+** if you haven't already
 
 2. **Install dependencies**:
+
    ```bash
    npm install
    ```
 
 3. **Copy the environment file**:
+
    ```bash
    cp .env.example .env
    ```
@@ -51,6 +53,7 @@ By participating in this project, you agree to maintain a respectful and inclusi
    - See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed instructions
 
 5. **Start the development server**:
+
    ```bash
    npm run dev
    ```
@@ -60,6 +63,7 @@ By participating in this project, you agree to maintain a respectful and inclusi
 ## Making Changes
 
 1. **Create a new branch** for your changes:
+
    ```bash
    git checkout -b feature/your-feature-name
    ```
@@ -92,6 +96,7 @@ We follow the [Conventional Commits](https://www.conventionalcommits.org/) speci
 - `chore:` - Maintenance tasks, dependency updates, etc.
 
 Examples:
+
 ```
 feat: Add new alien type with laser beam attack
 fix: Resolve collision detection issue with fast-moving bullets
@@ -113,11 +118,13 @@ perf: Optimize particle rendering system
 ### Formatting
 
 Run Prettier before committing:
+
 ```bash
 npm run format
 ```
 
 Check formatting:
+
 ```bash
 npm run format:check
 ```
@@ -125,11 +132,13 @@ npm run format:check
 ### Linting
 
 Fix linting issues:
+
 ```bash
 npm run lint:fix
 ```
 
 Check for linting errors:
+
 ```bash
 npm run lint
 ```
@@ -137,6 +146,7 @@ npm run lint
 ### Type Checking
 
 Always ensure TypeScript compilation succeeds:
+
 ```bash
 npm run type-check
 ```
@@ -144,6 +154,7 @@ npm run type-check
 ### Run All Checks
 
 Run all quality checks at once:
+
 ```bash
 npm run validate
 ```
@@ -188,6 +199,7 @@ Currently, the project uses manual testing. When adding new features:
 ## Submitting Changes
 
 1. **Push your branch** to your fork:
+
    ```bash
    git push origin feature/your-feature-name
    ```
@@ -240,12 +252,14 @@ We welcome feature suggestions! When suggesting a feature:
 Here are some areas where contributions are especially welcome:
 
 ### Gameplay
+
 - New alien types with unique behaviors
 - New power-up types
 - Additional boss battle patterns
 - New level patterns and formations
 
 ### Technical
+
 - Performance optimizations
 - Accessibility improvements (ARIA labels, keyboard navigation)
 - Cross-browser compatibility fixes
@@ -253,12 +267,14 @@ Here are some areas where contributions are especially welcome:
 - Test coverage
 
 ### Content
+
 - Sound effects and music
 - Visual effects and particles
 - UI/UX improvements
 - Documentation improvements
 
 ### Infrastructure
+
 - CI/CD pipeline setup
 - Automated testing
 - Performance monitoring

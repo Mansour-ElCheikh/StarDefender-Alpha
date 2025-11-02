@@ -40,6 +40,7 @@ We take the security of Star Defender seriously. If you believe you have found a
 ### For Users
 
 1. **Keep dependencies updated**
+
    ```bash
    npm audit
    npm update

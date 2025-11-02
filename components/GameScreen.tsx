@@ -5,8 +5,6 @@
   Please let me know if you have any questions.
 */
 
-
-
 import React from 'react';
 import { useGameEngine } from '../hooks/useGameEngine';
 import { useEngineStateObserver } from '../hooks/useEngineStateObserver';
@@ -23,15 +21,15 @@ interface GameScreenProps {
   isPaused: boolean;
 }
 
-export const GameScreen: React.FC<GameScreenProps> = ({ 
-  onPlayerHit, 
-  isDemoMode, 
-  gameAreaRef, 
+export const GameScreen: React.FC<GameScreenProps> = ({
+  onPlayerHit,
+  isDemoMode,
+  gameAreaRef,
   particleCanvasRef,
   entityCanvasRef,
   isPaused,
 }) => {
-  const { difficulty, handleGameOver, play, stop, devStartLevel } = useGameStore(state => ({
+  const { difficulty, handleGameOver, play, stop, devStartLevel } = useGameStore((state) => ({
     difficulty: state.difficulty,
     handleGameOver: state.handleGameOver,
     play: state.play,
@@ -55,27 +53,38 @@ export const GameScreen: React.FC<GameScreenProps> = ({
 
   useEngineStateObserver(gameStateRef);
 
-  const showWarnings = state.status === 'getReady' || (state.boss && state.boss.phase === 'entering');
+  const showWarnings =
+    state.status === 'getReady' || (state.boss && state.boss.phase === 'entering');
   const isLevelComplete = state.status === 'levelComplete' || state.status === 'transitioning';
-  
+
   return (
     <div className="relative w-full h-full bg-black/80 overflow-hidden">
-      <Hud 
-        score={state.score} 
-        lives={state.player.lives} 
-        level={state.level} 
-        shieldCount={state.player.powerUps.shield} 
+      <Hud
+        score={state.score}
+        lives={state.player.lives}
+        level={state.level}
+        shieldCount={state.player.powerUps.shield}
         powerUps={state.player.powerUps}
         isControlsReversed={state.player.isControlsReversed}
         boss={state.boss}
         status={state.status}
       />
-      
+
       {showWarnings && (
         <div className="absolute inset-0 flex flex-col justify-center items-center text-center z-30 bg-black/25">
-          <h2 className="text-6xl text-yellow-300 font-black animate-[blink-effect_1.2s_ease-in-out_infinite]">GET READY!</h2>
-          {state.isChallengeLevel && <h3 className="text-4xl text-pink-400 font-black mt-4 animate-[blink-effect_1.2s_ease-in-out_infinite]">Kamikaze Aliens Incoming</h3>}
-          {state.boss && state.boss.phase === 'entering' && <h2 className="text-8xl text-red-500 font-black animate-[blink-effect_0.6s_ease-in-out_infinite]">WARNING!</h2>}
+          <h2 className="text-6xl text-yellow-300 font-black animate-[blink-effect_1.2s_ease-in-out_infinite]">
+            GET READY!
+          </h2>
+          {state.isChallengeLevel && (
+            <h3 className="text-4xl text-pink-400 font-black mt-4 animate-[blink-effect_1.2s_ease-in-out_infinite]">
+              Kamikaze Aliens Incoming
+            </h3>
+          )}
+          {state.boss && state.boss.phase === 'entering' && (
+            <h2 className="text-8xl text-red-500 font-black animate-[blink-effect_0.6s_ease-in-out_infinite]">
+              WARNING!
+            </h2>
+          )}
         </div>
       )}
 

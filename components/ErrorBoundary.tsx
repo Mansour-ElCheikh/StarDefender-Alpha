@@ -21,7 +21,7 @@ class ErrorBoundary extends React.Component<Props, State> {
     this.state = {
       hasError: false,
       error: null,
-      errorInfo: null
+      errorInfo: null,
     };
   }
 
@@ -33,13 +33,13 @@ class ErrorBoundary extends React.Component<Props, State> {
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo): void {
     // Log the error to console in development
     console.error('ErrorBoundary caught an error:', error, errorInfo);
-    
+
     // You could also log the error to an error reporting service here
     // Example: logErrorToService(error, errorInfo);
-    
+
     this.setState({
       error,
-      errorInfo
+      errorInfo,
     });
   }
 
@@ -47,7 +47,7 @@ class ErrorBoundary extends React.Component<Props, State> {
     this.setState({
       hasError: false,
       error: null,
-      errorInfo: null
+      errorInfo: null,
     });
     // Optionally reload the page or reset app state
     window.location.reload();
@@ -62,57 +62,69 @@ class ErrorBoundary extends React.Component<Props, State> {
 
       // Default fallback UI
       return (
-        <div style={{
-          width: '100vw',
-          height: '100vh',
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          backgroundColor: '#000',
-          color: 'white',
-          fontFamily: "'Orbitron', monospace",
-          textAlign: 'center',
-          padding: '2rem'
-        }}>
-          <div style={{
-            border: '2px solid #ec4899',
+        <div
+          style={{
+            width: '100vw',
+            height: '100vh',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            backgroundColor: '#000',
+            color: 'white',
+            fontFamily: "'Orbitron', monospace",
+            textAlign: 'center',
             padding: '2rem',
-            maxWidth: '600px',
-            boxShadow: '0 0 20px #ec4899'
-          }}>
-            <h1 style={{
-              fontSize: '3rem',
-              color: '#ec4899',
-              textShadow: '0 0 10px #ec4899',
-              marginBottom: '1rem'
-            }}>
+          }}
+        >
+          <div
+            style={{
+              border: '2px solid #ec4899',
+              padding: '2rem',
+              maxWidth: '600px',
+              boxShadow: '0 0 20px #ec4899',
+            }}
+          >
+            <h1
+              style={{
+                fontSize: '3rem',
+                color: '#ec4899',
+                textShadow: '0 0 10px #ec4899',
+                marginBottom: '1rem',
+              }}
+            >
               CRITICAL ERROR
             </h1>
-            <p style={{
-              fontSize: '1.2rem',
-              color: '#06b6d4',
-              marginBottom: '1rem'
-            }}>
+            <p
+              style={{
+                fontSize: '1.2rem',
+                color: '#06b6d4',
+                marginBottom: '1rem',
+              }}
+            >
               Something went wrong while running the game.
             </p>
             {this.state.error && (
-              <details style={{
-                marginTop: '1rem',
-                textAlign: 'left',
-                backgroundColor: '#1a1a1a',
-                padding: '1rem',
-                borderRadius: '4px',
-                fontSize: '0.9rem'
-              }}>
+              <details
+                style={{
+                  marginTop: '1rem',
+                  textAlign: 'left',
+                  backgroundColor: '#1a1a1a',
+                  padding: '1rem',
+                  borderRadius: '4px',
+                  fontSize: '0.9rem',
+                }}
+              >
                 <summary style={{ cursor: 'pointer', marginBottom: '0.5rem' }}>
                   Error Details
                 </summary>
-                <pre style={{
-                  overflow: 'auto',
-                  maxHeight: '200px',
-                  fontSize: '0.8rem',
-                  color: '#ff6b6b'
-                }}>
+                <pre
+                  style={{
+                    overflow: 'auto',
+                    maxHeight: '200px',
+                    fontSize: '0.8rem',
+                    color: '#ff6b6b',
+                  }}
+                >
                   {this.state.error.toString()}
                   {this.state.errorInfo && this.state.errorInfo.componentStack}
                 </pre>
@@ -131,7 +143,7 @@ class ErrorBoundary extends React.Component<Props, State> {
                 cursor: 'pointer',
                 fontWeight: 'bold',
                 textTransform: 'uppercase',
-                boxShadow: '0 0 15px #06b6d4'
+                boxShadow: '0 0 15px #06b6d4',
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.backgroundColor = '#0891b2';

@@ -49,8 +49,9 @@ VITE_GEMINI_API_KEY=your_gemini_api_key_here
    - Choose a location close to your users
 
 4. **Configure Security Rules**
-   
+
    For development:
+
    ```javascript
    rules_version = '2';
    service cloud.firestore {
@@ -60,7 +61,7 @@ VITE_GEMINI_API_KEY=your_gemini_api_key_here
          allow read: if true;
          allow write: if true; // In production, add proper validation
        }
-       
+
        // Allow writes to sessions for analytics
        match /sessions/{document=**} {
          allow read: if false; // Don't allow public reads
@@ -71,6 +72,7 @@ VITE_GEMINI_API_KEY=your_gemini_api_key_here
    ```
 
    For production, implement proper validation:
+
    ```javascript
    rules_version = '2';
    service cloud.firestore {
@@ -85,7 +87,7 @@ VITE_GEMINI_API_KEY=your_gemini_api_key_here
                        && request.resource.data.timestamp is timestamp;
          allow update, delete: if false;
        }
-       
+
        match /sessions/{document=**} {
          allow read: if false;
          allow create: if request.resource.data.keys().hasAll(['difficulty', 'finalScore', 'timestamp']);
@@ -98,6 +100,7 @@ VITE_GEMINI_API_KEY=your_gemini_api_key_here
 ## Build for Production
 
 1. **Install Dependencies**
+
    ```bash
    npm install
    ```
@@ -107,21 +110,23 @@ VITE_GEMINI_API_KEY=your_gemini_api_key_here
    - Fill in your Firebase configuration values
 
 3. **Run Quality Checks**
+
    ```bash
    # Type checking
    npm run type-check
-   
+
    # Linting
    npm run lint
-   
+
    # Format checking
    npm run format:check
-   
+
    # Or run all at once
    npm run validate
    ```
 
 4. **Build the Application**
+
    ```bash
    npm run build
    ```
@@ -138,11 +143,13 @@ VITE_GEMINI_API_KEY=your_gemini_api_key_here
 ### Vercel
 
 1. **Install Vercel CLI** (optional)
+
    ```bash
    npm i -g vercel
    ```
 
 2. **Deploy**
+
    ```bash
    vercel
    ```
@@ -155,16 +162,18 @@ VITE_GEMINI_API_KEY=your_gemini_api_key_here
 ### Netlify
 
 1. **Install Netlify CLI** (optional)
+
    ```bash
    npm i -g netlify-cli
    ```
 
 2. **Build Configuration** (netlify.toml)
+
    ```toml
    [build]
      command = "npm run build"
      publish = "dist"
-   
+
    [[redirects]]
      from = "/*"
      to = "/index.html"
@@ -172,6 +181,7 @@ VITE_GEMINI_API_KEY=your_gemini_api_key_here
    ```
 
 3. **Deploy**
+
    ```bash
    netlify deploy --prod
    ```
@@ -183,19 +193,23 @@ VITE_GEMINI_API_KEY=your_gemini_api_key_here
 ### Firebase Hosting
 
 1. **Install Firebase CLI**
+
    ```bash
    npm install -g firebase-tools
    ```
 
 2. **Login to Firebase**
+
    ```bash
    firebase login
    ```
 
 3. **Initialize Firebase Hosting**
+
    ```bash
    firebase init hosting
    ```
+
    - Select your Firebase project
    - Set public directory to `dist`
    - Configure as a single-page app: Yes
@@ -210,11 +224,13 @@ VITE_GEMINI_API_KEY=your_gemini_api_key_here
 ### GitHub Pages
 
 1. **Install gh-pages**
+
    ```bash
    npm install -D gh-pages
    ```
 
 2. **Add to package.json**
+
    ```json
    {
      "scripts": {
@@ -224,11 +240,12 @@ VITE_GEMINI_API_KEY=your_gemini_api_key_here
    ```
 
 3. **Update vite.config.ts** (if not deploying to root)
+
    ```typescript
    export default defineConfig({
      base: '/your-repo-name/',
      // ... rest of config
-   })
+   });
    ```
 
 4. **Deploy**
@@ -264,13 +281,15 @@ Configure these headers on your hosting platform:
 Add a CSP meta tag to your HTML or configure via headers:
 
 ```html
-<meta http-equiv="Content-Security-Policy" 
-      content="default-src 'self'; 
+<meta
+  http-equiv="Content-Security-Policy"
+  content="default-src 'self'; 
                script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com; 
                style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; 
                font-src 'self' https://fonts.gstatic.com; 
                connect-src 'self' https://*.googleapis.com https://*.firebaseio.com; 
-               img-src 'self' data: https:;">
+               img-src 'self' data: https:;"
+/>
 ```
 
 ## Monitoring and Analytics
@@ -284,16 +303,18 @@ Firebase Analytics is automatically enabled if you configured the `measurementId
 Consider integrating an error monitoring service:
 
 1. **Sentry**
+
    ```bash
    npm install @sentry/react
    ```
 
 2. **Configure in your app**
+
    ```typescript
-   import * as Sentry from "@sentry/react";
+   import * as Sentry from '@sentry/react';
 
    Sentry.init({
-     dsn: "your-sentry-dsn",
+     dsn: 'your-sentry-dsn',
      environment: import.meta.env.MODE,
    });
    ```
@@ -349,6 +370,7 @@ Before deploying to production, ensure:
 ## Support
 
 For issues or questions:
+
 - Check the main [README.md](./README.md) for general information
 - Review [Firebase Documentation](https://firebase.google.com/docs)
 - Open an issue on GitHub

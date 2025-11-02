@@ -12,22 +12,22 @@ const firebaseConfig = {
   storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
-  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
 let db: firebase.firestore.Firestore | null = null;
 
 try {
-    // Initialize Firebase only if it hasn't been initialized yet.
-    if (!firebase.apps.length) {
-        firebase.initializeApp(firebaseConfig);
-        console.log("Firebase initialized successfully.");
-    }
-    // Get a Firestore instance
-    db = firebase.firestore();
+  // Initialize Firebase only if it hasn't been initialized yet.
+  if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+    console.log('Firebase initialized successfully.');
+  }
+  // Get a Firestore instance
+  db = firebase.firestore();
 } catch (error) {
-    console.error("Firebase initialization failed:", error);
-    // db remains null, and dependent features will be gracefully disabled.
+  console.error('Firebase initialization failed:', error);
+  // db remains null, and dependent features will be gracefully disabled.
 }
 
 // Export the initialized db instance. It will be null if initialization failed.

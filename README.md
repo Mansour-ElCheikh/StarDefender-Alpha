@@ -56,6 +56,7 @@ The game's architecture is designed for performance, separating the high-frequen
 ### The Game Loop
 
 The heart of the game is a **fixed-timestep game loop** located in `hooks/useGameEngine.ts`.
+
 - **Decoupled Logic and Rendering:** It separates game logic updates from the rendering `requestAnimationFrame` cycle. This ensures deterministic and consistent game behavior regardless of the user's screen refresh rate.
 - **Delta Time Capping:** The loop caps the maximum delta time to prevent a "spiral of death" where a single long frame causes a cascade of catch-up logic that freezes the game.
 
@@ -64,7 +65,7 @@ The heart of the game is a **fixed-timestep game loop** located in `hooks/useGam
 A hybrid approach is used to manage state effectively:
 
 - **Zustand (`GameStore`):** Manages global, low-frequency UI state such as the current screen (`gameState`), settings, scores, and dev panel visibility. This is ideal for driving React's component tree.
-- **React Refs (`gameStateRef`):** The entire high-frequency game engine state (`GameEngineState`) is stored in a `useRef`. This is critical for performance as it allows the game loop to mutate state 60 times per second *without* triggering any React re-renders. The UI observes this ref in a separate, throttled loop (`useEngineStateObserver`) only to update on major state changes (e.g., 'playing' -> 'gameOver').
+- **React Refs (`gameStateRef`):** The entire high-frequency game engine state (`GameEngineState`) is stored in a `useRef`. This is critical for performance as it allows the game loop to mutate state 60 times per second _without_ triggering any React re-renders. The UI observes this ref in a separate, throttled loop (`useEngineStateObserver`) only to update on major state changes (e.g., 'playing' -> 'gameOver').
 
 ### Rendering System
 

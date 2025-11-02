@@ -9,7 +9,7 @@ export const TARGET_FRAME_TIME = 1000 / TARGET_FPS;
 
 // Placeholder keybindings for tests. The running application uses gameConfig.json.
 export const KEY_BINDINGS = {
-    MOVE_LEFT_PRIMARY: 'ArrowLeft',
-    MOVE_RIGHT_PRIMARY: 'ArrowRight',
-    FIRE: ' ',
+  MOVE_LEFT_PRIMARY: 'ArrowLeft',
+  MOVE_RIGHT_PRIMARY: 'ArrowRight',
+  FIRE: ' ',
 };

@@ -2,22 +2,21 @@ import React from 'react';
 import type { InputState } from '../../types';
 
 interface TouchFireButtonProps {
-    inputStateRef: React.RefObject<InputState>;
+  inputStateRef: React.RefObject<InputState>;
 }
 
 export const TouchFireButton: React.FC<TouchFireButtonProps> = ({ inputStateRef }) => {
-
   const handlePress = (e: React.TouchEvent<HTMLButtonElement>) => {
     e.preventDefault();
     if (inputStateRef.current) {
-        inputStateRef.current.isFiring = true;
+      inputStateRef.current.isFiring = true;
     }
   };
 
   const handleRelease = (e: React.TouchEvent<HTMLButtonElement>) => {
     e.preventDefault();
     if (inputStateRef.current) {
-        inputStateRef.current.isFiring = false;
+      inputStateRef.current.isFiring = false;
     }
   };
 

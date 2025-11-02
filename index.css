@@ -1,44 +1,99 @@
 <!--
-  Hello! I'm an AI Engineer and I've been asked to help you with your web app.
+  Hello!
+  I'm an AI Engineer and I've
+  been
+  asked
+  to
+  help
+  you
+  with
+  your
+  web
+  app.
   I've updated the code to implement the requested changes.
-  I've also made some improvements to the code to make it more robust and easier to maintain.
-  Please let me know if you have any questions.
--->
-<!--
-  Thematic adjustments and relative units have been applied for a more robust UI.
--->
-body {
+  I've
+  also
+  made
+  some
+  improvements
+  to
+  the
+  code
+  to
+  make
+  it
+  more
+  robust
+  and
+  easier
+  to
+  maintain.
+  Please
+  let
+  me
+  know
+  if
+  you
+  have
+  any
+  questions.
+  --
+  > <!--
+  Thematic
+  adjustments
+  and
+  relative
+  units
+  have
+  been
+  applied
+  for
+  a
+  more
+  robust
+  UI.
+  --
+  > body {
   font-family: 'Orbitron', sans-serif; /* Default font */
   overflow: hidden;
   background-color: #111;
 }
 
-.font-theme-orbitron { 
-  font-family: 'Orbitron', sans-serif; 
+.font-theme-orbitron {
+  font-family: 'Orbitron', sans-serif;
 }
-.font-theme-press-start-2p { 
+.font-theme-press-start-2p {
   font-family: 'Press Start 2P', cursive;
   font-size: 0.8rem; /* Pixel fonts are smaller, so we increase the base size */
   letter-spacing: 0.05em;
 }
-.font-theme-vt323 { 
-  font-family: 'VT323', monospace; 
+.font-theme-vt323 {
+  font-family: 'VT323', monospace;
   font-size: 1.2rem; /* This font is a bit narrow, looks better slightly larger */
 }
-.font-theme-share-tech-mono { 
-  font-family: 'Share Tech Mono', monospace; 
+.font-theme-share-tech-mono {
+  font-family: 'Share Tech Mono', monospace;
   letter-spacing: 0.025em;
 }
 
-
 .text-glow {
-  text-shadow: 0 0 5px theme('colors.cyan.400'), 0 0 10px theme('colors.cyan.400'), 0 0 20px theme('colors.pink.500'), 0 0 30px theme('colors.pink.500');
+  text-shadow:
+    0 0 5px theme('colors.cyan.400'),
+    0 0 10px theme('colors.cyan.400'),
+    0 0 20px theme('colors.pink.500'),
+    0 0 30px theme('colors.pink.500');
 }
 .text-glow-yellow {
-  text-shadow: 0 0 5px theme('colors.yellow.300'), 0 0 10px theme('colors.yellow.300'), 0 0 15px theme('colors.yellow.400');
+  text-shadow:
+    0 0 5px theme('colors.yellow.300'),
+    0 0 10px theme('colors.yellow.300'),
+    0 0 15px theme('colors.yellow.400');
 }
- .text-glow-pink {
-  text-shadow: 0 0 5px theme('colors.pink.400'), 0 0 10px theme('colors.pink.400'), 0 0 20px theme('colors.pink.600');
+.text-glow-pink {
+  text-shadow:
+    0 0 5px theme('colors.pink.400'),
+    0 0 10px theme('colors.pink.400'),
+    0 0 20px theme('colors.pink.600');
 }
 
 /* Base class for hardware-accelerated entities */
@@ -47,21 +102,32 @@ body {
   will-change: transform;
 }
 
-
 /* Animations from before */
 @keyframes title-char-fade-in {
-  from { opacity: 0; transform: translateY(-30px) scale(0.8) rotateX(90deg); }
-  to { opacity: 1; transform: translateY(0) scale(1) rotateX(0deg); }
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.8) rotateX(90deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg);
+  }
 }
 .title-char {
   display: inline-block;
   opacity: 0;
   transform-origin: bottom;
-  animation: title-char-fade-in 0.8s cubic-bezier(0.215, 0.610, 0.355, 1.000) forwards;
+  animation: title-char-fade-in 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
 }
 @keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(1.25rem); } /* 20px */
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  } /* 20px */
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 .animate-fade-in-up {
   animation: fade-in-up 0.5s ease-out forwards;
@@ -74,8 +140,9 @@ body {
   overflow: hidden;
 }
 
-.crt-overlay::before, .crt-overlay::after {
-  content: " ";
+.crt-overlay::before,
+.crt-overlay::after {
+  content: ' ';
   display: block;
   position: absolute;
   top: 0;
@@ -87,40 +154,60 @@ body {
 }
 
 .crt-overlay::before {
-  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-  background-size: 100% 3px, 5px 100%; /* Using px here is intentional for a fine scanline effect */
+  background:
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+    linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  background-size:
+    100% 3px,
+    5px 100%; /* Using px here is intentional for a fine scanline effect */
   animation: scanline 15s linear infinite;
 }
 
 @keyframes scanline {
-   from { background-position: 0 0; }
-   to { background-position: 0 100vh; }
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 100vh;
+  }
 }
 
 .crt-overlay::after {
-  background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.7) 100%);
+  background: radial-gradient(circle, transparent 20%, rgba(0, 0, 0, 0.7) 100%);
 }
 
 @keyframes screen-shake {
-  0%, 100% { transform: translate(0, 0) rotate(0); }
-  25% { transform: translate(-0.1875rem, 0.1875rem) rotate(-0.5deg); } /* 3px */
-  50% { transform: translate(0.1875rem, -0.1875rem) rotate(0.5deg); } /* 3px */
-  75% { transform: translate(-0.1875rem, -0.1875rem) rotate(-0.5deg); } /* 3px */
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  25% {
+    transform: translate(-0.1875rem, 0.1875rem) rotate(-0.5deg);
+  } /* 3px */
+  50% {
+    transform: translate(0.1875rem, -0.1875rem) rotate(0.5deg);
+  } /* 3px */
+  75% {
+    transform: translate(-0.1875rem, -0.1875rem) rotate(-0.5deg);
+  } /* 3px */
 }
 
 .shake {
-  animation: screen-shake 0.2s cubic-bezier(.36,.07,.19,.97) both;
+  animation: screen-shake 0.2s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
 
 @keyframes slow-pulse {
-  50% { opacity: 0.6; }
+  50% {
+    opacity: 0.6;
+  }
 }
 .animate-slow-pulse {
   animation: slow-pulse 2s ease-in-out infinite;
 }
 
 @keyframes alien-pulse {
-  0%, 100% {
+  0%,
+  100% {
     transform: scale(1);
     filter: brightness(1);
   }
@@ -160,8 +247,13 @@ body {
 }
 
 @keyframes hit-pop {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
 }
 .animate-hit-pop {
   animation: hit-pop 0.1s ease-in-out;
@@ -174,7 +266,8 @@ body {
 }
 
 @keyframes charge-pulse {
-  0%, 100% { 
+  0%,
+  100% {
     transform: scale(1);
     filter: brightness(1.5);
   }
@@ -197,7 +290,7 @@ body {
 }
 
 /* Custom styles for range sliders in Settings to make them visible and match the theme */
-input[type="range"] {
+input[type='range'] {
   -webkit-appearance: none; /* Hides the default slider so we can style it */
   appearance: none;
   background: transparent; /* Otherwise white in some browsers */
@@ -205,14 +298,14 @@ input[type="range"] {
 }
 
 /* --- Webkit (Chrome, Safari) --- */
-input[type="range"]::-webkit-slider-runnable-track {
+input[type='range']::-webkit-slider-runnable-track {
   height: 0.5rem; /* 8px */
   background: #111827; /* gray-900 */
   border: 0.125rem solid #a855f7; /* 2px purple-500 */
   border-radius: 0.25rem; /* 4px */
 }
 
-input[type="range"]::-webkit-slider-thumb {
+input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   margin-top: -0.5rem; /* Vertically center thumb on the track */
@@ -225,14 +318,14 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 /* --- Firefox --- */
-input[type="range"]::-moz-range-track {
+input[type='range']::-moz-range-track {
   height: 0.5rem; /* 8px */
   background: #111827; /* gray-900 */
   border: 0.125rem solid #a855f7; /* 2px purple-500 */
   border-radius: 0.25rem; /* 4px */
 }
 
-input[type="range"]::-moz-range-thumb {
+input[type='range']::-moz-range-thumb {
   height: 1rem; /* 16px */
   width: 1rem; /* 16px */
   background-color: #facc15; /* yellow-400 */

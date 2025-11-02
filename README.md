@@ -2,7 +2,12 @@
 
 Star Defender is a modern, web-based fixed-shooter game that pays homage to classic arcade titles. Built with React, TypeScript, and a high-performance Canvas rendering engine, it delivers a fast-paced, challenging experience wrapped in a stunning retro-futuristic, cyberpunk neon aesthetic.
 
+🎮 **[Play the game live here!](https://mansour-90.github.io/)**
+
 ## Table of Contents
+
+- [Live Demo](#live-demo)
+- [Deployment](#deployment)
 
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
@@ -137,10 +142,45 @@ The game features several alien types, each with unique behaviors configured in 
 - **Demo Mode:** If the player is idle on the intro screen, the game automatically starts a "demo mode" where an AI (`engine/aiSystem.ts`) takes control, mimicking classic arcade cabinet attract modes.
 - **Dev Panel:** Press `Ctrl+Alt+D` to open an in-game development panel. It allows for real-time tweaking of all gameplay variables defined in `gameConfig.json`, live performance monitoring, and spawning of entities for easy testing and balancing.
 
-## Getting Started
+## Live Demo
+
+🚀 **Play now:** [https://mansour-90.github.io/](https://mansour-90.github.io/)
+
+The game is automatically deployed to GitHub Pages from the `main` branch.
+
+## Deployment
+
+This project is configured for easy deployment to GitHub Pages. See [DEPLOYMENT_GITHUB_PAGES.md](./DEPLOYMENT_GITHUB_PAGES.md) for setup instructions.
+
+For other hosting platforms (Vercel, Netlify, Firebase Hosting), see [DEPLOYMENT.md](./DEPLOYMENT.md).
+
+## Getting Started (Local Development)
+
+### Option 1: Quick Start (No Build Required)
 
 1.  Open `index.html` in a web browser that supports modern JavaScript (ES modules).
 2.  All dependencies are loaded via CDN, so no `npm install` is required.
+
+### Option 2: Development Mode
+
+1. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+3. Open your browser to `http://localhost:3000`
+
+4. Build for production:
+   ```bash
+   npm run build
+   ```
 
 ## Firebase Integration
 

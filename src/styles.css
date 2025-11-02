@@ -1,0 +1,7 @@
+/* Import existing custom styles first */
+@import '../index.css';
+
+/* Tailwind CSS base styles */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

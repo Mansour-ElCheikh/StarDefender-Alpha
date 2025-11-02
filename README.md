@@ -164,11 +164,13 @@ For other hosting platforms (Vercel, Netlify, Firebase Hosting), see [DEPLOYMENT
 ### Option 2: Development Mode
 
 1. Install dependencies:
+
    ```bash
    npm install
    ```
 
 2. Start the development server:
+
    ```bash
    npm run dev
    ```

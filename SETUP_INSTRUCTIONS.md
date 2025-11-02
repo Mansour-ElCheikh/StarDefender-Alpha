@@ -5,6 +5,7 @@ Your Star Defender game is now ready to be deployed! Follow these simple steps t
 ## ✅ What's Already Done
 
 The deployment system is fully configured and ready to use:
+
 - ✅ GitHub Actions workflow for automatic deployment
 - ✅ Build configuration optimized for production
 - ✅ Vite configuration set up correctly
@@ -58,17 +59,20 @@ The game works perfectly without this, but if you want online leaderboards and s
 ## 🎯 What Happens Next?
 
 **Automatic Deployments:**
+
 - Every time you push to the `main` branch, your game automatically updates
 - No manual deployment needed!
 - Changes go live in 2-3 minutes
 
 **Manual Deployments:**
+
 - Go to **Actions** → **Deploy to GitHub Pages**
 - Click **Run workflow** → **Run workflow**
 
 ## 📊 Monitoring
 
 Check your deployment status:
+
 - **Actions tab**: See all deployments and logs
 - **Settings → Pages**: View deployment history and live URL
 - **Insights → Traffic**: See visitor statistics
@@ -76,16 +80,19 @@ Check your deployment status:
 ## 🐛 Troubleshooting
 
 ### "404 - Page not found" after deployment
+
 - Wait 2-3 minutes after the first deployment
 - Clear your browser cache (Ctrl+Shift+R or Cmd+Shift+R)
 - Verify GitHub Pages is enabled in Settings → Pages
 
 ### Workflow not running
+
 - Ensure you merged to the `main` branch (not `develop` or another branch)
 - Check the Actions tab for any failed runs
 - Review error messages in the workflow logs
 
 ### Assets not loading
+
 - The `.nojekyll` file is included to fix this
 - If issues persist, check the browser console for errors
 - Verify all files are in the `dist/` folder after building

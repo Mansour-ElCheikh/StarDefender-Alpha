@@ -5,6 +5,7 @@ This guide explains how to deploy Star Defender to GitHub Pages - the easiest an
 ## Why GitHub Pages?
 
 GitHub Pages is perfect for this project because:
+
 - ✅ **Free hosting** with no cost
 - ✅ **Automatic HTTPS** with SSL certificates
 - ✅ **Easy deployment** via GitHub Actions (already configured)
@@ -80,16 +81,19 @@ After the first deployment (takes 2-3 minutes):
 ## Troubleshooting
 
 ### Deployment failed?
+
 - Check the **Actions** tab for error logs
 - Verify all required files are committed
 - Ensure the build completes successfully locally: `npm run build`
 
 ### Page not loading?
+
 - Wait 2-3 minutes after first deployment
 - Clear your browser cache
 - Check if GitHub Pages is enabled in Settings → Pages
 
 ### Assets not loading?
+
 - The `.nojekyll` file is already included to prevent Jekyll processing
 - Verify the build artifacts in the workflow logs
 
@@ -116,6 +120,7 @@ After your site is live:
 ## Alternative Hosting Options
 
 While GitHub Pages is recommended, you can also deploy to:
+
 - **Vercel**: Import GitHub repo, auto-deploys
 - **Netlify**: Drop `dist/` folder or connect GitHub
 - **Firebase Hosting**: Run `firebase deploy --only hosting`
@@ -125,6 +130,7 @@ See the main [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed instructions on these
 ## Support
 
 For issues:
+
 - Check [DEPLOYMENT.md](./DEPLOYMENT.md) for more details
 - Review the [README.md](./README.md) for game documentation
 - Check GitHub Actions logs for deployment errors

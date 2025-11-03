@@ -4,6 +4,9 @@ import type { InputState } from '../types';
 import { gameConfig } from '../src/config';
 import { useGameStore } from '../contexts/GameContext';
 
+// Movement threshold in pixels to prevent accidental input mode switches
+const MOUSE_MOVEMENT_THRESHOLD = 2;
+
 export const useInputHandler = (gameAreaRef: React.RefObject<HTMLDivElement>) => {
   const inputStateRef = useRef<InputState>({
     keysPressed: {},
@@ -64,13 +67,12 @@ export const useInputHandler = (gameAreaRef: React.RefObject<HTMLDivElement>) =>
       // Calculate movement delta to detect intentional mouse movement
       const deltaX = Math.abs(newMousePosition.x - inputStateRef.current.mousePosition.x);
       const deltaY = Math.abs(newMousePosition.y - inputStateRef.current.mousePosition.y);
-      const movementThreshold = 2; // pixels of movement to switch to mouse mode
 
       // Always update mouse position for smooth tracking
       inputStateRef.current.mousePosition = newMousePosition;
 
       // Only switch to mouse mode if there's significant movement
-      if (deltaX > movementThreshold || deltaY > movementThreshold) {
+      if (deltaX > MOUSE_MOVEMENT_THRESHOLD || deltaY > MOUSE_MOVEMENT_THRESHOLD) {
         inputStateRef.current.activeInputMethod = 'mouse';
       }
     };

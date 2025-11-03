@@ -43,7 +43,16 @@ export const Settings: React.FC<SettingsProps> = ({ isOpen, onClose }) => {
   }));
 
   const [focusedIndex, setFocusedIndex] = useState(0);
-  const totalItems = 6; // sfx, bgm, font, mute, vibration, close
+  // Calculate total interactive items dynamically to avoid manual updates
+  const menuItems = {
+    SFX_SLIDER: 0,
+    BGM_SLIDER: 1,
+    FONT_SELECT: 2,
+    MUTE_BUTTON: 3,
+    VIBRATION_BUTTON: 4,
+    CLOSE_BUTTON: 5,
+  };
+  const totalItems = Object.keys(menuItems).length;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -62,11 +71,11 @@ export const Settings: React.FC<SettingsProps> = ({ isOpen, onClose }) => {
           break;
         case 'ArrowLeft':
           e.preventDefault();
-          if (focusedIndex === 0) {
+          if (focusedIndex === menuItems.SFX_SLIDER) {
             setSfxVolume(Math.max(0, sfxVolume - 0.1));
-          } else if (focusedIndex === 1) {
+          } else if (focusedIndex === menuItems.BGM_SLIDER) {
             setBgmVolume(Math.max(0, bgmVolume - 0.1));
-          } else if (focusedIndex === 2) {
+          } else if (focusedIndex === menuItems.FONT_SELECT) {
             const currentIdx = availableFonts.findIndex((f) => f.id === font);
             const newIdx = (currentIdx - 1 + availableFonts.length) % availableFonts.length;
             setFont(availableFonts[newIdx].id);
@@ -74,11 +83,11 @@ export const Settings: React.FC<SettingsProps> = ({ isOpen, onClose }) => {
           break;
         case 'ArrowRight':
           e.preventDefault();
-          if (focusedIndex === 0) {
+          if (focusedIndex === menuItems.SFX_SLIDER) {
             setSfxVolume(Math.min(1, sfxVolume + 0.1));
-          } else if (focusedIndex === 1) {
+          } else if (focusedIndex === menuItems.BGM_SLIDER) {
             setBgmVolume(Math.min(1, bgmVolume + 0.1));
-          } else if (focusedIndex === 2) {
+          } else if (focusedIndex === menuItems.FONT_SELECT) {
             const currentIdx = availableFonts.findIndex((f) => f.id === font);
             const newIdx = (currentIdx + 1) % availableFonts.length;
             setFont(availableFonts[newIdx].id);
@@ -88,11 +97,11 @@ export const Settings: React.FC<SettingsProps> = ({ isOpen, onClose }) => {
         case ' ':
           e.preventDefault();
           play('select');
-          if (focusedIndex === 3) {
+          if (focusedIndex === menuItems.MUTE_BUTTON) {
             toggleMute();
-          } else if (focusedIndex === 4) {
+          } else if (focusedIndex === menuItems.VIBRATION_BUTTON) {
             toggleVibration();
-          } else if (focusedIndex === 5) {
+          } else if (focusedIndex === menuItems.CLOSE_BUTTON) {
             onClose();
           }
           break;
@@ -131,7 +140,7 @@ export const Settings: React.FC<SettingsProps> = ({ isOpen, onClose }) => {
           SETTINGS
         </h2>
         <div
-          className={`flex items-center justify-between space-x-4 p-2 ${focusedIndex === 0 ? 'ring-2 ring-yellow-400 bg-yellow-400/10' : ''}`}
+          className={`flex items-center justify-between space-x-4 p-2 ${focusedIndex === menuItems.SFX_SLIDER ? 'ring-2 ring-yellow-400 bg-yellow-400/10' : ''}`}
         >
           <label htmlFor="sfx-volume" className="font-bold text-cyan-400 text-xl">
             SFX
@@ -148,7 +157,7 @@ export const Settings: React.FC<SettingsProps> = ({ isOpen, onClose }) => {
           />
         </div>
         <div
-          className={`flex items-center justify-between space-x-4 p-2 ${focusedIndex === 1 ? 'ring-2 ring-yellow-400 bg-yellow-400/10' : ''}`}
+          className={`flex items-center justify-between space-x-4 p-2 ${focusedIndex === menuItems.BGM_SLIDER ? 'ring-2 ring-yellow-400 bg-yellow-400/10' : ''}`}
         >
           <label htmlFor="bgm-volume" className="font-bold text-pink-400 text-xl">
             BGM
@@ -165,7 +174,7 @@ export const Settings: React.FC<SettingsProps> = ({ isOpen, onClose }) => {
           />
         </div>
         <div
-          className={`flex items-center justify-between space-x-4 p-2 ${focusedIndex === 2 ? 'ring-2 ring-yellow-400 bg-yellow-400/10' : ''}`}
+          className={`flex items-center justify-between space-x-4 p-2 ${focusedIndex === menuItems.FONT_SELECT ? 'ring-2 ring-yellow-400 bg-yellow-400/10' : ''}`}
         >
           <label htmlFor="font-select" className="font-bold text-green-400 text-xl">
             Font
@@ -185,13 +194,13 @@ export const Settings: React.FC<SettingsProps> = ({ isOpen, onClose }) => {
         </div>
         <button
           onClick={toggleMute}
-          className={`font-bold text-yellow-300 border-2 border-yellow-400 py-2 hover:bg-yellow-400/20 transition-colors text-xl ${focusedIndex === 3 ? 'ring-2 ring-yellow-400 bg-yellow-400/10' : ''}`}
+          className={`font-bold text-yellow-300 border-2 border-yellow-400 py-2 hover:bg-yellow-400/20 transition-colors text-xl ${focusedIndex === menuItems.MUTE_BUTTON ? 'ring-2 ring-yellow-400 bg-yellow-400/10' : ''}`}
         >
           {isMuted ? 'UNMUTE' : 'MUTE'}
         </button>
         <button
           onClick={toggleVibration}
-          className={`font-bold text-yellow-300 border-2 border-yellow-400 py-2 hover:bg-yellow-400/20 transition-colors text-xl ${focusedIndex === 4 ? 'ring-2 ring-yellow-400 bg-yellow-400/10' : ''}`}
+          className={`font-bold text-yellow-300 border-2 border-yellow-400 py-2 hover:bg-yellow-400/20 transition-colors text-xl ${focusedIndex === menuItems.VIBRATION_BUTTON ? 'ring-2 ring-yellow-400 bg-yellow-400/10' : ''}`}
         >
           VIBRATION: {isVibrationEnabled ? 'ON' : 'OFF'}
         </button>

@@ -129,11 +129,11 @@ export const useInputHandler = (gameAreaRef: React.RefObject<HTMLDivElement>) =>
     gameAreaEl?.addEventListener('mousedown', handleMouseDown);
     gameAreaEl?.addEventListener('mouseup', handleMouseUp);
 
-    // Touch Listeners
-    gameAreaEl?.addEventListener('touchstart', handleTouchStart);
-    gameAreaEl?.addEventListener('touchmove', handleTouchMove);
-    gameAreaEl?.addEventListener('touchend', handleTouchEnd);
-    gameAreaEl?.addEventListener('touchcancel', handleTouchEnd);
+    // Touch Listeners - { passive: false } is required to allow preventDefault()
+    gameAreaEl?.addEventListener('touchstart', handleTouchStart, { passive: false });
+    gameAreaEl?.addEventListener('touchmove', handleTouchMove, { passive: false });
+    gameAreaEl?.addEventListener('touchend', handleTouchEnd, { passive: false });
+    gameAreaEl?.addEventListener('touchcancel', handleTouchEnd, { passive: false });
 
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
@@ -141,10 +141,10 @@ export const useInputHandler = (gameAreaRef: React.RefObject<HTMLDivElement>) =>
       gameAreaEl?.removeEventListener('mousemove', handleMouseMove);
       gameAreaEl?.removeEventListener('mousedown', handleMouseDown);
       gameAreaEl?.removeEventListener('mouseup', handleMouseUp);
-      gameAreaEl?.removeEventListener('touchstart', handleTouchStart);
-      gameAreaEl?.removeEventListener('touchmove', handleTouchMove);
-      gameAreaEl?.removeEventListener('touchend', handleTouchEnd);
-      gameAreaEl?.removeEventListener('touchcancel', handleTouchEnd);
+      gameAreaEl?.removeEventListener('touchstart', handleTouchStart, { passive: false } as any);
+      gameAreaEl?.removeEventListener('touchmove', handleTouchMove, { passive: false } as any);
+      gameAreaEl?.removeEventListener('touchend', handleTouchEnd, { passive: false } as any);
+      gameAreaEl?.removeEventListener('touchcancel', handleTouchEnd, { passive: false } as any);
     };
   }, [gameAreaRef]);
 

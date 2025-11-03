@@ -237,19 +237,16 @@ const App: React.FC = () => {
     }
   }, [gameState, fetchHighScores]);
 
-  // Synchronize initial audio settings from store to manager
-  useEffect(() => {
-    const { sfxVolume, bgmVolume, isMuted } = useGameStore.getState();
-    audioManager.setSfxVolume(sfxVolume);
-    audioManager.setBgmVolume(bgmVolume);
-    audioManager.setMute(isMuted);
-  }, []); // Run only once on mount
-
   // Robust audio unlocking mechanism.
   // The first user interaction of any kind will unlock the audio context.
   useEffect(() => {
     const unlockAudio = () => {
       audioManager.unlockAndStart();
+      // Apply stored audio settings after initializing the audio context
+      const { sfxVolume, bgmVolume, isMuted } = useGameStore.getState();
+      audioManager.setSfxVolume(sfxVolume);
+      audioManager.setBgmVolume(bgmVolume);
+      audioManager.setMute(isMuted);
       // The listeners are self-removing after the first successful unlock.
     };
     const events: ('mousedown' | 'keydown' | 'touchstart')[] = [

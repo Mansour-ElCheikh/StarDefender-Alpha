@@ -416,8 +416,9 @@ export const IntroScreen: React.FC<IntroScreenProps> = () => {
       <DecorativeBorder />
 
       {/* Main View Container - always mounted, visibility toggled with opacity */}
+      {/* Positioned to stay within decorative border bounds (1rem from each edge) */}
       <div
-        className={`absolute inset-0 flex flex-col justify-center items-center p-8 transition-opacity duration-300 z-10 ${
+        className={`absolute top-4 bottom-4 left-4 right-4 flex flex-col justify-center items-center p-4 transition-opacity duration-300 z-10 ${
           view === 'main' ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
       >

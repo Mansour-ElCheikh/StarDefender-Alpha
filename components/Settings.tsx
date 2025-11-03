@@ -199,7 +199,9 @@ export const Settings: React.FC<SettingsProps> = ({ isOpen, onClose }) => {
           <ArcadeButton
             onClick={onClose}
             primary
-            className={focusedIndex === 5 ? 'ring-4 ring-offset-2 ring-offset-black ring-white' : ''}
+            className={
+              focusedIndex === 5 ? 'ring-4 ring-offset-2 ring-offset-black ring-white' : ''
+            }
           >
             Resume (ESC)
           </ArcadeButton>

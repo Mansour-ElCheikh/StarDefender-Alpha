@@ -53,22 +53,22 @@ export const useInputHandler = (gameAreaRef: React.RefObject<HTMLDivElement>) =>
 
     const handleMouseMove = (e: MouseEvent) => {
       if (!gameAreaRef.current || inputStateRef.current.isTouchActive) return;
-      
+
       const scale = useGameStore.getState().uiScale;
       const rect = gameAreaRef.current.getBoundingClientRect();
       const newMousePosition = {
         x: (e.clientX - rect.left) / scale,
         y: (e.clientY - rect.top) / scale,
       };
-      
+
       // Calculate movement delta to detect intentional mouse movement
       const deltaX = Math.abs(newMousePosition.x - inputStateRef.current.mousePosition.x);
       const deltaY = Math.abs(newMousePosition.y - inputStateRef.current.mousePosition.y);
       const movementThreshold = 2; // pixels of movement to switch to mouse mode
-      
+
       // Always update mouse position for smooth tracking
       inputStateRef.current.mousePosition = newMousePosition;
-      
+
       // Only switch to mouse mode if there's significant movement
       if (deltaX > movementThreshold || deltaY > movementThreshold) {
         inputStateRef.current.activeInputMethod = 'mouse';

@@ -1,6 +1,6 @@
 // src/config/firebase-config.ts
 // This file is auto-generated during build from environment variables
-// DO NOT commit this file - it is generated during CI/CD
+// DO NOT commit this file - it should be generated during CI/CD
 
 export interface FirebaseConfig {
   apiKey?: string;
@@ -12,15 +12,15 @@ export interface FirebaseConfig {
   measurementId?: string;
 }
 
-// Configuration generated from environment variables
+// Default configuration - will be replaced by build script if env vars are available
 export const firebaseConfig: FirebaseConfig = {
-  apiKey: 'test_key',
-  authDomain: 'test.firebaseapp.com',
-  projectId: 'test_project',
-  storageBucket: 'test.appspot.com',
-  messagingSenderId: '123456',
-  appId: '1:123456:web:abc',
-  measurementId: 'G-ABC',
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
 /**

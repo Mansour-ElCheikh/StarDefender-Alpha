@@ -7,9 +7,9 @@ import { gameConfig } from '../src/config';
 const difficulties: Difficulty[] = ['easy', 'medium', 'hard'];
 
 // Common container classes for views within the screen
-// Using justify-start with pt-24 to ensure title stays within decorative border bounds
-// The decorative borders are 16px (top-4) from edges, so we need adequate padding
-const VIEW_CONTAINER_CLASSES = 'absolute inset-0 flex flex-col justify-start items-center z-10 px-8 pt-24 pb-8';
+// Using justify-start with pt-20 to ensure title stays within decorative border bounds
+// The decorative borders are 16px (top-4) from edges, reduced spacing to fit all elements including footer
+const VIEW_CONTAINER_CLASSES = 'absolute inset-0 flex flex-col justify-start items-center z-10 px-8 pt-20 pb-6';
 
 const DecorativeBorder: React.FC = React.memo(() => (
   <>
@@ -48,7 +48,7 @@ const MainView = React.memo(
     return (
       <div className="flex flex-col items-center w-full max-w-lg">
         <h1
-          className="text-7xl font-black text-center mb-6 leading-tight"
+          className="text-5xl font-black text-center mb-4 leading-tight"
           style={{
             perspective: `${introConfig.perspectivePx}px`,
             WebkitPerspective: `${introConfig.perspectivePx}px`,
@@ -85,20 +85,20 @@ const MainView = React.memo(
         </h1>
 
         <p
-          className={`text-yellow-300 text-glow-yellow text-2xl mb-2 tracking-widest opacity-0 ${startAnimations ? 'animate-fade-in-up animate-slow-pulse' : ''}`}
+          className={`text-yellow-300 text-glow-yellow text-xl mb-2 tracking-widest opacity-0 ${startAnimations ? 'animate-fade-in-up animate-slow-pulse' : ''}`}
           style={{ animationDelay: `${introConfig.animationDelays.selectDifficulty}ms` }}
         >
           SELECT DIFFICULTY
         </p>
         <p
-          className={`text-purple-300 text-xs tracking-widest mb-8 opacity-0 ${startAnimations ? 'animate-fade-in-up' : ''}`}
+          className={`text-purple-300 text-xs tracking-widest mb-6 opacity-0 ${startAnimations ? 'animate-fade-in-up' : ''}`}
           style={{ animationDelay: `${introConfig.animationDelays.demoModeText}ms` }}
         >
           DEMO MODE WILL START IF IDLE
         </p>
 
         <div
-          className={`grid grid-cols-3 gap-4 w-full mb-6 opacity-0 ${startAnimations ? 'animate-fade-in-up' : ''}`}
+          className={`grid grid-cols-3 gap-4 w-full mb-4 opacity-0 ${startAnimations ? 'animate-fade-in-up' : ''}`}
           style={{ animationDelay: `${introConfig.animationDelays.difficultyButtons}ms` }}
         >
           {difficulties.map((d, index) => (
@@ -133,7 +133,7 @@ const MainView = React.memo(
         </div>
 
         <div
-          className={`mt-8 flex w-full justify-between space-x-4 opacity-0 ${startAnimations ? 'animate-fade-in-up' : ''}`}
+          className={`mt-6 flex w-full justify-between space-x-4 opacity-0 ${startAnimations ? 'animate-fade-in-up' : ''}`}
           style={{ animationDelay: `${introConfig.animationDelays.links}ms` }}
         >
           <button

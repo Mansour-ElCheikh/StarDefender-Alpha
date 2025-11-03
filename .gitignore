@@ -18,6 +18,10 @@ dist-ssr
 .env.production
 .env.development
 
+# Generated config files (will be regenerated during build)
+# Note: The template firebase-config.ts is tracked in git
+src/config/firebase-config.generated.ts
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

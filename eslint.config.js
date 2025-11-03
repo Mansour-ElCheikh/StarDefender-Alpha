@@ -102,6 +102,7 @@ export default [
       '*.config.ts',
       '**/*.test.ts',
       '**/*.test.tsx',
+      'scripts/**',
     ],
   },
 ];

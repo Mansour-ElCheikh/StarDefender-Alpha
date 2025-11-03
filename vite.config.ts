@@ -4,8 +4,10 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '');
+  // Use environment variable for base path, defaulting to '/' for user pages
+  const base = env.VITE_BASE_PATH || '/';
   return {
-    base: '/',
+    base,
     server: {
       port: 3000,
       host: '0.0.0.0',

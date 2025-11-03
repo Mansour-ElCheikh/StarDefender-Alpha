@@ -414,13 +414,15 @@ const App: React.FC = () => {
               <>
                 <canvas
                   ref={entityCanvasRef}
-                  className="absolute top-0 left-0 pointer-events-none z-10"
+                  className="absolute top-0 left-0 pointer-events-none"
+                  style={{ zIndex: 10 }}
                   width={gameWidth}
                   height={gameHeight}
                 />
                 <canvas
                   ref={particleCanvasRef}
-                  className="absolute top-0 left-0 pointer-events-none z-20"
+                  className="absolute top-0 left-0 pointer-events-none"
+                  style={{ zIndex: 20 }}
                   width={gameWidth}
                   height={gameHeight}
                 />

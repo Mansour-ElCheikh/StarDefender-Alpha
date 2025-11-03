@@ -69,8 +69,11 @@ export const StarfieldCanvas: React.FC = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute top-0 left-0 w-full h-full z-0"
-      style={{ opacity: gameConfig.ui?.starfield?.canvasOpacity ?? 0.4 }}
+      className="absolute top-0 left-0 w-full h-full"
+      style={{ 
+        opacity: gameConfig.ui?.starfield?.canvasOpacity ?? 0.4,
+        zIndex: 0
+      }}
     />
   );
 };

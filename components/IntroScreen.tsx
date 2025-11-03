@@ -415,14 +415,14 @@ export const IntroScreen: React.FC<IntroScreenProps> = () => {
 
   return (
     <div
-      className={`w-full h-full flex flex-col justify-center items-center text-white p-8 bg-black/50 relative transition-opacity duration-500 ${isAnimating ? 'opacity-100' : 'opacity-0'}`}
+      className={`w-full h-full flex flex-col justify-center items-center text-white p-8 bg-black relative transition-opacity duration-500 ${isAnimating ? 'opacity-100' : 'opacity-0'}`}
     >
       <DecorativeBorder />
 
       {/* Main View Container - always mounted, visibility toggled with opacity */}
-      {/* Positioned to stay within decorative border bounds (1rem from each edge) */}
+      {/* Positioned to stay within decorative border bounds - inside the corner brackets */}
       <div
-        className={`absolute top-4 bottom-4 left-4 right-4 flex flex-col justify-center items-center p-4 transition-opacity duration-300 z-10 ${
+        className={`absolute top-20 bottom-20 left-20 right-20 flex flex-col justify-center items-center transition-opacity duration-300 z-10 ${
           view === 'main' ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
       >

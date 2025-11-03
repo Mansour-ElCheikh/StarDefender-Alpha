@@ -7,6 +7,8 @@ import { db } from '../firebase';
 import type { GameStore, HighScore } from '../../types';
 import { gameConfig } from '../config';
 
+const LOCAL_STORAGE_KEY = 'starDefender_highScores';
+
 export interface LeaderboardState {
   scores: HighScore[];
   isLoading: boolean;
@@ -19,6 +21,26 @@ export interface LeaderboardSlice {
   addNewHighScore: (name: string) => void;
 }
 
+// Helper functions for localStorage fallback
+const getLocalScores = (): HighScore[] => {
+  try {
+    const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
+    if (!stored) return [];
+    return JSON.parse(stored) as HighScore[];
+  } catch (error) {
+    console.warn('Failed to read high scores from localStorage:', error);
+    return [];
+  }
+};
+
+const saveLocalScores = (scores: HighScore[]): void => {
+  try {
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(scores));
+  } catch (error) {
+    console.warn('Failed to save high scores to localStorage:', error);
+  }
+};
+
 export const createLeaderboardSlice: StateCreator<GameStore, [], [], LeaderboardSlice> = (
   set,
   get
@@ -30,10 +52,11 @@ export const createLeaderboardSlice: StateCreator<GameStore, [], [], Leaderboard
       leaderboardState: { ...state.leaderboardState, isLoading: true, error: null },
     }));
 
+    // Use localStorage fallback when Firebase is not configured
     if (!db) {
-      const errorMsg = 'Leaderboard unavailable: Firebase not configured.';
-      console.warn(errorMsg);
-      set({ leaderboardState: { scores: [], isLoading: false, error: errorMsg } });
+      console.log('📊 Loading high scores from localStorage (Firebase not configured)');
+      const localScores = getLocalScores();
+      set({ leaderboardState: { scores: localScores, isLoading: false, error: null } });
       return;
     }
 
@@ -69,10 +92,27 @@ export const createLeaderboardSlice: StateCreator<GameStore, [], [], Leaderboard
     const { lastScore, difficulty } = get();
     if (lastScore === null) return;
 
+    // Use localStorage fallback when Firebase is not configured
     if (!db) {
-      console.warn('Could not submit high score: Firebase not configured.');
-      // We don't need to set an error state here, as the user can continue.
-      // A console warning is sufficient for the developer.
+      console.log('💾 Saving high score to localStorage (Firebase not configured)');
+      
+      const newScore: HighScore = {
+        name,
+        score: lastScore,
+        difficulty,
+        date: new Date().toLocaleDateString(),
+      };
+
+      // Get existing scores, add new one, sort, and limit
+      const localScores = getLocalScores();
+      localScores.push(newScore);
+      localScores.sort((a, b) => b.score - a.score);
+      const limitedScores = localScores.slice(0, gameConfig.gameplay!.leaderboardSize);
+      
+      saveLocalScores(limitedScores);
+      
+      // Refresh the leaderboard to show the new score
+      get().fetchHighScores();
       return;
     }
 

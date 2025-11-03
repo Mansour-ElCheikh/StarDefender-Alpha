@@ -17,7 +17,7 @@ GitHub Pages is perfect for this project because:
 
 ### Step 1: Enable GitHub Pages
 
-1. Go to your repository on GitHub: https://github.com/mansour-90/Mansour-90
+1. Go to your repository on GitHub: https://github.com/mansour-90/StarDefender-Alpha
 2. Click on **Settings** (top menu)
 3. Click on **Pages** (left sidebar)
 4. Under "Source", select:
@@ -51,7 +51,7 @@ The deployment is fully automated:
    - Builds the production-ready game
    - Deploys it to GitHub Pages
 
-2. Your game will be live at: **https://mansour-90.github.io/**
+2. Your game will be live at: **https://mansour-90.github.io/StarDefender-Alpha/**
 
 ## Manual Deployment
 
@@ -67,7 +67,7 @@ After the first deployment (takes 2-3 minutes):
 
 1. Go to **Actions** tab
 2. Wait for the green checkmark on the "Deploy to GitHub Pages" workflow
-3. Visit your live site: **https://mansour-90.github.io/**
+3. Visit your live site: **https://mansour-90.github.io/StarDefender-Alpha/**
 
 ## Monitoring Deployments
 
@@ -112,7 +112,7 @@ If you want to enable Firebase features:
 
 After your site is live:
 
-- Share your game URL: `https://mansour-90.github.io/`
+- Share your game URL: `https://mansour-90.github.io/StarDefender-Alpha/`
 - Customize the game in `public/gameConfig.json` and `public/levels.json`
 - Any changes pushed to `main` will automatically deploy
 - Monitor your site's traffic in GitHub repository → **Insights** → **Traffic**

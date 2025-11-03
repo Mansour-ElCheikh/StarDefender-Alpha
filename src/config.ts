@@ -56,7 +56,7 @@ function validateGameConfig(config: GameConfig): void {
  */
 export async function loadGameConfig(): Promise<GameConfig> {
   try {
-    const response = await fetch('/gameConfig.json');
+    const response = await fetch(`${import.meta.env.BASE_URL}gameConfig.json`);
     if (!response.ok) {
       throw new Error(`Failed to fetch gameConfig.json: ${response.statusText}`);
     }
@@ -79,7 +79,7 @@ export async function loadGameConfig(): Promise<GameConfig> {
  */
 export async function loadLevels(): Promise<LevelDesign[]> {
   try {
-    const response = await fetch('/levels.json');
+    const response = await fetch(`${import.meta.env.BASE_URL}levels.json`);
     if (!response.ok) {
       throw new Error(`Failed to fetch levels.json: ${response.statusText}`);
     }

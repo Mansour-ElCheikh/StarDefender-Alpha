@@ -16,7 +16,7 @@ export const useInputHandler = (gameAreaRef: React.RefObject<HTMLDivElement>) =>
     },
     isFiring: false,
     isTouchActive: false,
-    activeInputMethod: 'mouse', // Default to mouse until a key is pressed
+    activeInputMethod: 'mouse', // Default to mouse
   });
 
   useEffect(() => {
@@ -29,17 +29,16 @@ export const useInputHandler = (gameAreaRef: React.RefObject<HTMLDivElement>) =>
         inputStateRef.current.isFiring = true;
       }
 
-      // If any key related to game control is pressed, assume keyboard is the active method.
-      const controlKeys = [
+      // If any movement key is pressed, switch to keyboard mode
+      const movementKeys = [
         keyBindings.moveLeftPrimary,
         keyBindings.moveLeftSecondary,
         keyBindings.moveLeftSecondaryUpper,
         keyBindings.moveRightPrimary,
         keyBindings.moveRightSecondary,
         keyBindings.moveRightSecondaryUpper,
-        keyBindings.fire,
       ];
-      if (controlKeys.includes(e.key)) {
+      if (movementKeys.includes(e.key)) {
         inputStateRef.current.activeInputMethod = 'keyboard';
       }
     };
@@ -54,14 +53,26 @@ export const useInputHandler = (gameAreaRef: React.RefObject<HTMLDivElement>) =>
 
     const handleMouseMove = (e: MouseEvent) => {
       if (!gameAreaRef.current || inputStateRef.current.isTouchActive) return;
-      // Set input method to mouse on move
-      inputStateRef.current.activeInputMethod = 'mouse';
+      
       const scale = useGameStore.getState().uiScale;
       const rect = gameAreaRef.current.getBoundingClientRect();
-      inputStateRef.current.mousePosition = {
+      const newMousePosition = {
         x: (e.clientX - rect.left) / scale,
         y: (e.clientY - rect.top) / scale,
       };
+      
+      // Calculate movement delta to detect intentional mouse movement
+      const deltaX = Math.abs(newMousePosition.x - inputStateRef.current.mousePosition.x);
+      const deltaY = Math.abs(newMousePosition.y - inputStateRef.current.mousePosition.y);
+      const movementThreshold = 2; // pixels of movement to switch to mouse mode
+      
+      // Always update mouse position for smooth tracking
+      inputStateRef.current.mousePosition = newMousePosition;
+      
+      // Only switch to mouse mode if there's significant movement
+      if (deltaX > movementThreshold || deltaY > movementThreshold) {
+        inputStateRef.current.activeInputMethod = 'mouse';
+      }
     };
 
     const handleMouseDown = (e: MouseEvent) => {

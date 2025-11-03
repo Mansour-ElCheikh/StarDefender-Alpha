@@ -415,7 +415,7 @@ export const IntroScreen: React.FC<IntroScreenProps> = () => {
 
   return (
     <div
-      className={`w-full h-full flex flex-col justify-center items-center text-white p-8 bg-black/50 relative transition-opacity duration-500 ${isAnimating ? 'opacity-100' : 'opacity-0'}`}
+      className={`w-full h-full flex flex-col justify-center items-center text-white p-8 bg-black relative transition-opacity duration-500 ${isAnimating ? 'opacity-100' : 'opacity-0'}`}
     >
       <DecorativeBorder />
 

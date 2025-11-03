@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useGameStore } from '../contexts/GameContext';
 import { ArcadeButton } from './common/ArcadeButton';
 import type { FontTheme } from '../types';
@@ -27,6 +27,7 @@ export const Settings: React.FC<SettingsProps> = ({ isOpen, onClose }) => {
     setFont,
     isVibrationEnabled,
     toggleVibration,
+    play,
   } = useGameStore((state) => ({
     sfxVolume: state.sfxVolume,
     setSfxVolume: state.setSfxVolume,
@@ -38,7 +39,95 @@ export const Settings: React.FC<SettingsProps> = ({ isOpen, onClose }) => {
     setFont: state.setFont,
     isVibrationEnabled: state.isVibrationEnabled,
     toggleVibration: state.toggleVibration,
+    play: state.play,
   }));
+
+  const [focusedIndex, setFocusedIndex] = useState(0);
+  // Calculate total interactive items dynamically to avoid manual updates
+  const menuItems = {
+    SFX_SLIDER: 0,
+    BGM_SLIDER: 1,
+    FONT_SELECT: 2,
+    MUTE_BUTTON: 3,
+    VIBRATION_BUTTON: 4,
+    CLOSE_BUTTON: 5,
+  };
+  const totalItems = Object.keys(menuItems).length;
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      switch (e.key) {
+        case 'ArrowDown':
+          e.preventDefault();
+          play('select');
+          setFocusedIndex((prev) => (prev + 1) % totalItems);
+          break;
+        case 'ArrowUp':
+          e.preventDefault();
+          play('select');
+          setFocusedIndex((prev) => (prev - 1 + totalItems) % totalItems);
+          break;
+        case 'ArrowLeft':
+          e.preventDefault();
+          if (focusedIndex === menuItems.SFX_SLIDER) {
+            setSfxVolume(Math.max(0, sfxVolume - 0.1));
+          } else if (focusedIndex === menuItems.BGM_SLIDER) {
+            setBgmVolume(Math.max(0, bgmVolume - 0.1));
+          } else if (focusedIndex === menuItems.FONT_SELECT) {
+            const currentIdx = availableFonts.findIndex((f) => f.id === font);
+            const newIdx = (currentIdx - 1 + availableFonts.length) % availableFonts.length;
+            setFont(availableFonts[newIdx].id);
+          }
+          break;
+        case 'ArrowRight':
+          e.preventDefault();
+          if (focusedIndex === menuItems.SFX_SLIDER) {
+            setSfxVolume(Math.min(1, sfxVolume + 0.1));
+          } else if (focusedIndex === menuItems.BGM_SLIDER) {
+            setBgmVolume(Math.min(1, bgmVolume + 0.1));
+          } else if (focusedIndex === menuItems.FONT_SELECT) {
+            const currentIdx = availableFonts.findIndex((f) => f.id === font);
+            const newIdx = (currentIdx + 1) % availableFonts.length;
+            setFont(availableFonts[newIdx].id);
+          }
+          break;
+        case 'Enter':
+        case ' ':
+          e.preventDefault();
+          play('select');
+          if (focusedIndex === menuItems.MUTE_BUTTON) {
+            toggleMute();
+          } else if (focusedIndex === menuItems.VIBRATION_BUTTON) {
+            toggleVibration();
+          } else if (focusedIndex === menuItems.CLOSE_BUTTON) {
+            onClose();
+          }
+          break;
+        case 'Escape':
+          e.preventDefault();
+          onClose();
+          break;
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [
+    isOpen,
+    focusedIndex,
+    sfxVolume,
+    bgmVolume,
+    font,
+    setSfxVolume,
+    setBgmVolume,
+    setFont,
+    toggleMute,
+    toggleVibration,
+    onClose,
+    play,
+  ]);
 
   if (!isOpen) {
     return null;
@@ -50,7 +139,9 @@ export const Settings: React.FC<SettingsProps> = ({ isOpen, onClose }) => {
         <h2 className="text-4xl font-bold text-yellow-300 text-glow-yellow text-center mb-2">
           SETTINGS
         </h2>
-        <div className="flex items-center justify-between space-x-4">
+        <div
+          className={`flex items-center justify-between space-x-4 p-2 ${focusedIndex === menuItems.SFX_SLIDER ? 'ring-2 ring-yellow-400 bg-yellow-400/10' : ''}`}
+        >
           <label htmlFor="sfx-volume" className="font-bold text-cyan-400 text-xl">
             SFX
           </label>
@@ -65,7 +156,9 @@ export const Settings: React.FC<SettingsProps> = ({ isOpen, onClose }) => {
             className="w-48"
           />
         </div>
-        <div className="flex items-center justify-between space-x-4">
+        <div
+          className={`flex items-center justify-between space-x-4 p-2 ${focusedIndex === menuItems.BGM_SLIDER ? 'ring-2 ring-yellow-400 bg-yellow-400/10' : ''}`}
+        >
           <label htmlFor="bgm-volume" className="font-bold text-pink-400 text-xl">
             BGM
           </label>
@@ -80,7 +173,9 @@ export const Settings: React.FC<SettingsProps> = ({ isOpen, onClose }) => {
             className="w-48"
           />
         </div>
-        <div className="flex items-center justify-between space-x-4">
+        <div
+          className={`flex items-center justify-between space-x-4 p-2 ${focusedIndex === menuItems.FONT_SELECT ? 'ring-2 ring-yellow-400 bg-yellow-400/10' : ''}`}
+        >
           <label htmlFor="font-select" className="font-bold text-green-400 text-xl">
             Font
           </label>
@@ -99,19 +194,25 @@ export const Settings: React.FC<SettingsProps> = ({ isOpen, onClose }) => {
         </div>
         <button
           onClick={toggleMute}
-          className="font-bold text-yellow-300 border-2 border-yellow-400 py-2 hover:bg-yellow-400/20 transition-colors text-xl"
+          className={`font-bold text-yellow-300 border-2 border-yellow-400 py-2 hover:bg-yellow-400/20 transition-colors text-xl ${focusedIndex === menuItems.MUTE_BUTTON ? 'ring-2 ring-yellow-400 bg-yellow-400/10' : ''}`}
         >
           {isMuted ? 'UNMUTE' : 'MUTE'}
         </button>
         <button
           onClick={toggleVibration}
-          className="font-bold text-yellow-300 border-2 border-yellow-400 py-2 hover:bg-yellow-400/20 transition-colors text-xl"
+          className={`font-bold text-yellow-300 border-2 border-yellow-400 py-2 hover:bg-yellow-400/20 transition-colors text-xl ${focusedIndex === menuItems.VIBRATION_BUTTON ? 'ring-2 ring-yellow-400 bg-yellow-400/10' : ''}`}
         >
           VIBRATION: {isVibrationEnabled ? 'ON' : 'OFF'}
         </button>
         <div className="mt-4">
-          <ArcadeButton onClick={onClose} primary>
-            Resume
+          <ArcadeButton
+            onClick={onClose}
+            primary
+            className={
+              focusedIndex === 5 ? 'ring-4 ring-offset-2 ring-offset-black ring-white' : ''
+            }
+          >
+            Resume (ESC)
           </ArcadeButton>
         </div>
       </div>

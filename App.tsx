@@ -422,7 +422,7 @@ const App: React.FC = () => {
                 <canvas
                   ref={particleCanvasRef}
                   className="absolute top-0 left-0 pointer-events-none"
-                  style={{ zIndex: 20 }}
+                  style={{ zIndex: 15 }}
                   width={gameWidth}
                   height={gameHeight}
                 />

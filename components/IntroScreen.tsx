@@ -8,10 +8,10 @@ const difficulties: Difficulty[] = ['easy', 'medium', 'hard'];
 
 const DecorativeBorder: React.FC = React.memo(() => (
   <>
-    <div className="absolute top-4 left-4 right-4 h-8 border-t-4 border-x-4 border-pink-500"></div>
-    <div className="absolute bottom-4 left-4 right-4 h-8 border-b-4 border-x-4 border-pink-500"></div>
-    <div className="absolute top-12 bottom-12 left-4 w-8 border-l-4 border-y-4 border-cyan-500"></div>
-    <div className="absolute top-12 bottom-12 right-4 w-8 border-r-4 border-y-4 border-cyan-500"></div>
+    <div className="absolute top-4 left-4 right-4 h-8 border-t-4 border-x-4 border-pink-500 pointer-events-none z-0"></div>
+    <div className="absolute bottom-4 left-4 right-4 h-8 border-b-4 border-x-4 border-pink-500 pointer-events-none z-0"></div>
+    <div className="absolute top-12 bottom-12 left-4 w-8 border-l-4 border-y-4 border-cyan-500 pointer-events-none z-0"></div>
+    <div className="absolute top-12 bottom-12 right-4 w-8 border-r-4 border-y-4 border-cyan-500 pointer-events-none z-0"></div>
   </>
 ));
 
@@ -417,7 +417,7 @@ export const IntroScreen: React.FC<IntroScreenProps> = () => {
 
       {/* Main View Container - always mounted, visibility toggled with opacity */}
       <div
-        className={`absolute inset-0 flex flex-col justify-center items-center p-8 transition-opacity duration-300 ${
+        className={`absolute inset-0 flex flex-col justify-center items-center p-8 transition-opacity duration-300 z-10 ${
           view === 'main' ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
       >

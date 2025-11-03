@@ -13,15 +13,15 @@ export interface FirebaseConfig {
   measurementId?: string;
 }
 
-// Default configuration - will be replaced by build script if env vars are available
+// Configuration generated from environment variables
 export const firebaseConfig: FirebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID,
-  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
+  apiKey: "AIzaSyTest123",
+  authDomain: "test.firebaseapp.com",
+  projectId: "test-project",
+  storageBucket: "test.appspot.com",
+  messagingSenderId: "123456789",
+  appId: "1:123:web:abc",
+  measurementId: "G-TEST123",
 };
 
 /**

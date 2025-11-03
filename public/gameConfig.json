@@ -210,7 +210,7 @@
     "alienSetupBatchSize": 10,
     "screenShakeDuration": 200,
     "vibrationDuration": 150,
-    "demoModeIdleTime": 60000,
+    "demoModeIdleTime": 10000,
     "demoGameOverDuration": 5000,
     "leaderboardSize": 10,
     "maxPlayerNameLength": 10,

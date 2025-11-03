@@ -24,7 +24,7 @@ The following secrets must be configured in your GitHub repository settings for 
 
 ### Step 1: Navigate to Repository Settings
 
-1. Go to your GitHub repository: https://github.com/mansour-90/StarDefender-Alpha
+1. Go to your GitHub repository: `https://github.com/mansour-90/StarDefender-Alpha` (or your fork's URL)
 2. Click on **Settings** (top right menu)
 3. In the left sidebar, click on **Secrets and variables** → **Actions**
 
@@ -42,7 +42,7 @@ For each secret listed above:
 To get your Firebase configuration values:
 
 1. Go to [Firebase Console](https://console.firebase.google.com/)
-2. Select your project: **star-defender-backstage**
+2. Select your Firebase project (e.g., **star-defender-backstage**)
 3. Click the gear icon (⚙️) → **Project settings**
 4. Scroll down to **Your apps** section
 5. Select your web app or click **Add app** if you haven't created one

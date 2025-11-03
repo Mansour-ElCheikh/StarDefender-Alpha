@@ -490,12 +490,23 @@ export const IntroScreen: React.FC<IntroScreenProps> = () => {
         </footer>
       </div>
 
-      {/* Other views are conditionally mounted. Their absolute positioning means they don't affect layout. */}
+      {/* Scores View Container - positioned to stay within decorative border bounds */}
       {view === 'scores' && (
-        <ScoresView leaderboardState={leaderboardState} onBack={handleBackToMain} />
+        <div
+          className={`absolute top-20 bottom-20 left-20 right-20 flex flex-col justify-center items-center z-10`}
+        >
+          <ScoresView leaderboardState={leaderboardState} onBack={handleBackToMain} />
+        </div>
       )}
 
-      {view === 'controls' && <ControlsView onBack={handleBackToMain} />}
+      {/* Controls View Container - positioned to stay within decorative border bounds */}
+      {view === 'controls' && (
+        <div
+          className={`absolute top-20 bottom-20 left-20 right-20 flex flex-col justify-center items-center z-10`}
+        >
+          <ControlsView onBack={handleBackToMain} />
+        </div>
+      )}
     </div>
   );
 };

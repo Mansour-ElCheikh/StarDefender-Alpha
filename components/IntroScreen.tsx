@@ -3,6 +3,7 @@ import type { Difficulty, HighScore } from '../types';
 import { ArcadeButton } from './common/ArcadeButton';
 import { useGameStore } from '../contexts/GameContext';
 import { gameConfig } from '../src/config';
+import { isFirebaseAvailable } from '../src/firebase';
 
 const difficulties: Difficulty[] = ['easy', 'medium', 'hard'];
 
@@ -159,10 +160,18 @@ const ScoresView = React.memo(
   }: {
     leaderboardState: { scores: HighScore[]; isLoading: boolean; error: string | null };
     onBack: () => void;
-  }) => (
-    <div className="w-full max-w-md flex flex-col items-center animate-fade-in-up">
-      <h2 className="text-5xl text-yellow-300 text-glow-yellow font-black mb-6">HIGH SCORES</h2>
-      <div className="w-full bg-black/50 border-2 border-purple-500 p-4 h-64 overflow-y-auto mb-6 flex justify-center items-center">
+  }) => {
+    const firebaseConnected = isFirebaseAvailable();
+    return (
+      <div className="w-full max-w-md flex flex-col items-center animate-fade-in-up">
+        <h2 className="text-5xl text-yellow-300 text-glow-yellow font-black mb-6">HIGH SCORES</h2>
+        <div className="flex items-center gap-2 mb-2">
+          <div className={`w-2 h-2 rounded-full ${firebaseConnected ? 'bg-green-500 animate-pulse' : 'bg-gray-500'}`}></div>
+          <p className={`text-xs tracking-wider ${firebaseConnected ? 'text-green-400' : 'text-gray-400'}`}>
+            {firebaseConnected ? '🌐 GLOBAL LEADERBOARD' : '💾 LOCAL SCORES ONLY'}
+          </p>
+        </div>
+        <div className="w-full bg-black/50 border-2 border-purple-500 p-4 h-64 overflow-y-auto mb-6 flex justify-center items-center">
         {leaderboardState.isLoading && (
           <p className="text-white text-xl animate-pulse">LOADING...</p>
         )}
@@ -197,7 +206,8 @@ const ScoresView = React.memo(
       </div>
       <ArcadeButton onClick={onBack}>Back</ArcadeButton>
     </div>
-  )
+  );
+  }
 );
 
 const ControlsView = React.memo(({ onBack }: { onBack: () => void }) => {

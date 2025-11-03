@@ -164,3 +164,77 @@ This shouldn't happen - the build will succeed regardless of Firebase configurat
 ✅ **CI/CD Ready**: Automatic config generation during build  
 ✅ **Developer Friendly**: Easy local development with `.env` files  
 ✅ **Fail-Safe**: Game never breaks due to missing Firebase config
+
+## GitHub Secrets Configuration
+
+### Required Secrets for CI/CD
+
+To enable Firebase features in production builds, add the following 7 secrets to your GitHub repository:
+
+**Required Secrets:**
+
+1. `VITE_FIREBASE_API_KEY`
+2. `VITE_FIREBASE_AUTH_DOMAIN`
+3. `VITE_FIREBASE_PROJECT_ID`
+4. `VITE_FIREBASE_STORAGE_BUCKET`
+5. `VITE_FIREBASE_MESSAGING_SENDER_ID`
+6. `VITE_FIREBASE_APP_ID`
+7. `VITE_FIREBASE_MEASUREMENT_ID`
+
+**How to Add Secrets:**
+
+1. Navigate to repository Settings → Secrets and variables → Actions
+2. Click "New repository secret" for each secret
+3. Get values from Firebase Console → Project Settings → Your apps
+
+See `GITHUB_SECRETS_SETUP.md` for detailed instructions.
+
+### Verifying Generated Config
+
+After adding secrets and building:
+
+**Local verification:**
+
+```bash
+# Set environment variables
+export VITE_FIREBASE_API_KEY=your_key_here
+# ... (export all 7 variables)
+
+# Generate config
+node scripts/generate-firebase-config.js
+
+# Check generated file contains literal values (not import.meta.env)
+cat src/config/firebase-config.ts
+
+# Build and verify
+npm run build
+```
+
+**CI/CD verification:**
+
+- Check GitHub Actions logs for "✅ Firebase environment variables detected"
+- Verify build completes without Firebase initialization errors
+- After deployment, open browser console and check for "✅ Firebase initialized successfully"
+- Verify no 400 Bad Request errors appear in the browser Network tab
+- Check that leaderboard features work properly (if Firebase is configured)
+
+### Troubleshooting 400 Bad Request Errors
+
+**Symptom:** Console shows repeated 400 errors like:
+
+```
+POST https://firestore.googleapis.com/google.firestore.v1.Firestore/Listen/channel
+projects//databases/(default)/documents
+```
+
+**Cause:** Firebase was initialized with missing/empty `projectId`, causing malformed Firestore API requests.
+
+**Solution:**
+
+1. Ensure all 7 Firebase secrets are added to GitHub repository settings
+2. Verify secret names match exactly (case-sensitive): `VITE_FIREBASE_*`
+3. Re-run the deployment workflow to trigger a new build with secrets
+4. The defensive guard in `src/firebase.ts` will prevent Firestore initialization if config is invalid
+5. Check browser console for clear warning message about missing config
+
+**Prevention:** The current implementation includes a defensive runtime guard that prevents Firebase/Firestore initialization when configuration is incomplete, eliminating malformed API requests.

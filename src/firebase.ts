@@ -9,15 +9,22 @@ import { firebaseConfig, isFirebaseConfigValid } from './config/firebase-config'
 
 let db: firebase.firestore.Firestore | null = null;
 let isRunningInDemoMode = false;
+let isFirebaseEnabled = false;
 
 // Runtime check: Validate Firebase configuration before initialization
+// CRITICAL: Only initialize Firebase/Firestore if config is valid to prevent
+// malformed Firestore Listen requests (e.g., projects//databases/(default))
 if (!isFirebaseConfigValid(firebaseConfig)) {
   console.warn(
     '🎮 Firebase config missing or incomplete — running in demo/offline mode.\n' +
       'Leaderboard and session logging features will be disabled.\n' +
-      'To enable Firebase features, configure environment variables during build.'
+      'To enable Firebase features, configure environment variables during build.\n' +
+      'Required: VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID,\n' +
+      '          VITE_FIREBASE_STORAGE_BUCKET, VITE_FIREBASE_MESSAGING_SENDER_ID,\n' +
+      '          VITE_FIREBASE_APP_ID, VITE_FIREBASE_MEASUREMENT_ID'
   );
   isRunningInDemoMode = true;
+  // Do NOT initialize Firebase or Firestore to prevent malformed API requests
 } else {
   try {
     // Initialize Firebase only if it hasn't been initialized yet.
@@ -25,14 +32,33 @@ if (!isFirebaseConfigValid(firebaseConfig)) {
       firebase.initializeApp(firebaseConfig);
       console.log('✅ Firebase initialized successfully. Leaderboard features enabled.');
     }
-    // Get a Firestore instance
+    // Get a Firestore instance only when config is valid
     db = firebase.firestore();
+    isFirebaseEnabled = true;
   } catch (error) {
     console.error('❌ Firebase initialization failed:', error);
     console.warn('Falling back to demo/offline mode.');
     isRunningInDemoMode = true;
+    db = null;
+    isFirebaseEnabled = false;
     // db remains null, and dependent features will be gracefully disabled.
   }
+}
+
+/**
+ * Safely get Firestore database instance
+ * @returns Firestore database instance or null if not available
+ */
+export function getFirestore(): firebase.firestore.Firestore | null {
+  return db;
+}
+
+/**
+ * Check if Firebase is properly configured and initialized
+ * @returns true if Firebase is available, false otherwise
+ */
+export function isFirebaseAvailable(): boolean {
+  return isFirebaseEnabled;
 }
 
 // Export the initialized db instance and demo mode flag

@@ -119,11 +119,12 @@ export const Hud: React.FC<HudProps> = ({
   const scorePadding = gameConfig.ui!.scorePadding;
 
   return (
-    <>
+    // Wrapper container with z-50 to ensure HUD renders above canvases and CRT overlay
+    <div className="absolute inset-0 pointer-events-none z-50">
       <svg className="w-0 h-0 absolute">
         <SvgDefs />
       </svg>
-      <header className="absolute top-0 left-0 right-0 p-2 text-white flex justify-between items-center text-2xl font-black z-20 pointer-events-none bg-black/20 border-b-2 border-purple-500/30">
+      <header className="absolute top-0 left-0 right-0 p-2 text-white flex justify-between items-center text-2xl font-black pointer-events-none bg-black/20 border-b-2 border-purple-500/30">
         <div className="flex items-center space-x-4">
           <div className="flex items-center space-x-2">
             <span className="text-cyan-400 mr-2">LIVES:</span>
@@ -162,13 +163,13 @@ export const Hud: React.FC<HudProps> = ({
       </header>
 
       {isControlsReversed && (
-        <div className="absolute bottom-4 left-0 right-0 text-center text-4xl font-black text-red-500 animate-[blink-effect_0.8s_ease-in-out_infinite] z-20 pointer-events-none">
+        <div className="absolute bottom-4 left-0 right-0 text-center text-4xl font-black text-red-500 animate-[blink-effect_0.8s_ease-in-out_infinite] pointer-events-none">
           CONTROLS REVERSED
         </div>
       )}
 
       {boss && boss.phase !== 'entering' && (
-        <div className="absolute top-16 left-1/2 -translate-x-1/2 w-1/2 p-1 border-2 border-pink-500 bg-black/50 z-20 pointer-events-none">
+        <div className="absolute top-16 left-1/2 -translate-x-1/2 w-1/2 p-1 border-2 border-pink-500 bg-black/50 pointer-events-none">
           <div
             className="h-4 bg-gradient-to-r from-red-500 via-pink-500 to-purple-600 transition-all duration-200 ease-linear"
             style={{ width: `${bossHealthPercentage}%` }}
@@ -180,6 +181,6 @@ export const Hud: React.FC<HudProps> = ({
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 };

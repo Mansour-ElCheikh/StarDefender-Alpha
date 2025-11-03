@@ -36,8 +36,9 @@ if (hasFirebaseConfig) {
   console.log('✅ Firebase environment variables detected. Generating configuration...');
 
   configContent = `// src/config/firebase-config.ts
-// This file is auto-generated during build from environment variables
-// DO NOT commit this file - it is generated during CI/CD
+// This file is auto-generated during build from environment variables.
+// The template version uses import.meta.env and is tracked in git.
+// During CI/CD builds, this file is regenerated with actual values from secrets.
 
 export interface FirebaseConfig {
   apiKey?: string;
@@ -51,13 +52,13 @@ export interface FirebaseConfig {
 
 // Configuration generated from environment variables
 export const firebaseConfig: FirebaseConfig = {
-  apiKey: '${firebaseConfig.apiKey}',
-  authDomain: '${firebaseConfig.authDomain}',
-  projectId: '${firebaseConfig.projectId}',
-  storageBucket: '${firebaseConfig.storageBucket}',
-  messagingSenderId: '${firebaseConfig.messagingSenderId}',
-  appId: '${firebaseConfig.appId}',
-  measurementId: '${firebaseConfig.measurementId}',
+  apiKey: ${JSON.stringify(firebaseConfig.apiKey)},
+  authDomain: ${JSON.stringify(firebaseConfig.authDomain)},
+  projectId: ${JSON.stringify(firebaseConfig.projectId)},
+  storageBucket: ${JSON.stringify(firebaseConfig.storageBucket)},
+  messagingSenderId: ${JSON.stringify(firebaseConfig.messagingSenderId)},
+  appId: ${JSON.stringify(firebaseConfig.appId)},
+  measurementId: ${JSON.stringify(firebaseConfig.measurementId)},
 };
 
 /**
@@ -81,8 +82,9 @@ export function isFirebaseConfigValid(config: FirebaseConfig): boolean {
   console.log('   The app will run in demo/offline mode unless env vars are provided at runtime.');
 
   configContent = `// src/config/firebase-config.ts
-// This file is auto-generated during build from environment variables
-// DO NOT commit this file - it should be generated during CI/CD
+// This file is auto-generated during build from environment variables.
+// The template version uses import.meta.env and is tracked in git.
+// During CI/CD builds, this file is regenerated with actual values from secrets.
 
 export interface FirebaseConfig {
   apiKey?: string;

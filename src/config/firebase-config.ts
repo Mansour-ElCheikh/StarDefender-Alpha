@@ -1,6 +1,7 @@
 // src/config/firebase-config.ts
-// This file is auto-generated during build from environment variables
-// DO NOT commit this file - it should be generated during CI/CD
+// This file is auto-generated during build from environment variables.
+// The template version uses import.meta.env and is tracked in git.
+// During CI/CD builds, this file is regenerated with actual values from secrets.
 
 export interface FirebaseConfig {
   apiKey?: string;

@@ -6,9 +6,9 @@ import { gameConfig } from '../src/config';
 
 const difficulties: Difficulty[] = ['easy', 'medium', 'hard'];
 
-// Common container classes for positioning views within decorative borders
+// Common container classes for centering views within the screen
 const VIEW_CONTAINER_CLASSES =
-  'absolute top-20 bottom-20 left-20 right-20 flex flex-col justify-center items-center z-10';
+  'absolute inset-0 flex flex-col justify-center items-center z-10';
 
 const DecorativeBorder: React.FC = React.memo(() => (
   <>

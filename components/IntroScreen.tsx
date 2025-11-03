@@ -6,6 +6,9 @@ import { gameConfig } from '../src/config';
 
 const difficulties: Difficulty[] = ['easy', 'medium', 'hard'];
 
+// Common container classes for centering views within the screen
+const VIEW_CONTAINER_CLASSES = 'absolute inset-0 flex flex-col justify-center items-center z-10';
+
 const DecorativeBorder: React.FC = React.memo(() => (
   <>
     {/* Top-left corner bracket */}
@@ -422,7 +425,7 @@ export const IntroScreen: React.FC<IntroScreenProps> = () => {
       {/* Main View Container - always mounted, visibility toggled with opacity */}
       {/* Positioned to stay within decorative border bounds - inside the corner brackets */}
       <div
-        className={`absolute top-20 bottom-20 left-20 right-20 flex flex-col justify-center items-center transition-opacity duration-300 z-10 ${
+        className={`${VIEW_CONTAINER_CLASSES} transition-opacity duration-300 ${
           view === 'main' ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
       >
@@ -490,12 +493,19 @@ export const IntroScreen: React.FC<IntroScreenProps> = () => {
         </footer>
       </div>
 
-      {/* Other views are conditionally mounted. Their absolute positioning means they don't affect layout. */}
+      {/* Scores View Container - positioned to stay within decorative border bounds */}
       {view === 'scores' && (
-        <ScoresView leaderboardState={leaderboardState} onBack={handleBackToMain} />
+        <div className={VIEW_CONTAINER_CLASSES}>
+          <ScoresView leaderboardState={leaderboardState} onBack={handleBackToMain} />
+        </div>
       )}
 
-      {view === 'controls' && <ControlsView onBack={handleBackToMain} />}
+      {/* Controls View Container - positioned to stay within decorative border bounds */}
+      {view === 'controls' && (
+        <div className={VIEW_CONTAINER_CLASSES}>
+          <ControlsView onBack={handleBackToMain} />
+        </div>
+      )}
     </div>
   );
 };

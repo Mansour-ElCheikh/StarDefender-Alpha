@@ -119,8 +119,8 @@ export const Hud: React.FC<HudProps> = ({
   const scorePadding = gameConfig.ui!.scorePadding;
 
   return (
-    // Wrapper container with z-50 to ensure HUD renders above canvases and CRT overlay
-    <div className="absolute inset-0 pointer-events-none z-50">
+    // Wrapper container with high z-index to ensure HUD renders above canvases and CRT overlay
+    <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 100 }}>
       <svg className="w-0 h-0 absolute">
         <SvgDefs />
       </svg>

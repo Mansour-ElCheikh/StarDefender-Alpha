@@ -58,7 +58,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({
   const isLevelComplete = state.status === 'levelComplete' || state.status === 'transitioning';
 
   return (
-    <div className="relative w-full h-full bg-black/80 overflow-hidden">
+    <div className="w-full h-full bg-black/80 overflow-hidden">
       <Hud
         score={state.score}
         lives={state.player.lives}
@@ -70,9 +70,12 @@ export const GameScreen: React.FC<GameScreenProps> = ({
         status={state.status}
       />
 
-      {/* z-60 ensures overlays render above CRT overlay and canvases */}
+      {/* High z-index ensures overlays render above CRT overlay and canvases */}
       {showWarnings && (
-        <div className="absolute inset-0 flex flex-col justify-center items-center text-center z-60 bg-black/25 pointer-events-none">
+        <div
+          className="absolute inset-0 flex flex-col justify-center items-center text-center bg-black/25 pointer-events-none"
+          style={{ zIndex: 110 }}
+        >
           <h2 className="text-6xl text-yellow-300 font-black animate-[blink-effect_1.2s_ease-in-out_infinite]">
             GET READY!
           </h2>
@@ -90,7 +93,10 @@ export const GameScreen: React.FC<GameScreenProps> = ({
       )}
 
       {isLevelComplete && (
-        <div className="absolute inset-0 flex flex-col justify-center items-center text-center z-60 pointer-events-none">
+        <div
+          className="absolute inset-0 flex flex-col justify-center items-center text-center pointer-events-none"
+          style={{ zIndex: 110 }}
+        >
           <h2 className="text-6xl text-cyan-400 font-black animate-pulse">LEVEL COMPLETE</h2>
         </div>
       )}

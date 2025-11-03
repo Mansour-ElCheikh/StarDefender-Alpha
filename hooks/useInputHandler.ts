@@ -66,6 +66,8 @@ export const useInputHandler = (gameAreaRef: React.RefObject<HTMLDivElement>) =>
 
     const handleMouseDown = (e: MouseEvent) => {
       if (inputStateRef.current.isTouchActive) return;
+      // Set input method to mouse on click
+      inputStateRef.current.activeInputMethod = 'mouse';
       inputStateRef.current.isFiring = true;
     };
 

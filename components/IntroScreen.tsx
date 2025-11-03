@@ -162,13 +162,17 @@ const ScoresView = React.memo(
     onBack: () => void;
   }) => {
     const firebaseConnected = isFirebaseAvailable();
+    const statusDotClass = firebaseConnected ? 'bg-green-500 animate-pulse' : 'bg-gray-500';
+    const statusTextClass = firebaseConnected ? 'text-green-400' : 'text-gray-400';
+    const statusText = firebaseConnected ? '🌐 GLOBAL LEADERBOARD' : '💾 LOCAL SCORES ONLY';
+    
     return (
       <div className="w-full max-w-md flex flex-col items-center animate-fade-in-up">
         <h2 className="text-5xl text-yellow-300 text-glow-yellow font-black mb-6">HIGH SCORES</h2>
         <div className="flex items-center gap-2 mb-2">
-          <div className={`w-2 h-2 rounded-full ${firebaseConnected ? 'bg-green-500 animate-pulse' : 'bg-gray-500'}`}></div>
-          <p className={`text-xs tracking-wider ${firebaseConnected ? 'text-green-400' : 'text-gray-400'}`}>
-            {firebaseConnected ? '🌐 GLOBAL LEADERBOARD' : '💾 LOCAL SCORES ONLY'}
+          <div className={`w-2 h-2 rounded-full ${statusDotClass}`}></div>
+          <p className={`text-xs tracking-wider ${statusTextClass}`}>
+            {statusText}
           </p>
         </div>
         <div className="w-full bg-black/50 border-2 border-purple-500 p-4 h-64 overflow-y-auto mb-6 flex justify-center items-center">

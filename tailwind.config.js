@@ -2,7 +2,9 @@
 export default {
   content: [
     "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx,html}"
+    "./**/*.{js,ts,jsx,tsx,html}",
+    "!./node_modules/**",
+    "!./dist/**"
   ],
   theme: {
     extend: {},

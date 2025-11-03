@@ -6,10 +6,8 @@ import { gameConfig } from '../src/config';
 
 const difficulties: Difficulty[] = ['easy', 'medium', 'hard'];
 
-// Common container classes for views within the screen
-// Using justify-start with pt-24 to ensure title stays within decorative border bounds
-// The decorative borders are 16px (top-4) from edges, so we need adequate padding
-const VIEW_CONTAINER_CLASSES = 'absolute inset-0 flex flex-col justify-start items-center z-10 px-8 pt-24 pb-8';
+// Common container classes for centering views within the screen
+const VIEW_CONTAINER_CLASSES = 'absolute inset-0 flex flex-col justify-center items-center z-10';
 
 const DecorativeBorder: React.FC = React.memo(() => (
   <>

@@ -6,6 +6,7 @@ coverage
 # Generated files
 *.lock
 package-lock.json
+scripts/*.js
 
 # Config files
 .env

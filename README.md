@@ -193,11 +193,23 @@ The project uses Firebase Firestore for two key features:
 
 For the leaderboard and session logging to work, you must configure your own Firebase project.
 
-1.  **Create a Firebase Project:** Go to [firebase.google.com](https://firebase.google.com) and create a new project.
-2.  **Create a Web App:** In your project's settings, add a new Web App.
-3.  **Get Config:** Firebase will provide you with a `firebaseConfig` object. Copy this object.
-4.  **Update the Code:** Open the file `src/firebase.ts`. Paste your `firebaseConfig` object into this file, replacing the placeholder values.
-5.  **Enable Firestore:** In the Firebase console, go to the "Firestore Database" section and create a new database in production mode.
-6.  **Set up Security Rules:** The default security rules are very restrictive. You must configure rules in the Firebase console to allow reads and writes to your `leaderboard` and `sessions` collections. For development, you can start with rules that allow reads and writes, but be sure to secure these for a production application.
+### Local Development Setup
 
-If you do not complete this setup, the game will still be fully playable, but the leaderboard and session logging features will be disabled.
+1. **Create a Firebase Project:** Go to [firebase.google.com](https://firebase.google.com) and create a new project.
+2. **Create a Web App:** In your project's settings, add a new Web App.
+3. **Get Config:** Firebase will provide you with a `firebaseConfig` object with 7 configuration values.
+4. **Create Local Env File:** Copy `.env.example` to `.env.local` and fill in your Firebase configuration values:
+   ```bash
+   cp .env.example .env.local
+   ```
+5. **Edit `.env.local`:** Add your Firebase configuration values (the file is gitignored for security).
+6. **Enable Firestore:** In the Firebase console, go to the "Firestore Database" section and create a new database in production mode.
+7. **Set up Security Rules:** Configure Firestore security rules to allow reads and writes to your `leaderboard` and `sessions` collections. For development, you can start with permissive rules, but be sure to secure these for production.
+
+### GitHub Actions / CI/CD Setup
+
+For GitHub Actions to build and deploy successfully with Firebase integration, you must add repository secrets. See **[GITHUB_SECRETS_SETUP.md](./GITHUB_SECRETS_SETUP.md)** for detailed instructions on configuring GitHub repository secrets.
+
+---
+
+**Note:** If you do not complete this setup, the game will still be fully playable, but the leaderboard and session logging features will be disabled.

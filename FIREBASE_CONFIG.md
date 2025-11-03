@@ -215,7 +215,8 @@ npm run build
 - Check GitHub Actions logs for "✅ Firebase environment variables detected"
 - Verify build completes without Firebase initialization errors
 - After deployment, open browser console and check for "✅ Firebase initialized successfully"
-- Confirm `window.firebase.app().options.projectId` shows your project ID (not undefined)
+- Verify no 400 Bad Request errors appear in the browser Network tab
+- Check that leaderboard features work properly (if Firebase is configured)
 
 ### Troubleshooting 400 Bad Request Errors
 

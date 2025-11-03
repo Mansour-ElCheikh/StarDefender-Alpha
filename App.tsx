@@ -408,19 +408,25 @@ const App: React.FC = () => {
                 isPaused={isEffectivelyPaused}
               />
             </div>
-            <canvas
-              ref={entityCanvasRef}
-              className="absolute top-0 left-0 pointer-events-none z-5"
-              width={gameWidth}
-              height={gameHeight}
-            />
-            <canvas
-              ref={particleCanvasRef}
-              className="absolute top-0 left-0 pointer-events-none z-10"
-              width={gameWidth}
-              height={gameHeight}
-            />
-            <div className="crt-overlay" />
+            {['getReady', 'playing', 'bossBattle', 'levelComplete', 'transitioning'].includes(
+              gameState
+            ) && (
+              <>
+                <canvas
+                  ref={entityCanvasRef}
+                  className="absolute top-0 left-0 pointer-events-none z-10"
+                  width={gameWidth}
+                  height={gameHeight}
+                />
+                <canvas
+                  ref={particleCanvasRef}
+                  className="absolute top-0 left-0 pointer-events-none z-20"
+                  width={gameWidth}
+                  height={gameHeight}
+                />
+                <div className="crt-overlay" />
+              </>
+            )}
             {isPaused && isGameActiveForPauseMenu && <PauseMenu />}
           </div>
         </div>

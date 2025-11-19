@@ -1,3 +1,3 @@
-import { User } from './types';
+import { Account } from './types';
 
-export const formatUser = (u: User) => u.username;
+export const formatUser = (u: Account) => u.username;

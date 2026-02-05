@@ -399,7 +399,7 @@ const App: React.FC = () => {
               transformOrigin: 'top left', // Align the scaled content within the wrapper
             }}
           >
-            <div className={isShaking ? 'shake' : ''}>
+            <div className={`w-full h-full min-h-0 ${isShaking ? 'shake' : ''}`}>
               <GameContent
                 onPlayerHit={triggerScreenShake}
                 gameAreaRef={gameAreaRef}

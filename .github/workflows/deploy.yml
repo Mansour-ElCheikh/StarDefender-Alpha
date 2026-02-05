@@ -18,7 +18,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    
+    # Required so the build job can access your Firebase secrets (they are set on the github-pages environment)
+    environment: github-pages
+
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
@@ -35,6 +37,8 @@ jobs:
     - name: Build application
       run: npm run build
       env:
+        # Base path for GitHub Pages project site (required for correct asset URLs)
+        VITE_BASE_PATH: /StarDefender-Alpha/
         VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
         VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
         VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
@@ -42,6 +46,14 @@ jobs:
         VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
         VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
         VITE_FIREBASE_MEASUREMENT_ID: ${{ secrets.VITE_FIREBASE_MEASUREMENT_ID }}
+
+    - name: Check Firebase config in build
+      run: |
+        if grep -q 'import.meta.env' src/config/firebase-config.ts; then
+          echo "::warning::Firebase config was NOT injected. The build used fallback (demo mode). Check repository Secrets: names must be exactly VITE_FIREBASE_* and all 7 must be set. See docs/FIREBASE_AND_GITHUB_SECRETS.md"
+        else
+          echo "Firebase config was injected successfully. Leaderboard will work if Firestore rules allow it."
+        fi
 
     - name: Setup Pages
       uses: actions/configure-pages@v4

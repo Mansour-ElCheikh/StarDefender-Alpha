@@ -97,6 +97,19 @@ After the first deployment (takes 2-3 minutes):
 - The `.nojekyll` file is already included to prevent Jekyll processing
 - Verify the build artifacts in the workflow logs
 
+### Leaderboard / Firebase not working on the live site?
+
+Firebase config is **baked in at build time**. If it works on localhost but not on GitHub Pages:
+
+1. **Add GitHub Secrets**  
+   The deploy workflow only gets Firebase keys from **Repository → Settings → Secrets and variables → Actions**. Add every secret listed in Step 2 (Optional) above. If any are missing, the build runs without Firebase and the app shows "Leaderboard unavailable: Firebase not configured."
+
+2. **Redeploy after adding secrets**  
+   Push a commit or run **Actions → Deploy to GitHub Pages → Run workflow** so a new build runs with the secrets.
+
+3. **Firestore rules**  
+   In [Firebase Console](https://console.firebase.google.com) → your project → Firestore Database → Rules, ensure reads/writes for the `leaderboard` collection are allowed (e.g. test mode or rules that allow your use case). Restrict them appropriately for production.
+
 ## Firebase Setup (Optional)
 
 If you want to enable Firebase features:

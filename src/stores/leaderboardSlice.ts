@@ -23,8 +23,10 @@ export interface LeaderboardSlice {
 function mapLeaderboardError(error: unknown): string {
   if (error instanceof Error) {
     const msg = error.message.toLowerCase();
-    if (msg.includes('permission') || msg.includes('permission_denied')) return 'Leaderboard unavailable. Check Firestore rules.';
-    if (msg.includes('network') || msg.includes('fetch') || msg.includes('failed to fetch')) return 'Network error. Check your connection.';
+    if (msg.includes('permission') || msg.includes('permission_denied'))
+      return 'Leaderboard unavailable. Check Firestore rules.';
+    if (msg.includes('network') || msg.includes('fetch') || msg.includes('failed to fetch'))
+      return 'Network error. Check your connection.';
     if (msg.includes('unavailable')) return 'Leaderboard temporarily unavailable.';
     return error.message;
   }

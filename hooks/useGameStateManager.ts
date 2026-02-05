@@ -1,10 +1,5 @@
 import React, { useCallback } from 'react';
-import type {
-  GameEngineState,
-  DevSettings,
-  GameSessionStats,
-  LevelDesign,
-} from '../types';
+import type { GameEngineState, DevSettings, GameSessionStats, LevelDesign } from '../types';
 import { gameConfig, getMergedLevelSettings, getLevelDesign } from '../src/config';
 import { useGameStore } from '../contexts/GameContext';
 import { setupBossSystem } from '../engine/bossSystem';
@@ -143,7 +138,9 @@ export const useGameStateManager = (
             // Each step is one small, non-blocking piece of logic.
             switch (state.transitionStep) {
               case 0: // Step 1: Release all pooled objects and stop sounds.
-                Object.values(state.pools).forEach((pool: { releaseAll(): void }) => pool.releaseAll());
+                Object.values(state.pools).forEach((pool: { releaseAll(): void }) =>
+                  pool.releaseAll()
+                );
                 audioManager.stopLoopingSfx();
                 state.laserBeam = null;
                 state.transitionStep++;

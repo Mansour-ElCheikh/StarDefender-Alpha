@@ -1,8 +1,6 @@
 import type {
   GameEngineState,
   Difficulty,
-  DevSettings,
-  LevelDesign,
   Alien,
   Bullet,
   Particle,

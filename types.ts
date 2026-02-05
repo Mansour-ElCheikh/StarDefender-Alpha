@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import type { ObjectPool } from './src/engine/objectPool';
 import { GameSlice } from './src/stores/gameSlice';
 import { UiSlice } from './src/stores/uiSlice';

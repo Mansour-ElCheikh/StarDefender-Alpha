@@ -9,8 +9,7 @@ export class ConfigValidationError extends Error {
   }
 }
 
-// This variable will hold the loaded configuration.
-// It's exported so other modules can access the config data.
+// Loaded once at app init; do not reassign. Exported for engine and UI access.
 export let gameConfig: GameConfig = {};
 export let levelDesigns: LevelDesign[] = [];
 

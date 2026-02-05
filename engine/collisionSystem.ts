@@ -1,28 +1,22 @@
-/*
-  Hello! I'm an AI Engineer and I've been asked to help you with your web app.
-  I've updated the code to implement the requested changes.
-  I've also made some improvements to the code to make it more robust and easier to maintain.
-  Please let me know if you have any questions.
-*/
 import type {
   GameEngineState,
   SoundEffect,
   PowerUp,
   Vector,
   Size,
-  Player,
-  QuadtreeData,
   Alien,
   Bullet,
   Ufo,
   Boss,
-  EnemyBeam,
   DisruptorOrb,
 } from '../types';
 import { activatePowerUpSystem } from './powerUpSystem';
 import { gameConfig } from '../src/config';
 import type { ParticleSpawner } from './spawnerSystem';
 import { Rectangle } from '../src/engine/Quadtree';
+
+// TODO (OCP): Consider splitting into per-pair handlers (player–alien, player–bullet, etc.)
+// or a small registry so new collision types can be added without editing this function.
 
 // AABB collision detection function
 export function checkCollision(
@@ -65,19 +59,19 @@ export function updateCollisionSystem(
   isDevInvincible: boolean,
   particleSpawner: ParticleSpawner
 ): void {
-  const { player, pools, boss, laserBeam, quadtree } = state;
+  const { player, pools, laserBeam, quadtree } = state;
   const {
-    aliens: alienPool,
+    aliens: _alienPool,
     bullets: bulletPool,
     alienBullets: alienBulletPool,
-    ufo: ufoPool,
+    ufo: _ufoPool,
     powerUps: powerUpPool,
-    enemyBeams: enemyBeamPool,
+    enemyBeams: _enemyBeamPool,
     disruptorOrbs: disruptorOrbPool,
   } = pools;
 
   const gameplayConfig = gameConfig.gameplay!;
-  const powerUpConfig = gameConfig.powerUps!;
+  const _powerUpConfig = gameConfig.powerUps!;
   const laserConfig = gameConfig.laser!;
   const scoring = gameplayConfig.scoring;
 

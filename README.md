@@ -24,6 +24,7 @@ Star Defender is a modern, web-based fixed-shooter game that pays homage to clas
 - [Key Features](#key-features)
 - [Getting Started](#getting-started)
 - [Firebase Integration](#firebase-integration)
+- [Documentation](#documentation)
 
 ## Tech Stack
 
@@ -42,17 +43,21 @@ The codebase is organized to separate concerns, making it modular and maintainab
 ├── public/
 │   ├── gameConfig.json   # Core gameplay mechanics, stats, and balance values
 │   └── levels.json       # Defines the sequence and patterns for each level
+├── engine/               # Game systems (player, aliens, bullets, collision, render, etc.)
+├── components/            # React UI (HUD, menus, intro, game screen)
+├── contexts/              # Zustand store setup
+├── hooks/                 # Custom hooks, including the main game engine hook
 ├── src/
-│   ├── assets/           # SVG definitions and obsolete React sprite components
-│   ├── components/       # React components for UI (HUD, menus, etc.)
-│   ├── contexts/         # Zustand store setup
-│   ├── engine/           # Core game logic, decoupled from React
-│   ├── hooks/            # Custom React hooks, including the main game engine hook
-│   ├── stores/           # Zustand store slices for state management
-│   ├── App.tsx           # Main application component
-│   └── index.tsx         # Application entry point
-└── README.md             # This file
+│   ├── engine/           # Shared engine utilities (Quadtree, objectPool) and tests
+│   ├── stores/           # Zustand store slices
+│   ├── config.ts         # Game config loader
+│   └── firebase.ts       # Firebase integration
+├── App.tsx
+├── index.tsx
+└── README.md
 ```
+
+**Engine layout:** Game systems live in `engine/` (e.g. `alienSystem.ts`, `collisionSystem.ts`). Shared utilities (Quadtree, object pool) and engine tests live in `src/engine/`. Both are used by the game loop in `hooks/useGameEngine.ts`.
 
 ## Core Architecture
 
@@ -144,7 +149,7 @@ The game features several alien types, each with unique behaviors configured in 
 
 ## Live Demo
 
-🚀 **Play now:** [https://mansour-90.github.io/](https://mansour-90.github.io/)
+🚀 **Play now:** [https://mansour-90.github.io/StarDefender-Alpha/](https://mansour-90.github.io/StarDefender-Alpha/)
 
 The game is automatically deployed to GitHub Pages from the `main` branch.
 
@@ -213,3 +218,11 @@ For GitHub Actions to build and deploy successfully with Firebase integration, y
 ---
 
 **Note:** If you do not complete this setup, the game will still be fully playable, but the leaderboard and session logging features will be disabled.
+
+## Documentation
+
+- **Contributing:** [CONTRIBUTING.md](./CONTRIBUTING.md) — code style, PR process, bug reports
+- **Local setup:** [SETUP_INSTRUCTIONS.md](./SETUP_INSTRUCTIONS.md) — quick deploy and Pages setup
+- **Deploy:** [DEPLOYMENT_GITHUB_PAGES.md](./DEPLOYMENT_GITHUB_PAGES.md) · [DEPLOYMENT.md](./DEPLOYMENT.md) — GitHub Pages and other hosts
+- **Firebase:** [FIREBASE_CONFIG.md](./FIREBASE_CONFIG.md) · [docs/FIREBASE_AND_GITHUB_SECRETS.md](./docs/FIREBASE_AND_GITHUB_SECRETS.md) — config and secrets
+- **Security:** [SECURITY.md](./SECURITY.md) — reporting vulnerabilities

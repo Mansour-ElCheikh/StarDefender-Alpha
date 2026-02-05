@@ -1,4 +1,4 @@
-import type { GameEngineState, Boss, Alien, Particle, Bullet } from '../types';
+import type { GameEngineState, Boss } from '../types';
 import type { ParticleSpawner } from './spawnerSystem';
 import { gameConfig } from '../src/config';
 
@@ -196,7 +196,7 @@ export function updateBossSystem(
 
   const bossConfig = gameConfig.boss!;
   const engineConfig = gameConfig.engine!;
-  const gameplayConfig = gameConfig.gameplay!;
+  const _gameplayConfig = gameConfig.gameplay!;
 
   // Handle defeat sequence first
   if (boss.defeatedPhase !== 'waiting') {

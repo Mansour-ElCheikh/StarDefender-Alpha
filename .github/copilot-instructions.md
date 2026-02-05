@@ -47,7 +47,7 @@
 
 - Triggers: Push to `main` or manual
 - Steps: npm ci → build → upload → deploy to GitHub Pages
-- Live URL: https://mansour-90.github.io/
+- Live URL: https://mansour-90.github.io/StarDefender-Alpha/
 - Duration: 2-3 minutes
 
 ---

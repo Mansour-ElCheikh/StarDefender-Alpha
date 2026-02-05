@@ -19,6 +19,18 @@ export interface LeaderboardSlice {
   addNewHighScore: (name: string) => void;
 }
 
+/** Map Firestore/network errors to user-facing messages. */
+function mapLeaderboardError(error: unknown): string {
+  if (error instanceof Error) {
+    const msg = error.message.toLowerCase();
+    if (msg.includes('permission') || msg.includes('permission_denied')) return 'Leaderboard unavailable. Check Firestore rules.';
+    if (msg.includes('network') || msg.includes('fetch') || msg.includes('failed to fetch')) return 'Network error. Check your connection.';
+    if (msg.includes('unavailable')) return 'Leaderboard temporarily unavailable.';
+    return error.message;
+  }
+  return 'An unknown error occurred.';
+}
+
 export const createLeaderboardSlice: StateCreator<GameStore, [], [], LeaderboardSlice> = (
   set,
   get
@@ -60,7 +72,7 @@ export const createLeaderboardSlice: StateCreator<GameStore, [], [], Leaderboard
       set({ leaderboardState: { scores, isLoading: false, error: null } });
     } catch (error) {
       console.error('Failed to fetch high scores from Firebase:', error);
-      const errorMessage = error instanceof Error ? error.message : 'An unknown error occurred.';
+      const errorMessage = mapLeaderboardError(error);
       set({ leaderboardState: { scores: [], isLoading: false, error: errorMessage } });
     }
   },
@@ -85,13 +97,12 @@ export const createLeaderboardSlice: StateCreator<GameStore, [], [], Leaderboard
 
     try {
       await db.collection('leaderboard').add(newScorePayload);
-      console.log('High score successfully written to Firebase for', name);
+      console.warn('High score successfully written to Firebase for', name);
       // Refresh the leaderboard to show the new score
       get().fetchHighScores();
     } catch (error) {
-      const errorMessage = 'Failed to submit high score to Firebase.';
-      console.error(errorMessage, error);
-      // Optionally, update the state to show an error to the user
+      const errorMessage = mapLeaderboardError(error);
+      console.error('Failed to submit high score to Firebase.', error);
       set((state) => ({
         leaderboardState: { ...state.leaderboardState, error: errorMessage },
       }));

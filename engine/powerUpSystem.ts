@@ -1,4 +1,4 @@
-import type { PowerUp, Player, GameEngineState } from '../types';
+import type { PowerUp, GameEngineState } from '../types';
 import { gameConfig } from '../src/config';
 
 export function updatePowerUpsSystem(

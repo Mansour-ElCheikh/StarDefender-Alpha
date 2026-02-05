@@ -1,9 +1,8 @@
-import React, { useRef, useCallback } from 'react';
+import React, { useCallback } from 'react';
 import type {
   GameEngineState,
   DevSettings,
   GameSessionStats,
-  GameState,
   LevelDesign,
 } from '../types';
 import { gameConfig, getMergedLevelSettings, getLevelDesign } from '../src/config';

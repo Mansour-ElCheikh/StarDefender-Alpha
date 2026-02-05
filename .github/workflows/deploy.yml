@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy to Vercel
 
 on:
   push:
@@ -7,70 +7,82 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
-# Allow only one concurrent deployment
 concurrency:
-  group: "pages"
+  group: "vercel"
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    # Required so the build job can access your Firebase secrets (they are set on the github-pages environment)
-    environment: github-pages
 
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '20.x'
-        cache: 'npm'
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
 
-    - name: Install dependencies
-      run: npm ci
+      - name: Install dependencies
+        run: npm ci
 
-    - name: Build application
-      run: npm run build
-      env:
-        # Base path for GitHub Pages project site (required for correct asset URLs)
-        VITE_BASE_PATH: /StarDefender-Alpha/
-        VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
-        VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
-        VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
-        VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
-        VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
-        VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
-        VITE_FIREBASE_MEASUREMENT_ID: ${{ secrets.VITE_FIREBASE_MEASUREMENT_ID }}
+      # Firebase + Vercel: use Repository secrets (Settings → Secrets → Actions) or an environment
+      - name: Build application
+        run: npm run build
+        env:
+          VITE_BASE_PATH: ./
+          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
+          VITE_FIREBASE_MEASUREMENT_ID: ${{ secrets.VITE_FIREBASE_MEASUREMENT_ID }}
 
-    - name: Check Firebase config in build
-      run: |
-        if grep -q 'import.meta.env' src/config/firebase-config.ts; then
-          echo "::warning::Firebase config was NOT injected. The build used fallback (demo mode). Check repository Secrets: names must be exactly VITE_FIREBASE_* and all 7 must be set. See docs/FIREBASE_AND_GITHUB_SECRETS.md"
-        else
-          echo "Firebase config was injected successfully. Leaderboard will work if Firestore rules allow it."
-        fi
+      - name: Check Firebase config in build
+        run: |
+          if grep -q 'import.meta.env' src/config/firebase-config.ts; then
+            echo "::warning::Firebase config was NOT injected. Add VITE_FIREBASE_* repository secrets. See docs/FIREBASE_AND_GITHUB_SECRETS.md"
+          else
+            echo "Firebase config was injected successfully."
+          fi
 
-    - name: Setup Pages
-      uses: actions/configure-pages@v4
+      - name: Prepare for Vercel (static)
+        run: |
+          echo '{ "version": 2, "builds": [{ "src": "**", "use": "@vercel/static" }] }' > dist/vercel.json
 
-    - name: Upload artifact
-      uses: actions/upload-pages-artifact@v3
-      with:
-        path: ./dist
+      - name: Upload dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
 
   deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
-    
+    environment:
+      name: vercel
+      url: ${{ steps.deploy.outputs.preview-url }}
+
     steps:
-    - name: Deploy to GitHub Pages
-      id: deployment
-      uses: actions/deploy-pages@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download dist
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Deploy to Vercel
+        id: deploy
+        uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          vercel-args: --prod
+          working-directory: dist

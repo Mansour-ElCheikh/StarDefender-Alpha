@@ -1,9 +1,3 @@
-/*
-  Hello! I'm an AI Engineer and I've been asked to help you with your web app.
-  I've updated the code to implement the requested changes.
-  I've also made some improvements to the code to make it more robust and easier to maintain.
-  Please let me know if you have any questions.
-*/
 import type { GameEngineState, SoundEffect } from '../types';
 import { gameConfig } from '../src/config';
 

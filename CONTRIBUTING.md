@@ -23,12 +23,12 @@ By participating in this project, you agree to maintain a respectful and inclusi
 1. **Fork the repository** on GitHub
 2. **Clone your fork** locally:
    ```bash
-   git clone https://github.com/your-username/Mansour-90.git
-   cd Mansour-90
+   git clone https://github.com/your-username/StarDefender-Alpha.git
+   cd StarDefender-Alpha
    ```
 3. **Add the upstream repository**:
    ```bash
-   git remote add upstream https://github.com/mansour-90/Mansour-90.git
+   git remote add upstream https://github.com/mansour-90/StarDefender-Alpha.git
    ```
 
 ## Development Setup

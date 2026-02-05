@@ -1,4 +1,4 @@
-import type { GameEngineState, Bullet, SoundEffect, DevSettings } from '../types';
+import type { GameEngineState, SoundEffect, DevSettings } from '../types';
 import { gameConfig } from '../src/config';
 
 export function updateBulletsSystem(
@@ -103,7 +103,7 @@ export function handleShootingSystem(
     const bulletY = state.player.position.y;
     const centerX =
       state.player.position.x + playerConfig.size.width / 2 - playerBulletConfig.size.width / 2;
-    const now = Date.now();
+    const _now = Date.now();
     let bulletsFiredThisTurn = 0;
 
     if (state.player.powerUps.tripleShotTimer > 0) {

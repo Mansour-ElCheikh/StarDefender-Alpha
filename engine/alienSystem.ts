@@ -1,4 +1,4 @@
-import type { Alien, GameEngineState, Particle, DevSettings, AlienManifestItem } from '../types';
+import type { Alien, GameEngineState, DevSettings } from '../types';
 import type { ParticleSpawner } from './spawnerSystem';
 import { gameConfig, getLevelDesign } from '../src/config';
 

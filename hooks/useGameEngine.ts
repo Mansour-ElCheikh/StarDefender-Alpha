@@ -1,10 +1,4 @@
-/*
-  Hello! I'm an AI Engineer and I've been asked to help you with your web app.
-  I've updated the code to implement the requested changes.
-  I've also made some improvements to the code to make it more robust and easier to maintain.
-  Please let me know if you have any questions.
-*/
-import React, { useEffect, useRef, useCallback } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type {
   GameEngineState,
   Difficulty,
@@ -12,10 +6,9 @@ import type {
   InputState,
   PowerUpType,
   GameSessionStats,
-  DevSettings,
-  Alien,
   AlienManifestItem,
   QuadtreeData,
+  CollidableEntity,
 } from '../types';
 import { initializeGameState } from '../engine/gameStateSystem';
 import { updatePlayerSystem } from '../engine/playerSystem';
@@ -95,8 +88,8 @@ function populateQuadtree(state: GameEngineState): void {
 
   quadtree.clear();
 
-  const insert = (entity: any, type: QuadtreeData['type']) => {
-    if (!entity.isActive && type !== 'player' && type !== 'boss') return;
+  const insert = (entity: CollidableEntity, type: QuadtreeData['type']) => {
+    if ('isActive' in entity && !entity.isActive && type !== 'player' && type !== 'boss') return;
     quadtree.insert({
       bounds: new Rectangle(
         entity.position.x,
@@ -117,6 +110,95 @@ function populateQuadtree(state: GameEngineState): void {
   powerUps.getActiveObjects().forEach((p) => insert(p, 'powerUp'));
   enemyBeams.getActiveObjects().forEach((b) => insert(b, 'enemyBeam'));
   disruptorOrbs.getActiveObjects().forEach((d) => insert(d, 'disruptorOrb'));
+}
+
+/** Single fixed-timestep tick: quadtree, state update, systems, collision, particles, dev commands. */
+function runOneTick(
+  state: GameEngineState,
+  input: InputState,
+  targetFrameTime: number,
+  deps: {
+    particleSpawner: ParticleSpawner;
+    soundsToPlay: Set<SoundEffect>;
+    soundsToStop: Set<SoundEffect>;
+    onPlayerHit: () => void;
+    updateGameState: (delta: number) => void;
+  }
+): void {
+  const engineConfig = gameConfig.engine!;
+  populateQuadtree(state);
+  deps.updateGameState(targetFrameTime);
+  generateManifestChunk(state);
+  if (state.alienManifest.length > 0 && state.status === 'getReady') {
+    const batchSize = gameConfig.gameplay!.alienSetupBatchSize;
+    const itemsToProcess = state.alienManifest.splice(0, batchSize);
+    itemsToProcess.forEach((item) => {
+      createAlienFromManifest(item, state.pools.aliens);
+      state.pools.alienManifestItems.release(item);
+    });
+  }
+  updatePlayerSystem(state, input, targetFrameTime, 1);
+  updateAliensSystem(state, targetFrameTime, 1, deps.particleSpawner, devSettingsRef.current);
+  updateBulletsSystem(state, targetFrameTime, 1);
+  handleShootingSystem(
+    state,
+    targetFrameTime,
+    deps.soundsToPlay,
+    input.isFiring,
+    devSettingsRef.current
+  );
+  updateUfoSystem(state, 1, deps.soundsToPlay, deps.soundsToStop);
+  updatePowerUpsSystem(state, targetFrameTime, 1);
+  updateLaserSystem(state);
+  if (state.boss) {
+    updateBossSystem(state, targetFrameTime, 1, deps.particleSpawner);
+  }
+  updateCollisionSystem(
+    state,
+    deps.soundsToPlay,
+    deps.onPlayerHit,
+    devSettingsRef.current.isInvincible,
+    deps.particleSpawner
+  );
+  updateParticlesSystem(state, targetFrameTime, 1);
+  deps.particleSpawner.update(targetFrameTime, state.pools.particles);
+  if (devCommandsRef.current.length > 0) {
+    devCommandsRef.current.forEach((command) => {
+      switch (command.type) {
+        case 'spawnUfo': {
+          const ufoPool = state.pools.ufo;
+          if (ufoPool.getActiveObjects().length === 0) {
+            const ufo = ufoPool.get();
+            if (ufo) {
+              ufo.position = { x: engineConfig.gameWidth / 2, y: gameConfig.ufo!.yPosition };
+              ufo.velocity = { x: -gameConfig.ufo!.baseSpeed, y: 0 };
+              deps.soundsToPlay.add('ufo');
+            }
+          }
+          break;
+        }
+        case 'spawnPowerUp': {
+          const powerUp = state.pools.powerUps.get();
+          if (powerUp) {
+            powerUp.type = command.payload as PowerUpType;
+            powerUp.position = {
+              x: state.player.position.x,
+              y: state.player.position.y - gameConfig.powerUps!.devSpawnYOffset,
+            };
+          }
+          break;
+        }
+        case 'addLife':
+          if (state.player.lives < gameConfig.player!.maxLives) state.player.lives++;
+          break;
+        case 'removeLife':
+          if (state.player.lives > 0) state.player.lives--;
+          break;
+      }
+    });
+    devCommandsRef.current = [];
+  }
+  state.sessionStats.survivalTime += targetFrameTime;
 }
 
 // --- Main Game Engine Hook ---
@@ -156,6 +238,10 @@ export const useGameEngine = ({
   const soundsToPlay = useRef(new Set<SoundEffect>());
   const soundsToStop = useRef(new Set<SoundEffect>());
   const lastSessionStatsUpdate = useRef<number | null>(null);
+  const lastHudUpdate = useRef<number>(0);
+  const [, setHudTick] = useState(0);
+  const hudTickRef = useRef(() => setHudTick((t) => t + 1));
+  hudTickRef.current = () => setHudTick((t) => t + 1);
 
   const inputStateRef = useInputHandler(gameAreaRef);
   const { update: updateGameState } = useGameStateManager(gameStateRef, onGameOver, devSettingsRef);
@@ -201,105 +287,14 @@ export const useGameEngine = ({
       while (accumulator.current >= targetFrameTime) {
         const currentState = gameStateRef.current;
         const currentInput = processInput(currentState, isDemoMode, inputStateRef);
-
-        // --- POPULATE QUADTREE (for collision and AI) ---
-        populateQuadtree(currentState);
-
-        // --- UPDATE GAME LOGIC ---
-        updateGameState(targetFrameTime);
-
-        // Generate alien manifest if needed
-        generateManifestChunk(currentState);
-
-        // Spawn aliens from manifest during 'getReady'
-        if (currentState.alienManifest.length > 0 && currentState.status === 'getReady') {
-          const batchSize = gameConfig.gameplay!.alienSetupBatchSize;
-          const itemsToProcess = currentState.alienManifest.splice(0, batchSize);
-          itemsToProcess.forEach((item) => {
-            createAlienFromManifest(item, currentState.pools.aliens);
-            currentState.pools.alienManifestItems.release(item);
-          });
-        }
-
-        // Run all game systems
-        updatePlayerSystem(currentState, currentInput, targetFrameTime, 1);
-        updateAliensSystem(
-          currentState,
-          targetFrameTime,
-          1,
-          particleSpawner.current,
-          devSettingsRef.current
-        );
-        updateBulletsSystem(currentState, targetFrameTime, 1);
-        handleShootingSystem(
-          currentState,
-          targetFrameTime,
-          soundsToPlay.current,
-          currentInput.isFiring,
-          devSettingsRef.current
-        );
-        updateUfoSystem(currentState, 1, soundsToPlay.current, soundsToStop.current);
-        updatePowerUpsSystem(currentState, targetFrameTime, 1);
-        updateLaserSystem(currentState);
-        if (currentState.boss) {
-          updateBossSystem(currentState, targetFrameTime, 1, particleSpawner.current);
-        }
-
-        updateCollisionSystem(
-          currentState,
-          soundsToPlay.current,
+        runOneTick(currentState, currentInput, targetFrameTime, {
+          particleSpawner: particleSpawner.current,
+          soundsToPlay: soundsToPlay.current,
+          soundsToStop: soundsToStop.current,
           onPlayerHit,
-          devSettingsRef.current.isInvincible,
-          particleSpawner.current
-        );
-
-        // Particle systems run last
-        updateParticlesSystem(currentState, targetFrameTime, 1);
-        particleSpawner.current.update(targetFrameTime, currentState.pools.particles);
-
-        // DEV: Handle commands from the dev panel
-        if (devCommandsRef.current.length > 0) {
-          devCommandsRef.current.forEach((command) => {
-            switch (command.type) {
-              case 'spawnUfo':
-                const ufoPool = currentState.pools.ufo;
-                if (ufoPool.getActiveObjects().length === 0) {
-                  const ufo = ufoPool.get();
-                  if (ufo) {
-                    ufo.position = { x: engineConfig.gameWidth / 2, y: gameConfig.ufo!.yPosition };
-                    ufo.velocity = { x: -gameConfig.ufo!.baseSpeed, y: 0 };
-                    soundsToPlay.current.add('ufo');
-                  }
-                }
-                break;
-              case 'spawnPowerUp':
-                const powerUpPool = currentState.pools.powerUps;
-                const powerUp = powerUpPool.get();
-                if (powerUp) {
-                  powerUp.type = command.payload as PowerUpType;
-                  powerUp.position = {
-                    x: currentState.player.position.x,
-                    y: currentState.player.position.y - gameConfig.powerUps!.devSpawnYOffset,
-                  };
-                }
-                break;
-              case 'addLife':
-                if (currentState.player.lives < gameConfig.player!.maxLives) {
-                  currentState.player.lives++;
-                }
-                break;
-              case 'removeLife':
-                if (currentState.player.lives > 0) {
-                  currentState.player.lives--;
-                }
-                break;
-            }
-          });
-          devCommandsRef.current = []; // Clear commands after processing
-        }
-
+          updateGameState,
+        });
         accumulator.current -= targetFrameTime;
-        currentState.sessionStats.survivalTime += targetFrameTime;
       }
 
       // --- POST-LOGIC ---
@@ -314,6 +309,19 @@ export const useGameEngine = ({
 
       // Render the current state
       renderSystem.render(gameStateRef.current, particleCanvasRef, entityCanvasRef);
+
+      // HUD tick so power-up progress bars reflect live timers. During level transition/getReady
+      // update every frame so the bar shows the capped carryover values immediately; otherwise throttle.
+      const status = gameStateRef.current.status;
+      const duringLevelChange = status === 'transitioning' || status === 'getReady';
+      const hudUpdateIntervalMs = 100;
+      if (
+        duringLevelChange ||
+        currentTime - lastHudUpdate.current >= hudUpdateIntervalMs
+      ) {
+        lastHudUpdate.current = currentTime;
+        hudTickRef.current();
+      }
 
       // --- METRICS ---
       const logicTime = performance.now() - logicStartTime;
@@ -346,6 +354,8 @@ export const useGameEngine = ({
       renderSystem.clearAllCanvases(particleCanvasRef, entityCanvasRef);
       // Don't stop all sounds here, as BGM should persist if we just pause/unpause
     };
+  // inputStateRef intentionally omitted; effect should not re-run when ref identity changes
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- reduced deps by design
   }, [
     isPaused,
     onGameOver,
@@ -356,7 +366,7 @@ export const useGameEngine = ({
     particleCanvasRef,
     entityCanvasRef,
     updateGameState,
-  ]); // Reduced dependencies as re-initialization is handled separately
+  ]);
 
   return {
     state: gameStateRef.current, // Note: This is a snapshot, not reactive. Use gameStateRef for live data.

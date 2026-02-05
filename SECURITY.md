@@ -19,7 +19,7 @@ We take the security of Star Defender seriously. If you believe you have found a
 
 ### How to Report
 
-1. **Email the maintainers** with details of the vulnerability
+1. **Report via [GitHub Security Advisories](https://github.com/mansour-90/StarDefender-Alpha/security/advisories/new)** (recommended), or contact **@mansour-90**.
 2. Include the following information:
    - Type of vulnerability (XSS, injection, etc.)
    - Full paths of source file(s) related to the vulnerability
@@ -133,7 +133,7 @@ Security updates will be:
 
 ## Contact
 
-For security-related inquiries, please contact the repository maintainers through GitHub.
+For security-related inquiries, report via [GitHub Security Advisories](https://github.com/mansour-90/StarDefender-Alpha/security/advisories/new) or contact **@mansour-90**.
 
 ---
 

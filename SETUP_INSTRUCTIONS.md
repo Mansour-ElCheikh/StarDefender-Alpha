@@ -15,7 +15,7 @@ The deployment system is fully configured and ready to use:
 
 ### Step 1: Enable GitHub Pages (30 seconds)
 
-1. Go to your repository: **https://github.com/mansour-90/Mansour-90**
+1. Go to your repository: **https://github.com/mansour-90/StarDefender-Alpha**
 2. Click **Settings** (top navigation bar)
 3. Click **Pages** (left sidebar under "Code and automation")
 4. Under **"Build and deployment"**:
@@ -34,7 +34,7 @@ The deployment system is fully configured and ready to use:
 
 After deployment completes, your game will be available at:
 
-**https://mansour-90.github.io/**
+**https://mansour-90.github.io/StarDefender-Alpha/**
 
 Share this URL with anyone - it's publicly accessible!
 

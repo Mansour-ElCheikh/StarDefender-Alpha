@@ -56,7 +56,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
-- npm audit: 0 vulnerabilities found
+- Run `npm audit` for current status; address reported issues with `npm audit fix` where appropriate
 - CodeQL security scan: 0 alerts
 - Firebase credentials now use environment variables
 - GitHub Actions workflows use proper permissions

@@ -6,4 +6,4 @@ export interface InputSlice {
   // within the game engine for better performance and decoupling.
 }
 
-export const createInputSlice: StateCreator<GameStore, [], [], InputSlice> = (set) => ({});
+export const createInputSlice: StateCreator<GameStore, [], [], InputSlice> = (_set) => ({});

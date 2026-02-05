@@ -37,7 +37,7 @@ function getPlayerId(): string {
       localStorage.setItem(PLAYER_ID_KEY, playerId);
     }
     return playerId;
-  } catch (e) {
+  } catch (_e) {
     console.warn('Could not access localStorage for player ID. Using a temporary ID.');
     return 'temp-id-' + Date.now();
   }

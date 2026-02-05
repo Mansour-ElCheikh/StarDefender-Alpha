@@ -7,7 +7,6 @@ import type {
   PerfData,
   GameSessionStats,
   SessionLog,
-  FontTheme,
 } from '../types';
 
 import { createGameSlice } from '../src/stores/gameSlice';

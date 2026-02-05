@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { PlayerLifeIcon } from '../assets/PlayerLifeIcon';
-import type { PowerUpState, Boss, GameEngineState, Player } from '../types';
+import type { PowerUpState, Boss, GameEngineState } from '../types';
 import { SvgDefs } from '../assets/SVGIcons';
 import { gameConfig } from '../src/config';
 
@@ -101,7 +101,7 @@ export const Hud: React.FC<HudProps> = ({
   powerUps,
   isControlsReversed,
   boss,
-  status,
+  status: _status,
 }) => {
   const activeTimedPowerUps: PowerUpIndicatorProps[] = (
     ['rapidFire', 'spreadShot', 'tripleShot', 'laser'] as const

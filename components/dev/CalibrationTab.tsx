@@ -104,7 +104,7 @@ export const CalibrationTab: React.FC<CalibrationTabProps> = ({ isGameRunning })
   }));
 
   const handleConstantsExport = () => {
-    console.log(
+    console.warn(
       "Copy the object below and paste it into public/gameConfig.json to save your changes to the 'aliens' section:"
     );
 
@@ -127,7 +127,7 @@ export const CalibrationTab: React.FC<CalibrationTabProps> = ({ isGameRunning })
     newAlienConfig.diving.arcadeParams.easy.amplitude = devSettings.arcadeDiveAmplitude;
     newAlienConfig.diving.arcadeParams.easy.frequency = devSettings.arcadeDiveFrequency;
 
-    console.log(JSON.stringify(newAlienConfig, null, 2));
+    console.warn(JSON.stringify(newAlienConfig, null, 2));
   };
 
   return (

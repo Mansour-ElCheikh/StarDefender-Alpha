@@ -121,8 +121,7 @@ const SessionSaveStatus: React.FC = () => {
 };
 
 export const SessionTab: React.FC<{ isGameRunning: boolean }> = ({ isGameRunning }) => {
-  const { currentSessionStats, lastSessionLog } = useGameStore((state) => ({
-    currentSessionStats: state.currentSessionStats,
+  const { lastSessionLog } = useGameStore((state) => ({
     lastSessionLog: state.lastSessionLog,
   }));
 

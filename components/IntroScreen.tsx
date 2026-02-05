@@ -321,7 +321,7 @@ export const IntroScreen: React.FC<IntroScreenProps> = () => {
     if (view !== 'main') return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      const totalItems = 6; // 3 difficulties + start + 2 links
+      const _totalItems = 6; // 3 difficulties + start + 2 links (used implicitly for range 0..5)
       let newIndex = focusedIndex;
 
       switch (e.key) {
@@ -483,10 +483,10 @@ export const IntroScreen: React.FC<IntroScreenProps> = () => {
             <span className="animate-shine">{credits.line2}</span>
           </div>
           <div className="text-xs text-purple-300 mt-2 space-x-4">
-            <a href={`${import.meta.env.BASE_URL}terms.html`} target="_blank" className="hover:text-white transition-colors">
+            <a href={`${import.meta.env.BASE_URL}terms.html`} target="_blank" rel="noreferrer noopener" className="hover:text-white transition-colors">
               Terms of Service
             </a>
-            <a href={`${import.meta.env.BASE_URL}privacy.html`} target="_blank" className="hover:text-white transition-colors">
+            <a href={`${import.meta.env.BASE_URL}privacy.html`} target="_blank" rel="noreferrer noopener" className="hover:text-white transition-colors">
               Privacy Policy
             </a>
           </div>

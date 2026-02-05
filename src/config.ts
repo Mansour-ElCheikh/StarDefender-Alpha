@@ -31,14 +31,14 @@ function validateGameConfig(config: GameConfig): void {
   ];
 
   for (const check of checks) {
-    let current: any = config;
+    let current: unknown = config;
     const pathString = check.path.join('.');
 
     for (const key of check.path) {
-      if (typeof current !== 'object' || current === null || !current.hasOwnProperty(key)) {
+      if (typeof current !== 'object' || current === null || !(key in (current as object))) {
         throw new ConfigValidationError(`Missing property: '${pathString}'`);
       }
-      current = current[key];
+      current = (current as Record<string, unknown>)[key];
     }
 
     if (typeof current !== check.type) {
@@ -65,7 +65,6 @@ export async function loadGameConfig(): Promise<GameConfig> {
     validateGameConfig(configData);
 
     gameConfig = configData;
-    console.log('Game configuration loaded successfully.');
     return configData;
   } catch (error) {
     console.error('Could not load game configuration:', error);
@@ -84,7 +83,6 @@ export async function loadLevels(): Promise<LevelDesign[]> {
     }
     const levelData = await response.json();
     levelDesigns = levelData;
-    console.log('Level designs loaded successfully.');
     return levelData;
   } catch (error) {
     console.error('Could not load level designs:', error);

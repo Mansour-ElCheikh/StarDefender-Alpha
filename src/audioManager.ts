@@ -22,7 +22,11 @@ class AudioManager {
       this.sfxVolume = gameConfig.audio.defaultSfxVolume;
       this.bgmVolume = gameConfig.audio.defaultBgmVolume;
 
-      this.audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
+      const AudioContextCtor =
+        (typeof window !== 'undefined' && (window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext)) ||
+        null;
+      this.audioContext = AudioContextCtor ? new AudioContextCtor() : null;
+      if (!this.audioContext) return;
 
       this.masterGainNode = this.audioContext.createGain();
       this.sfxGainNode = this.audioContext.createGain();
@@ -37,7 +41,6 @@ class AudioManager {
       this._updateMute();
 
       this.isInitialized = true;
-      console.log('Audio Manager Initialized.');
     } catch (e) {
       console.error('Web Audio API is not supported or failed to initialize.', e);
     }
@@ -54,7 +57,6 @@ class AudioManager {
       this.audioContext
         .resume()
         .then(() => {
-          console.log('AudioContext unlocked successfully.');
           this.isUnlocked = true;
           this._ensureBgmIsPlaying();
         })
@@ -143,7 +145,7 @@ class AudioManager {
 
   public stopAll(): void {
     if (!this.isInitialized || !this.audioContext) return;
-    this.continuousSources.forEach((source, key) => {
+    this.continuousSources.forEach((source, _key) => {
       source.stop();
     });
     this.continuousSources.clear();
@@ -683,13 +685,13 @@ class AudioManager {
 
   public suspend(): void {
     if (this.audioContext && this.audioContext.state === 'running') {
-      this.audioContext.suspend().then(() => console.log('AudioContext suspended.'));
+      this.audioContext.suspend();
     }
   }
 
   public resume(): void {
     if (this.isUnlocked && this.audioContext && this.audioContext.state === 'suspended') {
-      this.audioContext.resume().then(() => console.log('AudioContext resumed.'));
+      this.audioContext.resume();
     }
   }
 }
@@ -700,7 +702,7 @@ export let audioManager = new AudioManager();
  * This function is intended for testing purposes only to allow mocking of the audioManager.
  * @param mock - A mock implementation of AudioManager or null to restore the original.
  */
-export function __setMockAudioManager(mock: any | null) {
+export function __setMockAudioManager(mock: AudioManager | null) {
   if (mock) {
     audioManager = mock;
   } else {

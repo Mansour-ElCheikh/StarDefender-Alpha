@@ -53,12 +53,12 @@
     "diving": {
       "returnSpeedMultiplier": 4,
       "pressureMultiplier": 2,
-      "minDivePressureRatio": 0.1,
+      "minDivePressureRatio": 0.03,
       "maxSimultaneousNormal": 1,
       "maxSimultaneousChallenge": 3,
       "diveTrailParticleChance": 0.25,
       "speedCurveFactor": 0.1,
-      "speedMaxBonus": 10,
+      "speedMaxBonus": 6,
       "divingRotationDeg": 180,
       "speeds": {
         "arcade": { "easy": 4, "medium": 5, "hard": 6 },

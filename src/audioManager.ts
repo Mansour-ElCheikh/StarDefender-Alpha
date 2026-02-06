@@ -23,7 +23,10 @@ class AudioManager {
       this.bgmVolume = gameConfig.audio.defaultBgmVolume;
 
       const AudioContextCtor =
-        (typeof window !== 'undefined' && (window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext)) ||
+        (typeof window !== 'undefined' &&
+          (window.AudioContext ??
+            (window as unknown as { webkitAudioContext?: typeof AudioContext })
+              .webkitAudioContext)) ||
         null;
       this.audioContext = AudioContextCtor ? new AudioContextCtor() : null;
       if (!this.audioContext) return;

@@ -9,19 +9,19 @@ Use this to **get your Firebase config again** and **double-check** GitHub Secre
 1. Open **[Firebase Console](https://console.firebase.google.com/)** and sign in.
 2. In the left sidebar, click **Build** (or the product icon) → **Project settings** (gear next to “Project overview”), or open:  
    **https://console.firebase.google.com/project/_/settings/general**
-3. Under **“Your apps”**, find your **Web app** (</> icon).  
+3. Under **“Your apps”**, find your **Web app** (</> icon).
    - If you don’t see one: **Add app** → **Web** (</>) → register a nickname → **Register app**.
 4. In the app’s config snippet you’ll see something like:
 
    ```javascript
    const firebaseConfig = {
-     apiKey: "AIzaSy...",
-     authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-     projectId: "YOUR_PROJECT_ID",
-     storageBucket: "YOUR_PROJECT_ID.appspot.com",
-     messagingSenderId: "123456789",
-     appId: "1:123456789:web:abcdef",
-     measurementId: "G-XXXXXXXXXX"
+     apiKey: 'AIzaSy...',
+     authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
+     projectId: 'YOUR_PROJECT_ID',
+     storageBucket: 'YOUR_PROJECT_ID.appspot.com',
+     messagingSenderId: '123456789',
+     appId: '1:123456789:web:abcdef',
+     measurementId: 'G-XXXXXXXXXX',
    };
    ```
 
@@ -31,15 +31,15 @@ Use this to **get your Firebase config again** and **double-check** GitHub Secre
 
 ## 2. Map Firebase → GitHub Secret names
 
-| Firebase key in config | GitHub Secret name (exact) |
-|------------------------|----------------------------|
-| `apiKey`               | `VITE_FIREBASE_API_KEY`    |
-| `authDomain`           | `VITE_FIREBASE_AUTH_DOMAIN` |
-| `projectId`            | `VITE_FIREBASE_PROJECT_ID` |
-| `storageBucket`        | `VITE_FIREBASE_STORAGE_BUCKET` |
-| `messagingSenderId`   | `VITE_FIREBASE_MESSAGING_SENDER_ID` |
-| `appId`                | `VITE_FIREBASE_APP_ID`     |
-| `measurementId`        | `VITE_FIREBASE_MEASUREMENT_ID` |
+| Firebase key in config | GitHub Secret name (exact)          |
+| ---------------------- | ----------------------------------- |
+| `apiKey`               | `VITE_FIREBASE_API_KEY`             |
+| `authDomain`           | `VITE_FIREBASE_AUTH_DOMAIN`         |
+| `projectId`            | `VITE_FIREBASE_PROJECT_ID`          |
+| `storageBucket`        | `VITE_FIREBASE_STORAGE_BUCKET`      |
+| `messagingSenderId`    | `VITE_FIREBASE_MESSAGING_SENDER_ID` |
+| `appId`                | `VITE_FIREBASE_APP_ID`              |
+| `measurementId`        | `VITE_FIREBASE_MEASUREMENT_ID`      |
 
 Names are **case-sensitive**. No spaces before/after the value when you paste.
 
@@ -92,7 +92,7 @@ The app uses a collection named **`leaderboard`**. Firestore must be enabled and
 
 1. Trigger a new deployment:
    - **Actions** → **Deploy to GitHub Pages** → **Run workflow** → **Run workflow**,  
-   or push a commit to `main`.
+     or push a commit to `main`.
 2. After the workflow finishes, open the live site and open **Developer tools** (F12) → **Console**.
 3. Check the message:
    - **“Firebase initialized successfully. Leaderboard features enabled.”** → config is in the build; if leaderboard still fails, check Firestore rules and Network tab.

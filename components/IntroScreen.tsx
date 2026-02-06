@@ -483,10 +483,20 @@ export const IntroScreen: React.FC<IntroScreenProps> = () => {
             <span className="animate-shine">{credits.line2}</span>
           </div>
           <div className="text-xs text-purple-300 mt-2 space-x-4">
-            <a href={`${import.meta.env.BASE_URL}terms.html`} target="_blank" rel="noreferrer noopener" className="hover:text-white transition-colors">
+            <a
+              href={`${import.meta.env.BASE_URL}terms.html`}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="hover:text-white transition-colors"
+            >
               Terms of Service
             </a>
-            <a href={`${import.meta.env.BASE_URL}privacy.html`} target="_blank" rel="noreferrer noopener" className="hover:text-white transition-colors">
+            <a
+              href={`${import.meta.env.BASE_URL}privacy.html`}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="hover:text-white transition-colors"
+            >
               Privacy Policy
             </a>
           </div>

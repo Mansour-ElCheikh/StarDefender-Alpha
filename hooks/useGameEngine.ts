@@ -315,10 +315,7 @@ export const useGameEngine = ({
       const status = gameStateRef.current.status;
       const duringLevelChange = status === 'transitioning' || status === 'getReady';
       const hudUpdateIntervalMs = 100;
-      if (
-        duringLevelChange ||
-        currentTime - lastHudUpdate.current >= hudUpdateIntervalMs
-      ) {
+      if (duringLevelChange || currentTime - lastHudUpdate.current >= hudUpdateIntervalMs) {
         lastHudUpdate.current = currentTime;
         hudTickRef.current();
       }
@@ -354,8 +351,8 @@ export const useGameEngine = ({
       renderSystem.clearAllCanvases(particleCanvasRef, entityCanvasRef);
       // Don't stop all sounds here, as BGM should persist if we just pause/unpause
     };
-  // inputStateRef intentionally omitted; effect should not re-run when ref identity changes
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- reduced deps by design
+    // inputStateRef intentionally omitted; effect should not re-run when ref identity changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- reduced deps by design
   }, [
     isPaused,
     onGameOver,

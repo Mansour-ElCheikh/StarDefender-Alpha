@@ -114,7 +114,7 @@ export const Settings: React.FC<SettingsProps> = ({ isOpen, onClose }) => {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- menuItems is constant; totalItems and menuItems.* would re-run every render if added
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- menuItems is constant; totalItems and menuItems.* would re-run every render if added
   }, [
     isOpen,
     focusedIndex,

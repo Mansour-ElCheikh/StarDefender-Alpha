@@ -53,11 +53,11 @@
     "diving": {
       "returnSpeedMultiplier": 4,
       "pressureMultiplier": 2,
-      "minDivePressureRatio": 0.03,
+      "minDivePressureRatio": 0.1,
       "maxSimultaneousNormal": 1,
       "maxSimultaneousChallenge": 3,
       "diveTrailParticleChance": 0.25,
-      "speedCurveFactor": 0.1,
+      "speedCurveFactor": 0.03,
       "speedMaxBonus": 6,
       "divingRotationDeg": 180,
       "speeds": {

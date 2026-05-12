@@ -2,7 +2,7 @@
 
 Star Defender is a modern, web-based fixed-shooter game that pays homage to classic arcade titles. Built with React, TypeScript, and a high-performance Canvas rendering engine, it delivers a fast-paced, challenging experience wrapped in a stunning retro-futuristic, cyberpunk neon aesthetic.
 
-🎮 **[Play the game live here!](https://mansour-90.github.io/StarDefender-Alpha/)**
+🎮 **[Play the game live here!](https://star-defender-alpha.vercel.app/)**
 
 ## Table of Contents
 
@@ -149,7 +149,7 @@ The game features several alien types, each with unique behaviors configured in 
 
 ## Live Demo
 
-🚀 **Play now:** [https://mansour-90.github.io/StarDefender-Alpha/](https://mansour-90.github.io/StarDefender-Alpha/)
+🚀 **Play now:** [https://star-defender-alpha.vercel.app/](https://star-defender-alpha.vercel.app/)
 
 The game is automatically deployed to GitHub Pages from the `main` branch.
 
@@ -221,8 +221,8 @@ For GitHub Actions to build and deploy successfully with Firebase integration, y
 
 ## Documentation
 
-- **Contributing:** [CONTRIBUTING.md](./CONTRIBUTING.md) — code style, PR process, bug reports
-- **Local setup:** [SETUP_INSTRUCTIONS.md](./SETUP_INSTRUCTIONS.md) — quick deploy and Pages setup
-- **Deploy:** [DEPLOYMENT_GITHUB_PAGES.md](./DEPLOYMENT_GITHUB_PAGES.md) · [DEPLOYMENT.md](./DEPLOYMENT.md) — GitHub Pages and other hosts
-- **Firebase:** [FIREBASE_CONFIG.md](./FIREBASE_CONFIG.md) · [docs/FIREBASE_AND_GITHUB_SECRETS.md](./docs/FIREBASE_AND_GITHUB_SECRETS.md) — config and secrets
-- **Security:** [SECURITY.md](./SECURITY.md) — reporting vulnerabilities
+- **Contributing:** [CONTRIBUTING.md](./CONTRIBUTING.md): code style, PR process, bug reports
+- **Local setup:** [SETUP_INSTRUCTIONS.md](./SETUP_INSTRUCTIONS.md): quick deploy and Pages setup
+- **Deploy:** [DEPLOYMENT_GITHUB_PAGES.md](./DEPLOYMENT_GITHUB_PAGES.md) · [DEPLOYMENT.md](./DEPLOYMENT.md): GitHub Pages and other hosts
+- **Firebase:** [FIREBASE_CONFIG.md](./FIREBASE_CONFIG.md) · [docs/FIREBASE_AND_GITHUB_SECRETS.md](./docs/FIREBASE_AND_GITHUB_SECRETS.md): config and secrets
+- **Security:** [SECURITY.md](./SECURITY.md): reporting vulnerabilities

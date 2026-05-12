@@ -1,5 +1,9 @@
 # Star Defender
 
+<p align="center">
+  <img src="docs/demo.gif" alt="Star Defender gameplay" width="640" />
+</p>
+
 Star Defender is a modern, web-based fixed-shooter game that pays homage to classic arcade titles. Built with React, TypeScript, and a high-performance Canvas rendering engine, it delivers a fast-paced, challenging experience wrapped in a stunning retro-futuristic, cyberpunk neon aesthetic.
 
 🎮 **[Play the game live here!](https://star-defender-alpha.vercel.app/)**

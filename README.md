@@ -151,7 +151,7 @@ The game features several alien types, each with unique behaviors configured in 
 
 🚀 **Play now:** [https://star-defender-alpha.vercel.app/](https://star-defender-alpha.vercel.app/)
 
-The game is automatically deployed to GitHub Pages from the `main` branch.
+The game is automatically deployed to Vercel from the `main` branch.
 
 ## Deployment
 
